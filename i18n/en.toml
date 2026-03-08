@@ -13,6 +13,15 @@ other = "Searching ..."
 [search_config_error]
 other = "Search is not configured yet."
 
+[social_links]
+other = "Social Links"
+
+[recent_posts]
+other = "Recent Posts"
+
+[read_time]
+other = "min read"
+
 [pagination_prev]
 other = "Prev"
 

@@ -2,6 +2,7 @@
     {{ $profileImage := .Site.Params.sidebar.profile_image | default "img/profile.png" }}
     {{ $profileName := .Site.Params.sidebar.profile_name | default (.Site.Params.author | default .Site.Title) }}
     {{ $profileLink := .Site.Params.sidebar.profile_link | default "#" }}
+    {{ $recentPosts := first 6 ((where .Site.RegularPages "Type" "in" (slice "post" "posts")).ByDate.Reverse) }}
     <div class="profile">
         <a href="{{ $profileLink }}">
             <img src="{{ $profileImage | relURL }}" alt="{{ $profileName }}">
@@ -22,4 +23,24 @@
             {{ end }}
         </ul>
     </div>
+    {{ with .Site.Data.social.links }}
+    <div class="sidebar-block">
+        <h3>{{ i18n "social_links" | default "Social Links" }}</h3>
+        <ul class="sidebar-list">
+            {{ range . }}
+            <li><a href="{{ .url }}">{{ .name }}</a></li>
+            {{ end }}
+        </ul>
+    </div>
+    {{ end }}
+    {{ if gt (len $recentPosts) 0 }}
+    <div class="sidebar-block">
+        <h3>{{ i18n "recent_posts" | default "Recent Posts" }}</h3>
+        <ul class="sidebar-list">
+            {{ range $recentPosts }}
+            <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+            {{ end }}
+        </ul>
+    </div>
+    {{ end }}
 </div>

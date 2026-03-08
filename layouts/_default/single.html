@@ -5,8 +5,16 @@
                 <h2>{{ .Title }}</h2>
             </div>
             <div class="post-meta">
-                Create: {{ .PublishDate.Local | time.Format "2006-01-02 15:04" }} | Update: {{ .Lastmod.Local | time.Format "2006-01-02 15:04" }}
+                Create: {{ .PublishDate.Local | time.Format "2006-01-02 15:04" }} | Update: {{ .Lastmod.Local | time.Format "2006-01-02 15:04" }} | {{ .ReadingTime }} {{ i18n "read_time" | default "min read" }}
             </div>
+            {{ with .Params.tags }}
+            <div class="post-tag">
+                Tags:
+                {{ range $idx, $tag := . }}
+                    {{ if gt $idx 0 }}, {{ end }}<a href="{{ "/tags/" | relURL }}{{ $tag | urlize }}/">{{ $tag }}</a>
+                {{ end }}
+            </div>
+            {{ end }}
             <div class="post-content markdown-body">
                 {{ .Content }}
             </div>

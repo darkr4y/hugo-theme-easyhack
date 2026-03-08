@@ -13,6 +13,15 @@ other = "搜索中 ..."
 [search_config_error]
 other = "搜索尚未配置"
 
+[social_links]
+other = "社交链接"
+
+[recent_posts]
+other = "最新文章"
+
+[read_time]
+other = "分钟阅读"
+
 [pagination_prev]
 other = "上一页"
 

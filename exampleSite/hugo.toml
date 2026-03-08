@@ -33,6 +33,9 @@ theme = 'easyhack-theme'
     since = 2022
     tagline = 'Themes Design by EasyHack'
 
+  [params.home]
+    intro = 'Focused writing for security research, tooling notes, and practical experiments.'
+
   [params.search]
     provider = 'local' # local | algolia
     hits_per_page = 8

@@ -1,5 +1,9 @@
 {{ define "main" }}
 <div class="content">
+  {{ with .Site.Params.home.intro }}
+  <div class="content-intro">{{ . }}</div>
+  {{ end }}
+  <h2 class="section-title">{{ i18n "recent_posts" | default "Recent Posts" }}</h2>
   {{ $postPages := where .Site.RegularPages "Type" "in" (slice "post" "posts") }}
   {{ $paginator := .Paginate $postPages }}
   {{ range $paginator.Pages }}
@@ -8,7 +12,7 @@
       <h2><a href="{{ .Permalink }}" title="{{ .Title }}">{{ .Title }}</a></h2>
     </div>
     <div class="post-meta">
-      {{ .Date.Format "2006-01-02" }}
+      {{ .Date.Format "2006-01-02" }} · {{ .ReadingTime }} {{ i18n "read_time" | default "min read" }}
     </div>
     <div class="post-summary">
       {{ with .Description }}

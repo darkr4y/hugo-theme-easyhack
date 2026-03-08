@@ -24,6 +24,9 @@
     since = 2022
     tagline = "Themes Design by EasyHack"
 
+  [params.home]
+    intro = "A clean Hugo theme for security notes and long-form technical posts."
+
   [params.search]
     provider = "local" # local | algolia
     hits_per_page = 8

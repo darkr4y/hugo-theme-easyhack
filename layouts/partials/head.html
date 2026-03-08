@@ -17,6 +17,7 @@
     <!-- styles -->
     <link rel="stylesheet" href="{{ "css/normalize.css" | relURL }}">
     <link rel="stylesheet" href="{{ "css/github-markdown.css" | relURL }}">
+    <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
     {{ with resources.Get "css/main.css" }}
         {{ with . | minify | fingerprint }}
     <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
