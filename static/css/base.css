@@ -411,7 +411,7 @@ a {
     text-align: center;
     margin: 16px 20px 24px;
     padding-top: 8px;
-    border-top: 1px dashed #666666;
+    /* border-top: 1px dashed #666666; */
     display: flex;
     align-items: center;
     justify-content: center;

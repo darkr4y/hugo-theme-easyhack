@@ -4,9 +4,9 @@
     {{ $currentYear := now.Year }}
     {{ $copyrightYear := printf "%d" $since }}
     {{ if lt $since $currentYear }}
-        {{ $copyrightYear = printf "%d - %d" $since $currentYear }}
+        {{ $copyrightYear = printf "%d~%d" $since $currentYear }}
     {{ end }}
     {{ $tagline := .Site.Params.footer.tagline | default "Themes Design by EasyHack" }}
-    <p><a href="#"><strong>{{ $owner }}</strong></a> © Copyright {{ $copyrightYear }} - Security Enthusiast</p>
+    <p><a href="#"><strong>{{ $owner }}</strong></a> © Copyright {{ $copyrightYear }} 😈 Security Enthusiast</p>
     <p>{{ $tagline }}. Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener"><strong>Hugo</strong></a></p>
 </div>
