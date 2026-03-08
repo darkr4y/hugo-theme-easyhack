@@ -1,134 +1,29 @@
-:root[data-theme="light"] body {
-    background-color: #FFFFFF !important;
-    color: #000000 !important;
+/* 亮色主题 - 使用默认变量值，无需覆盖 */
+:root[data-theme="light"] {
+    /* 颜色已在 base.css 的 :root 中定义为默认值 */
 }
 
-:root[data-theme="light"] .container,
-:root[data-theme="light"] .header,
-:root[data-theme="light"] .main,
-:root[data-theme="light"] .sidebar,
-:root[data-theme="light"] .content,
-:root[data-theme="light"] .footer {
-    background-color: #FFFFFF !important;
-}
-
-:root[data-theme="light"] .container {
-    border: 1px dashed #666666 !important;
-}
-
-:root[data-theme="light"] .header,
-:root[data-theme="light"] .profile,
-:root[data-theme="light"] .post-summary {
-    border-bottom: 1px dashed #666666 !important;
-}
-
-:root[data-theme="light"] .content {
-    border-left: 1px dashed #666666 !important;
-}
-
-:root[data-theme="light"] .footer {
-    border-top: 1px dashed #666666 !important;
-}
-
-:root[data-theme="light"] a[href] {
-    color: #000000 !important;
-}
-
-:root[data-theme="light"] a[href]:hover {
-    color: #4b5563 !important;
-}
-
-:root[data-theme="light"] .sidebar-control-btn {
-    background: #FFFFFF;
-    color: #374151;
-    border-color: #666666;
-}
-
-:root[data-theme="light"] .content-intro {
-    background: #f8fafc !important;
-    color: #6b7280 !important;
-    border-color: #666666 !important;
-}
-
-:root[data-theme="light"] .search input.search-input {
-    background: #FFFFFF !important;
-    border: 1px dashed #666666 !important;
-    color: #000000 !important;
-}
-
-:root[data-theme="light"] .search-result a {
-    color: #000000 !important;
-}
-
-:root[data-theme="light"] .search-result em {
-    color: #1d4ed8;
-    border-bottom-color: #b91c1c;
+/* 深色主题 - 只需重新定义变量值 */
+:root[data-theme="dark"] {
+    /* 颜色系统 - 深色模式 */
+    --color-bg: #222222;
+    --color-bg-secondary: #1f2937;
+    --color-text: #aaaaaa;
+    --color-text-muted: #d1d5db;
+    --color-text-gray: #d1d5db;
+    --color-border: lightgray;
+    --color-link: #aaaaaa;
+    --color-link-hover: #3ba0e6;
 }
 
 :root[data-theme="dark"] body {
-    background-color: #222222 !important;
-    color: #aaaaaa !important;
+    background-color: var(--color-bg);
+    color: var(--color-text);
 }
 
-:root[data-theme="dark"] .container,
-:root[data-theme="dark"] .header,
-:root[data-theme="dark"] .main,
-:root[data-theme="dark"] .sidebar,
-:root[data-theme="dark"] .content,
-:root[data-theme="dark"] .footer {
-    background-color: initial !important;
-}
-
-:root[data-theme="dark"] .container {
-    border: 1px dashed lightgray !important;
-}
-
-:root[data-theme="dark"] .header,
-:root[data-theme="dark"] .profile,
-:root[data-theme="dark"] .post-summary {
-    border-bottom: 1px dashed lightgray !important;
-}
-
-:root[data-theme="dark"] .content {
-    border-left: 1px dashed lightgray !important;
-}
-
-:root[data-theme="dark"] .footer {
-    border-top: 1px dashed lightgray !important;
-}
-
-:root[data-theme="dark"] a[href] {
-    color: #aaaaaa !important;
-}
-
-:root[data-theme="dark"] a[href]:hover {
-    color: #3ba0e6 !important;
-}
-
-:root[data-theme="dark"] .sidebar-control-btn {
-    background: transparent;
-    color: #d1d5db;
-    border-color: lightgray;
-}
-
-:root[data-theme="dark"] .content-intro {
-    background: #1f2937 !important;
-    color: #d1d5db !important;
-    border-color: lightgray !important;
-}
-
-:root[data-theme="dark"] .search input.search-input {
-    background-color: #222222 !important;
-    border: 1px dashed lightgray !important;
-    color: #FFFFFF !important;
-}
-
-:root[data-theme="dark"] .search-result a {
-    color: #d1d5db !important;
-}
-
-:root[data-theme="dark"] .search-result a:hover {
-    color: #3ba0e6 !important;
+:root[data-theme="dark"] .markdown-body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
 }
 
 :root[data-theme="dark"] .search-result em {
@@ -136,68 +31,30 @@
     border-bottom: 1px dashed #f87171;
 }
 
-:root[data-theme="dark"] .search-no-result {
-    color: #d1d5db;
-}
-
-@media screen and (max-width: 880px) {
-    :root[data-theme="light"] .content,
-    :root[data-theme="dark"] .content {
-        border-left: 0 !important;
-        border-top: 1px dashed #666666 !important;
-    }
-}
-
-/* Auto mode: apply dark scheme only when user has not selected an explicit theme. */
+/* 自动模式 - 根据系统偏好自动切换 */
 @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        /* 颜色系统 - 深色模式 */
+        --color-bg: #222222;
+        --color-bg-secondary: #1f2937;
+        --color-text: #aaaaaa;
+        --color-text-muted: #d1d5db;
+        --color-text-gray: #d1d5db;
+        --color-border: lightgray;
+        --color-link: #aaaaaa;
+        --color-link-hover: #3ba0e6;
+    }
+
     :root:not([data-theme]) body {
-        background-color: #222;
-        color: #aaa;
-    }
-
-    :root:not([data-theme]) .container,
-    :root:not([data-theme]) .header,
-    :root:not([data-theme]) .main,
-    :root:not([data-theme]) .sidebar,
-    :root:not([data-theme]) .content,
-    :root:not([data-theme]) .footer {
-        background-color: initial !important;
-    }
-
-    :root:not([data-theme]) .container {
-        border: 1px dashed lightgray;
-    }
-
-    :root:not([data-theme]) .header,
-    :root:not([data-theme]) .profile,
-    :root:not([data-theme]) .post-summary {
-        border-bottom: 1px dashed lightgray;
-    }
-
-    :root:not([data-theme]) .content {
-        border-left: 1px dashed lightgray;
-    }
-
-    :root:not([data-theme]) .footer {
-        border-top: 1px dashed lightgray;
+        background-color: var(--color-bg);
+        color: var(--color-text);
     }
 
     :root:not([data-theme]) .markdown-body {
-        background-color: #222;
-        color: #aaa;
+        background-color: var(--color-bg);
+        color: var(--color-text);
     }
-
-    :root:not([data-theme]) .search input.search-input {
-        background-color: #222;
-        border: 1px dashed lightgray;
-        color: #FFFFFF;
-    }
-
-    :root:not([data-theme]) .content-intro {
-        background: #1f2937;
-        color: #d1d5db;
-        border-color: lightgray;
-    }
+}
 
     :root:not([data-theme]) .search-result a {
         color: #d1d5db;

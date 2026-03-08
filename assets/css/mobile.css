@@ -1,28 +1,24 @@
-@media screen and (min-width: 1201px) {
+/* ===================================
+   响应式布局
+   =================================== */
 
-}
-
+/* 平板 - 1024px 以下 */
 @media screen and (max-width: 1024px) {
     .container {
         max-width: 96%;
     }
 }
 
-@media screen and (max-width: 768px) {
-    .container {
-        max-width: 96%;
-    }
-}
-
+/* 移动端 - 880px 以下 */
 @media screen and (max-width: 880px) {
     :root {
-        --sidebar-mobile-vpad: 8px;
+        --sidebar-mobile-vpad: var(--space-sm);
         --sidebar-mobile-hpad: 10px;
         --sidebar-mobile-row-height: 30px;
     }
 
     .container {
-        margin: 12px auto;
+        margin: var(--space-md) auto;
         max-width: 96%;
     }
 
@@ -49,7 +45,7 @@
     .sidebar-controls .sidebar-control-btn {
         min-height: var(--sidebar-mobile-row-height);
         box-sizing: border-box;
-        padding: 4px 8px;
+        padding: var(--space-xs) var(--space-sm);
         line-height: 1;
     }
 
@@ -64,7 +60,7 @@
     .mobile-social-control {
         display: inline-flex;
         min-width: var(--sidebar-mobile-row-height);
-        padding: 4px 8px;
+        padding: var(--space-xs) var(--space-sm);
         gap: 0;
     }
 
@@ -73,7 +69,7 @@
     }
 
     .mobile-social-control .social-link-icon i {
-        font-size: 12px;
+        font-size: var(--font-size-sm);
         line-height: 1;
     }
 
@@ -107,26 +103,26 @@
     .content {
         margin: 0;
         min-height: auto;
-        border-top: 1px dashed #666666;
+        border-top: var(--border-style);
         border-left: 0 !important;
-        padding: 12px;
+        padding: var(--space-md);
     }
 
     .content-intro,
     .section-title,
     .post,
     .post-list {
-        margin-left: 12px;
-        margin-right: 12px;
+        margin-left: var(--space-md);
+        margin-right: var(--space-md);
     }
 
     .pagination {
-        margin: 12px;
-        gap: 8px;
+        margin: var(--space-md);
+        gap: var(--space-sm);
     }
 
     .search {
-        margin: 14px 12px;
+        margin: 14px var(--space-md);
     }
 
     .search input.search-input {
@@ -134,6 +130,7 @@
     }
 }
 
+/* 小屏手机 - 480px 以下 */
 @media screen and (max-width: 480px) {
 
     .container {
@@ -176,7 +173,7 @@
 
     .nav li {
         float: none;
-        font-size: 16px;
+        font-size: var(--font-size-md);
         margin: 0;
         display: inline-flex;
         align-items: center;
@@ -190,9 +187,9 @@
         margin: 10px auto;
         min-height: auto;
         vertical-align: top;
-        background-color: #FFFFFF;
+        background-color: var(--color-bg);
         padding: 10px;
-        border-top: 1px dashed #666666;
+        border-top: var(--border-style);
         border-left: initial !important;
     }
 
