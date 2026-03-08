@@ -32,6 +32,10 @@
     {{ if eq $provider "algolia" }}
     <script src="https://cdn.jsdelivr.net/npm/algoliasearch@5/dist/lite/builds/browser.umd.min.js" defer></script>
     {{ end }}
-    <script src="{{ "/js/search.js" | relURL }}" defer></script>
+    {{ with resources.Get "js/search.js" }}
+        {{ with . | minify | fingerprint }}
+    <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+        {{ end }}
+    {{ end }}
 </div>
 {{ end }}

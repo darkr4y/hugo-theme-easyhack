@@ -91,12 +91,12 @@ enableEmoji = true
     owner = "Your Name"
     since = 2024
     tagline = "Powered by Hugo & EasyHack Theme"
-    # Security enthusiast label (optional, shows after copyright)
+    # CyberSecurity Enthusiast label (optional, shows after copyright)
     # Set to empty string to disable, or provide custom text
-    # If not provided, it uses i18n translation (default: "Security Enthusiast" / "安全爱好者")
+    # If not provided, it uses i18n translation (default: "CyberSecurity Enthusiast" / "网络安全爱好者")
     security_enthusiast = ""
     
-    # Control whether to show security enthusiast label
+    # Control whether to show CyberSecurity Enthusiast label
     # Options: "before" (before tagline), "after" (after tagline), "disable"
     security_enthusiast_position = "after"
 

@@ -8,7 +8,7 @@
     {{ end }}
     {{ $tagline := .Site.Params.footer.tagline | default "Themes Design by EasyHack" }}
     
-    {{/* Security Enthusiast configuration */}}
+    {{/* CyberSecurity Enthusiast configuration */}}
     {{ $securityEnthusiast := .Site.Params.footer.security_enthusiast }}
     {{ if not $securityEnthusiast }}
         {{ $securityEnthusiast = i18n "security_enthusiast" }}
@@ -21,7 +21,7 @@
     {{/* First line: copyright info */}}
     <p>
         <a href="#"><strong>{{ $owner }}</strong></a> © Copyright {{ $copyrightYear }}
-        {{/* Show security enthusiast before tagline if configured */}}
+        {{/* Show CyberSecurity Enthusiast before tagline if configured */}}
         {{ if eq $sePosition "before" }}
             {{ if $showSE }}😈 {{ $securityEnthusiast }}{{ end }}
         {{ else if eq $sePosition "after" }}
