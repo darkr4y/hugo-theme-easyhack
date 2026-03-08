@@ -43,6 +43,9 @@ theme = 'easyhack-theme'
     owner = 'EasyHack'
     since = 2022
     tagline = 'Themes Design by EasyHack'
+    # Security enthusiast label (uses i18n translation if not specified)
+    # security_enthusiast = 'Custom Label'
+    security_enthusiast_position = 'after'
 
   [params.home]
     intro = 'Focused writing for security research, tooling notes, and practical experiments.'
