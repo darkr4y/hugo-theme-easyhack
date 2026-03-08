@@ -1,0 +1,25 @@
+<div class="sidebar">
+    {{ $profileImage := .Site.Params.sidebar.profile_image | default "img/profile.png" }}
+    {{ $profileName := .Site.Params.sidebar.profile_name | default (.Site.Params.author | default .Site.Title) }}
+    {{ $profileLink := .Site.Params.sidebar.profile_link | default "#" }}
+    <div class="profile">
+        <a href="{{ $profileLink }}">
+            <img src="{{ $profileImage | relURL }}" alt="{{ $profileName }}">
+        </a>
+        <span>
+            <a href="{{ $profileLink }}"><strong>{{ $profileName }}</strong></a>
+        </span>
+    </div>
+    <div class="nav">
+        <ul>
+            {{ range .Site.Menus.main }}
+                {{ $url := .URL }}
+                {{ if or (hasPrefix $url "http://") (hasPrefix $url "https://") }}
+                <li><a href="{{ $url }}">{{ .Name }}</a></li>
+                {{ else }}
+                <li><a href="{{ $url | relURL }}">{{ .Name }}</a></li>
+                {{ end }}
+            {{ end }}
+        </ul>
+    </div>
+</div>

@@ -1,0 +1,37 @@
+{{ define "main" }}
+<div class="content">
+    {{ $provider := lower (.Site.Params.search.provider | default "local") }}
+    {{ $hitsPerPage := .Site.Params.search.hits_per_page | default 8 }}
+    {{ $searchCfg := dict
+        "provider" $provider
+        "hitsPerPage" $hitsPerPage
+        "indexURL" ("/index.json" | relURL)
+        "loadingText" (i18n "search_loading" | default "Searching ...")
+        "noResultsText" (i18n "search_no_results" | default "No results found")
+        "configErrorText" (i18n "search_config_error" | default "Search is not configured yet.")
+        "algolia" (dict
+            "appId" (.Site.Params.search.algolia.app_id | default "")
+            "searchApiKey" (.Site.Params.search.algolia.search_api_key | default "")
+            "indexName" (.Site.Params.search.algolia.index_name | default "")
+        )
+      }}
+    <div class="search">
+        <form>
+            <input type="text" id="searchInput" class="search-input" placeholder="{{ i18n "search_placeholder" | default "Search ..." }}">
+        </form>
+        <div class="search-result">
+            <ul id="searchResults" class="search-result-list">
+            </ul>
+            <p id="noSearchResults" class="search-no-result">{{ i18n "search_no_results" | default "No results found" }}</p>
+        </div>
+       
+    </div>
+    <script>
+      window.EASYHACK_SEARCH_CONFIG = {{ $searchCfg | jsonify | safeJS }};
+    </script>
+    {{ if eq $provider "algolia" }}
+    <script src="https://cdn.jsdelivr.net/npm/algoliasearch@5/dist/lite/builds/browser.umd.min.js" defer></script>
+    {{ end }}
+    <script src="{{ "/js/search.js" | relURL }}" defer></script>
+</div>
+{{ end }}

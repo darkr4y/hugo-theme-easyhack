@@ -1,0 +1,17 @@
+name = "EasyHack"
+license = "MIT"
+licenselink = "https://github.com/blackh4t/hugo-theme-easyhack/blob/main/LICENSE"
+description = "A clean security-focused Hugo blog theme."
+homepage = "https://www.blackh4t.org/"
+tags = ["blog", "security", "personal", "responsive"]
+features = ["posts", "search", "pagination", "rss", "i18n-ready"]
+min_version = "0.146.0"
+
+[author]
+  name = "EasyHack Contributors"
+  homepage = "https://github.com/blackh4t/hugo-theme-easyhack"
+
+[original]
+  name = ""
+  homepage = ""
+  repo = ""

@@ -1,0 +1,27 @@
+{{ define "main" }}
+<div class="content">
+  {{ $postPages := where .Site.RegularPages "Type" "in" (slice "post" "posts") }}
+  {{ $paginator := .Paginate $postPages }}
+  {{ range $paginator.Pages }}
+  <div class="post">
+    <div class="post-title">
+      <h2><a href="{{ .Permalink }}" title="{{ .Title }}">{{ .Title }}</a></h2>
+    </div>
+    <div class="post-meta">
+      {{ .Date.Format "2006-01-02" }}
+    </div>
+    <div class="post-summary">
+      {{ with .Description }}
+      {{ . }}
+      {{ else }}
+      {{ .Summary }}
+      {{ end }}
+      ...
+    </div>
+  </div>
+  {{ end }}
+
+  {{ $.Scratch.Set "paginator" $paginator }}
+  {{- partial "pagination.html" . -}}
+</div>
+{{ end }}

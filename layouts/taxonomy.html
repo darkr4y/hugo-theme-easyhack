@@ -1,0 +1,14 @@
+{{ define "main" }}
+<div class="content">
+  <div class="post">
+    <div class="post-title">
+      <h2>{{ .Title }}</h2>
+    </div>
+    <ul class="post-list">
+      {{ range .Pages }}
+      <li class="post-item"><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      {{ end }}
+    </ul>
+  </div>
+</div>
+{{ end }}

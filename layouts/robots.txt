@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Allow: /post
+Allow: /archives/
+Allow: /about/
+Allow: /link/ 
+Disallow: /js/
+Sitemap: {{ .Site.BaseURL }}/sitemap.xml

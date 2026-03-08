@@ -1,0 +1,15 @@
+{{ define "main" }}
+    <div class="content">
+        <div class="post">
+            <div class="post-title">
+                <h2>{{ .Title }}</h2>
+            </div>
+            <div class="post-meta">
+                Create: {{ .PublishDate.Local | time.Format "2006-01-02 15:04" }} | Update: {{ .Lastmod.Local | time.Format "2006-01-02 15:04" }}
+            </div>
+            <div class="post-content markdown-body">
+                {{ .Content }}
+            </div>
+        </div>    
+    </div>
+{{ end }}

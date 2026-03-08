@@ -1,0 +1,11 @@
+:root {
+  --easyhack-accent: #0f766e;
+}
+
+a {
+  text-underline-offset: 0.1em;
+}
+
+.header .title h1 {
+  color: var(--easyhack-accent);
+}

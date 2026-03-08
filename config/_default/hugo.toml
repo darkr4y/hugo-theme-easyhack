@@ -1,0 +1,48 @@
+# Theme starter config template.
+# Copy values into your site-level `hugo.toml` and adjust as needed.
+
+[pagination]
+  pagerSize = 20
+
+[params]
+  author = "EasyHack"
+  keyword = "security,blog,hugo"
+  description = "EasyHack Hugo theme"
+
+  [params.header]
+    title = "EasyHack"
+    slogan = "Security notes and research"
+    logo = "img/logo.png"
+
+  [params.sidebar]
+    profile_name = "EasyHack"
+    profile_link = "https://github.com/"
+    profile_image = "img/profile.png"
+
+  [params.footer]
+    owner = "EasyHack"
+    since = 2022
+    tagline = "Themes Design by EasyHack"
+
+  [params.search]
+    provider = "local" # local | algolia
+    hits_per_page = 8
+
+    [params.search.algolia]
+      app_id = ""
+      search_api_key = ""
+      index_name = ""
+
+[menus]
+  [[menus.main]]
+    name = "Home"
+    pageRef = "/"
+    weight = 1
+  [[menus.main]]
+    name = "Posts"
+    pageRef = "/post"
+    weight = 2
+  [[menus.main]]
+    name = "Search"
+    pageRef = "/search"
+    weight = 3

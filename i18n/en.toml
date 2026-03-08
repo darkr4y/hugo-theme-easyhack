@@ -1,0 +1,20 @@
+[search]
+other = "Search"
+
+[search_placeholder]
+other = "Search ..."
+
+[search_no_results]
+other = "No results found"
+
+[search_loading]
+other = "Searching ..."
+
+[search_config_error]
+other = "Search is not configured yet."
+
+[pagination_prev]
+other = "Prev"
+
+[pagination_next]
+other = "Next"

@@ -1,0 +1,12 @@
+{{ define "main" }}
+<div class="content">
+  <ul class="post-list">
+    {{ range .Pages }}
+    <li class="post-item">
+      {{ .Date.Format "2006-01-02" }}
+      <span><a href="{{ .RelPermalink }}"> {{ .Title }}</a></span>
+    </li>
+    {{ end }}
+  </ul>
+</div>
+{{ end }}

@@ -1,0 +1,17 @@
+<div class="header">
+    {{ $logo := .Site.Params.header.logo | default "img/logo.png" }}
+    {{ $headerTitle := .Site.Params.header.title | default .Site.Title }}
+    {{ $slogan := .Site.Params.header.slogan | default (.Site.Params.description | default "Security notes and research") }}
+    <a href="{{ "/" | relLangURL }}">
+        <div class="logo" style="background-image: url('{{ $logo | relURL }}');">
+        </div>
+        <!-- blog title -->
+        <div class="title">
+            <h1>{{ $headerTitle }}</h1>
+        </div>
+    </a>
+        <!-- blog slogan -->
+    <div class="slogan">
+        <p>{{ $slogan }}</p>
+    </div>
+</div>

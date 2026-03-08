@@ -1,0 +1,39 @@
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="HandheldFriendly" content="True">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="keywords"  content="{{ .Site.Params.keyword | default "security,blog,hugo" }}">
+    <meta name="description" content="{{ .Site.Params.description | default .Site.Title }}">
+    <meta name="author" content="{{ .Site.Params.author | default .Site.Title }}">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="{{ .Permalink }}">
+    <!-- opengraph -->
+    {{ template "_internal/opengraph.html" . }}
+    <!-- title -->
+    {{ $title := print .Site.Title " - " .Title }}
+    {{ if .IsHome }}{{ $title = .Site.Title }}{{ end }}
+    <title>{{ $title }}</title>
+    <!-- styles -->
+    <link rel="stylesheet" href="{{ "css/normalize.css" | relURL }}">
+    <link rel="stylesheet" href="{{ "css/github-markdown.css" | relURL }}">
+    {{ with resources.Get "css/main.css" }}
+        {{ with . | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+        {{ end }}
+    {{ else }}
+    <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
+    {{ end }}
+    <!-- javascript -->
+    {{ with resources.Get "js/main.js" }}
+        {{ with . | minify | fingerprint }}
+    <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+        {{ end }}
+    {{ else }}
+    <script src="{{ "/js/main.js" | relURL }}" defer></script>
+    {{ end }}
+    <!-- rss -->
+    {{ with .OutputFormats.Get "rss" -}}
+        {{ printf `<link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
+    {{ end -}}
+</head>

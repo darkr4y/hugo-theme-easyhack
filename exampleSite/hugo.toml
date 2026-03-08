@@ -1,0 +1,57 @@
+baseURL = 'https://example.org/'
+languageCode = 'zh-cn'
+title = 'EasyHack Demo'
+theme = 'easyhack-theme'
+
+[pagination]
+  pagerSize = 20
+
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
+
+[taxonomies]
+  category = 'categories'
+  tag = 'tags'
+
+[params]
+  author = 'EasyHack'
+  keyword = 'security,blog,hugo'
+  description = 'A demo site for EasyHack Hugo theme'
+
+  [params.header]
+    title = 'EasyHack Demo Blog'
+    slogan = 'Security notes and research'
+    logo = 'img/logo.png'
+
+  [params.sidebar]
+    profile_name = 'EasyHack'
+    profile_link = 'https://github.com/'
+    profile_image = 'img/profile.png'
+
+  [params.footer]
+    owner = 'EasyHack'
+    since = 2022
+    tagline = 'Themes Design by EasyHack'
+
+  [params.search]
+    provider = 'local' # local | algolia
+    hits_per_page = 8
+
+    [params.search.algolia]
+      app_id = ''
+      search_api_key = ''
+      index_name = ''
+
+[menus]
+  [[menus.main]]
+    name = 'Home'
+    pageRef = '/'
+    weight = 1
+  [[menus.main]]
+    name = 'Posts'
+    pageRef = '/post'
+    weight = 2
+  [[menus.main]]
+    name = 'Search'
+    pageRef = '/search'
+    weight = 3
