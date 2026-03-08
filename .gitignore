@@ -1,4 +1,9 @@
 /public/
+/public-demo/
+/public-search/
+/exampleSite/public/
+/exampleSite/public-demo/
+/exampleSite/public-search/
 /resources/_gen/
 .hugo_build.lock
 .DS_Store
