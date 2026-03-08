@@ -44,6 +44,27 @@
     border-color: #666666;
 }
 
+:root[data-theme="light"] .content-intro {
+    background: #f8fafc !important;
+    color: #6b7280 !important;
+    border-color: #666666 !important;
+}
+
+:root[data-theme="light"] .search input.search-input {
+    background: #FFFFFF !important;
+    border: 1px dashed #666666 !important;
+    color: #000000 !important;
+}
+
+:root[data-theme="light"] .search-result a {
+    color: #000000 !important;
+}
+
+:root[data-theme="light"] .search-result em {
+    color: #1d4ed8;
+    border-bottom-color: #b91c1c;
+}
+
 :root[data-theme="dark"] body {
     background-color: #222222 !important;
     color: #aaaaaa !important;
@@ -88,6 +109,35 @@
     background: transparent;
     color: #d1d5db;
     border-color: lightgray;
+}
+
+:root[data-theme="dark"] .content-intro {
+    background: #1f2937 !important;
+    color: #d1d5db !important;
+    border-color: lightgray !important;
+}
+
+:root[data-theme="dark"] .search input.search-input {
+    background-color: #222222 !important;
+    border: 1px dashed lightgray !important;
+    color: #FFFFFF !important;
+}
+
+:root[data-theme="dark"] .search-result a {
+    color: #d1d5db !important;
+}
+
+:root[data-theme="dark"] .search-result a:hover {
+    color: #3ba0e6 !important;
+}
+
+:root[data-theme="dark"] .search-result em {
+    color: #FFFFFF;
+    border-bottom: 1px dashed #f87171;
+}
+
+:root[data-theme="dark"] .search-no-result {
+    color: #d1d5db;
 }
 
 @media screen and (max-width: 880px) {
@@ -143,8 +193,23 @@
         color: #FFFFFF;
     }
 
+    :root:not([data-theme]) .content-intro {
+        background: #1f2937;
+        color: #d1d5db;
+        border-color: lightgray;
+    }
+
+    :root:not([data-theme]) .search-result a {
+        color: #d1d5db;
+    }
+
+    :root:not([data-theme]) .search-result a:hover {
+        color: #3ba0e6;
+    }
+
     :root:not([data-theme]) .search-result em {
         color: #FFFFFF;
+        border-bottom: 1px dashed #f87171;
     }
 
     :root:not([data-theme]) a[href] {

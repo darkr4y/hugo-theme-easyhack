@@ -48,11 +48,14 @@ if [ ! -f "$EN_HOME_HTML" ]; then
   exit 1
 fi
 
-assert_contains "$HOME_HTML" "social-links-icons" "sidebar social links should use icon-style layout"
+assert_contains "$HOME_HTML" "social-control-btn" "sidebar should render compact social control buttons"
+assert_contains "$HOME_HTML" "social-controls" "desktop sidebar should keep separate social controls row"
+assert_contains "$HOME_HTML" "mobile-social-control" "sidebar should render mobile-only social controls"
 assert_not_contains "$HOME_HTML" "<h3>Recent Posts</h3>" "Recent Posts block should not be rendered in sidebar"
 assert_contains "$HOME_HTML" "sidebar-controls" "sidebar should render controls block"
 assert_not_contains "$HOME_HTML" "header-controls" "header controls should be removed"
 assert_contains "$HOME_HTML" "language-toggle" "sidebar should render language toggle button"
+assert_contains "$HOME_HTML" "fa-solid fa-language" "language toggle should include language icon"
 assert_not_contains "$HOME_HTML" "language-switch" "sidebar should not render old multi-language switch list"
 assert_contains "$HOME_HTML" ">EN<" "zh page should show EN toggle entry"
 assert_contains "$EN_HOME_HTML" ">中文<" "en page should show 中文 toggle entry"
@@ -74,11 +77,26 @@ assert_not_contains "$RECENT_HTML" "content-intro" "recent page should not inclu
 assert_contains "$HOME_HTML" "© Copyright 2022 - $CURRENT_YEAR" "copyright should include current year"
 assert_contains "$HOME_HTML" "fa-brands fa-github" "social links should use font-awesome icon classes"
 assert_contains "$HOME_HTML" "fontawesome-free" "head should load Font Awesome stylesheet"
+assert_not_contains "$HOME_HTML" "social-link-name" "social controls should hide verbose social labels"
 
 assert_contains "layouts/home.html" ".Paginate" "home template should support pagination"
 assert_contains "layouts/recent/list.html" ".Paginate" "recent template should support pagination"
-assert_contains "static/css/base.css" "font-size: 16px;" "social icons should be larger but within circles"
-assert_contains "static/css/base.css" "margin: 12px auto;" "profile image should be centered horizontally"
+assert_contains "static/css/base.css" "display: inline-flex;" "social links should keep compact button layout"
+assert_contains "static/css/mobile.css" ".profile {" "mobile styles should define profile behavior"
+assert_contains "static/css/mobile.css" "display: none;" "mobile profile should be hidden for simplified sidebar"
+assert_contains "static/css/mobile.css" "flex-wrap: nowrap;" "mobile controls should stay in one line"
+assert_contains "static/css/mobile.css" "overflow-x: auto;" "mobile controls should allow horizontal scrolling on small screens"
+assert_contains "static/css/mobile.css" "justify-content: center;" "mobile nav and controls should be horizontally centered"
+assert_contains "static/css/mobile.css" "align-items: center;" "mobile nav and controls should be vertically centered"
+assert_contains "static/css/mobile.css" "padding: 8px 10px;" "mobile nav and controls should use consistent vertical whitespace"
+assert_contains "static/css/base.css" ".social-links-icons {" "desktop social row should keep icon list container"
+assert_contains "static/css/base.css" "display: flex;" "desktop social row should keep horizontal icon layout"
+assert_contains "static/css/theme.css" ":root[data-theme=\"dark\"] .content-intro" "dark theme should style homepage quote intro"
+assert_contains "static/css/theme.css" ":root[data-theme=\"dark\"] .search input.search-input" "dark theme should style search input"
+assert_contains "static/css/theme.css" ":root[data-theme=\"light\"] .content-intro" "light theme should style homepage quote intro"
+assert_contains "static/css/base.css" ".mobile-social-control {" "desktop should hide mobile-only social controls"
+assert_contains "static/css/mobile.css" ".social-controls {" "mobile styles should hide desktop social row"
+assert_contains "static/css/mobile.css" ".mobile-social-control {" "mobile styles should show mobile social controls"
 
 if [ "$fail" -ne 0 ]; then
   exit 1
