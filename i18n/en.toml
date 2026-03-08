@@ -25,6 +25,21 @@ other = "Content"
 [friend_links]
 other = "Friend Links"
 
+[language_switch]
+other = "Language switch"
+
+[theme_toggle]
+other = "Toggle theme"
+
+[theme_auto]
+other = "Auto"
+
+[theme_light]
+other = "Light"
+
+[theme_dark]
+other = "Dark"
+
 [read_time]
 other = "min read"
 

@@ -3,13 +3,34 @@
   {{ with .Site.Params.home.intro }}
   <div class="content-intro">{{ . }}</div>
   {{ end }}
-  {{ with .Content }}
-  <h2 class="section-title">{{ i18n "home_content" | default "Content" }}</h2>
+
+  <h2 class="section-title section-title-with-icon">
+    <i class="fa-solid fa-file-lines section-icon" aria-hidden="true"></i>
+    {{ i18n "home_content" | default "Content" }}
+  </h2>
+
+  {{ $postPages := where .Site.RegularPages "Type" "in" (slice "post" "posts") }}
+  {{ $paginator := .Paginate $postPages }}
+  {{ range $paginator.Pages }}
   <div class="post">
-    <div class="post-content markdown-body">
+    <div class="post-title">
+      <h2><a href="{{ .Permalink }}" title="{{ .Title }}">{{ .Title }}</a></h2>
+    </div>
+    <div class="post-meta">
+      {{ .Date.Format "2006-01-02" }} · {{ .ReadingTime }} {{ i18n "read_time" | default "min read" }}
+    </div>
+    <div class="post-summary">
+      {{ with .Description }}
       {{ . }}
+      {{ else }}
+      {{ .Summary }}
+      {{ end }}
+      ...
     </div>
   </div>
   {{ end }}
+
+  {{ $.Scratch.Set "paginator" $paginator }}
+  {{- partial "pagination.html" . -}}
 </div>
 {{ end }}

@@ -14,4 +14,41 @@
     <div class="slogan">
         <p>{{ $slogan }}</p>
     </div>
+    <div class="header-controls">
+        {{ $homeByLang := dict }}
+        {{ range .Sites }}
+            {{ $homeByLang = merge $homeByLang (dict .Language.Lang .Home.RelPermalink) }}
+        {{ end }}
+        {{ $translationByLang := dict }}
+        {{ if .IsTranslated }}
+            {{ range .AllTranslations }}
+                {{ $translationByLang = merge $translationByLang (dict .Lang .RelPermalink) }}
+            {{ end }}
+        {{ else }}
+            {{ $translationByLang = merge $translationByLang (dict .Site.Language.Lang .RelPermalink) }}
+        {{ end }}
+
+        {{ if gt (len .Site.Languages) 1 }}
+        <div class="language-switch" aria-label="{{ i18n "language_switch" | default "Language switch" }}">
+            {{ range .Site.Languages }}
+                {{ $target := index $translationByLang .Lang }}
+                {{ if not $target }}
+                    {{ $target = index $homeByLang .Lang }}
+                {{ end }}
+                <a class="header-control-btn {{ if eq .Lang $.Site.Language.Lang }}is-active{{ end }}" href="{{ $target }}" lang="{{ .Lang }}">{{ upper .Lang }}</a>
+            {{ end }}
+        </div>
+        {{ end }}
+
+        <button
+            class="header-control-btn theme-toggle"
+            type="button"
+            data-theme-toggle
+            data-theme-light-label="{{ i18n "theme_light" | default "Light" }}"
+            data-theme-dark-label="{{ i18n "theme_dark" | default "Dark" }}"
+            aria-label="{{ i18n "theme_toggle" | default "Toggle theme" }}">
+            <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+            <span data-theme-toggle-text>{{ i18n "theme_auto" | default "Auto" }}</span>
+        </button>
+    </div>
 </div>

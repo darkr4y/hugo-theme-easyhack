@@ -28,10 +28,17 @@
         <ul class="sidebar-list social-links-icons">
             {{ range . }}
             {{ $label := .name | default .url }}
-            {{ $iconText := .icon | default (upper (substr $label 0 1)) }}
+            {{ $iconClass := .icon | default "" }}
+            {{ $iconText := upper (substr $label 0 1) }}
             <li class="social-link-item">
                 <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $label }}" title="{{ $label }}">
-                    <span class="social-link-icon">{{ $iconText }}</span>
+                    <span class="social-link-icon">
+                        {{ if $iconClass }}
+                        <i class="{{ $iconClass }}" aria-hidden="true"></i>
+                        {{ else }}
+                        {{ $iconText }}
+                        {{ end }}
+                    </span>
                 </a>
                 <span class="social-link-name">{{ $label }}</span>
             </li>

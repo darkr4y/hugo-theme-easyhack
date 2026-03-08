@@ -25,6 +25,21 @@ other = "内容"
 [friend_links]
 other = "友情链接"
 
+[language_switch]
+other = "语言切换"
+
+[theme_toggle]
+other = "切换主题"
+
+[theme_auto]
+other = "跟随系统"
+
+[theme_light]
+other = "浅色"
+
+[theme_dark]
+other = "深色"
+
 [read_time]
 other = "分钟阅读"
 

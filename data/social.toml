@@ -1,9 +1,9 @@
 [[links]]
 name = "GitHub"
-icon = "GH"
+icon = "fa-brands fa-github"
 url = "https://github.com/"
 
 [[links]]
 name = "RSS"
-icon = "RS"
+icon = "fa-solid fa-rss"
 url = "/index.xml"
