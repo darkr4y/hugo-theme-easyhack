@@ -97,6 +97,79 @@
     }
   }
 
+  function initDailyQuote() {
+    var quoteElement = document.querySelector("[data-daily-quote]");
+    if (!quoteElement) {
+      return;
+    }
+
+    var locale = (document.documentElement.lang || "zh-cn").toLowerCase();
+    var isZh = locale.indexOf("zh") === 0;
+    var quoteApi =
+      quoteElement.getAttribute("data-quote-api") ||
+      "https://v1.hitokoto.cn/?encode=json";
+    var dateLabel = quoteElement.getAttribute("data-date-label") || "今天是";
+    var separator = quoteElement.getAttribute("data-separator") || "：";
+    var loadingText =
+      quoteElement.getAttribute("data-loading-text") || "正在获取今日名言...";
+    var fallbackText =
+      quoteElement.getAttribute("data-fallback-text") || "保持热爱，持续学习。";
+
+    function todayText() {
+      var now = new Date();
+      var year = now.getFullYear();
+      var month = String(now.getMonth() + 1).padStart(2, "0");
+      var day = String(now.getDate()).padStart(2, "0");
+      if (isZh) {
+        return year + "年" + month + "月" + day + "日";
+      }
+      return year + "-" + month + "-" + day;
+    }
+
+    function prefixText() {
+      var dateText = todayText();
+      if (isZh) {
+        return dateLabel + dateText + separator;
+      }
+      return dateLabel + " " + dateText + separator + " ";
+    }
+
+    var prefix = prefixText();
+    quoteElement.textContent = isZh
+      ? loadingText + " " + prefix
+      : prefix + loadingText;
+
+    fetch(quoteApi, {
+      method: "GET",
+      headers: { Accept: "application/json" },
+    })
+      .then(function (response) {
+        if (!response.ok) {
+          throw new Error("quote api error: " + response.status);
+        }
+        return response.json();
+      })
+      .then(function (payload) {
+        var quote =
+          (payload && (payload.hitokoto || payload.quote || payload.text)) || "";
+        quote = String(quote).trim();
+        if (!quote) {
+          throw new Error("quote payload is empty");
+        }
+
+        var from =
+          (payload && (payload.from_who || payload.from || payload.source)) || "";
+        from = String(from).trim();
+        var sourceSuffix = from ? " —— " + from : "";
+        quoteElement.textContent = prefix + quote + sourceSuffix;
+      })
+      .catch(function () {
+        quoteElement.textContent = prefix + fallbackText;
+      });
+  }
+
+  initDailyQuote();
+
   if (window.console && typeof window.console.info === "function") {
     window.console.info("EasyHack theme assets loaded");
   }

@@ -64,6 +64,18 @@ other = "浅色"
 [theme_dark]
 other = "深色"
 
+[daily_quote_date_label]
+other = "今天是"
+
+[daily_quote_separator]
+other = "："
+
+[daily_quote_loading]
+other = "正在获取今日名言..."
+
+[daily_quote_fallback]
+other = "保持热爱，持续学习。"
+
 [read_time]
 other = "分钟阅读"
 

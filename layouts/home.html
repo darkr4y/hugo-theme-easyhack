@@ -1,11 +1,18 @@
 {{ define "main" }}
 <div class="content">
-  {{ with .Site.Params.home.intro }}
-  <div class="content-intro">{{ . }}</div>
-  {{ end }}
+  {{ $quoteAPI := .Site.Params.home.quote_api | default "https://v1.hitokoto.cn/?encode=json" }}
+  <div
+    class="content-intro"
+    data-daily-quote
+    data-quote-api="{{ $quoteAPI }}"
+    data-date-label="{{ i18n "daily_quote_date_label" | default "今天是" }}"
+    data-separator="{{ i18n "daily_quote_separator" | default "：" }}"
+    data-loading-text="{{ i18n "daily_quote_loading" | default "正在获取今日名言..." }}"
+    data-fallback-text="{{ i18n "daily_quote_fallback" | default "保持热爱，持续学习。" }}">
+    {{ i18n "daily_quote_loading" | default "正在获取今日名言..." }}
+  </div>
 
-  <h2 class="section-title section-title-with-icon">
-    <i class="fa-solid fa-file-lines section-icon" aria-hidden="true"></i>
+  <h2 class="section-title">
     {{ i18n "home_content" | default "Content" }}
   </h2>
 

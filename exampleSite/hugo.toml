@@ -46,6 +46,7 @@ theme = 'easyhack-theme'
 
   [params.home]
     intro = 'Focused writing for security research, tooling notes, and practical experiments.'
+    quote_api = 'https://v1.hitokoto.cn/?encode=json'
 
   [params.search]
     provider = 'local' # local | algolia

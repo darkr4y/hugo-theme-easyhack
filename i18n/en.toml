@@ -64,6 +64,18 @@ other = "Light"
 [theme_dark]
 other = "Dark"
 
+[daily_quote_date_label]
+other = "Today is"
+
+[daily_quote_separator]
+other = ":"
+
+[daily_quote_loading]
+other = "Loading daily quote..."
+
+[daily_quote_fallback]
+other = "Stay curious and keep learning."
+
 [read_time]
 other = "min read"
 

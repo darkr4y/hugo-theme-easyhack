@@ -81,17 +81,6 @@ a {
   border-bottom: 1px dashed #666666;
 }
 
-.section-title-with-icon {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.section-title-with-icon .section-icon {
-  color: var(--easyhack-accent);
-  font-size: 14px;
-}
-
 .sidebar-block {
   border-top: 1px dashed #666666;
   padding: 10px 16px;

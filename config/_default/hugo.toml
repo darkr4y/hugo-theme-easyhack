@@ -36,6 +36,7 @@
 
   [params.home]
     intro = "A clean Hugo theme for security notes and long-form technical posts."
+    quote_api = "https://v1.hitokoto.cn/?encode=json"
 
   [params.search]
     provider = "local" # local | algolia
