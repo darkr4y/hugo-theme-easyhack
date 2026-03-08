@@ -37,7 +37,7 @@ a {
 
 .logo {
     float: left;
-    margin: 0 20px 0 20px;
+    margin: 0 24px 0 28px;
     width: 80px;
     height: 80px;
     background-repeat: no-repeat;
@@ -173,9 +173,28 @@ a {
 
 .post-item {
     color: darkgray;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
-.post-item span {
+.post-item .link-title {
+    display: inline-block;
+    width: 120px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 0;
+    vertical-align: top;
+}
+
+.post-item .link-desc {
+    margin-left: 0;
+    flex: 1;
+    vertical-align: top;
+}
+
+.post-item span:not(.link-desc) {
     margin-left: 20px;
 }
 

@@ -5,8 +5,8 @@
   <ul class="post-list">
     {{ range . }}
     <li class="post-item">
-      <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
-      {{ with .description }}<span>{{ . }}</span>{{ end }}
+      <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="link-title">{{ .name }}</a>
+      {{ with .description }}<span class="link-desc">{{ . }}</span>{{ end }}
     </li>
     {{ end }}
   </ul>

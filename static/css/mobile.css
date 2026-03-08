@@ -81,6 +81,7 @@
         margin: 0 auto;
         padding: var(--sidebar-mobile-vpad) var(--sidebar-mobile-hpad);
         display: flex;
+        flex-direction: row;
         flex-wrap: wrap;
         justify-content: center;
         align-items: center;
