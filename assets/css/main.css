@@ -46,6 +46,7 @@ a {
 .sidebar-block {
   border-top: 1px dashed #666666;
   padding: 10px 16px;
+  text-align: center;
 }
 
 .sidebar-block h3 {
@@ -65,6 +66,46 @@ a {
 .sidebar-list li {
   margin: 6px 0;
   line-height: 1.35;
+}
+
+.social-links-icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 12px;
+}
+
+.social-link-item {
+  margin: 0;
+}
+
+.social-link-item a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px dashed #666666;
+  border-radius: 999px;
+  color: #111827;
+  text-decoration: none;
+}
+
+.social-link-item a:hover {
+  color: #0f766e;
+}
+
+.social-link-icon {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.social-link-name {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--easyhack-muted);
 }
 
 .post-tag {

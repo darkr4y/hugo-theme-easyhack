@@ -19,6 +19,12 @@ other = "Social Links"
 [recent_posts]
 other = "Recent Posts"
 
+[home_content]
+other = "Content"
+
+[friend_links]
+other = "Friend Links"
+
 [read_time]
 other = "min read"
 

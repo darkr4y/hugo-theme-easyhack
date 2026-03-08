@@ -1,0 +1,9 @@
+[[links]]
+name = "BlackH4t"
+url = "https://www.blackh4t.org/"
+description = "Security notes and personal blog"
+
+[[links]]
+name = "Hugo"
+url = "https://gohugo.io/"
+description = "Static site generator documentation"

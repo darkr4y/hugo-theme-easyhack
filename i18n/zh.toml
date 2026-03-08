@@ -19,6 +19,12 @@ other = "社交链接"
 [recent_posts]
 other = "最新文章"
 
+[home_content]
+other = "内容"
+
+[friend_links]
+other = "友情链接"
+
 [read_time]
 other = "分钟阅读"
 
