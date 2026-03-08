@@ -12,7 +12,7 @@ assert_contains() {
   local file="$1"
   local pattern="$2"
   local message="$3"
-  if ! rg -q --fixed-strings "$pattern" "$file"; then
+  if ! rg -q --fixed-strings -- "$pattern" "$file"; then
     echo "FAIL: $message"
     fail=1
   fi
@@ -22,7 +22,7 @@ assert_not_contains() {
   local file="$1"
   local pattern="$2"
   local message="$3"
-  if rg -q --fixed-strings "$pattern" "$file"; then
+  if rg -q --fixed-strings -- "$pattern" "$file"; then
     echo "FAIL: $message"
     fail=1
   fi
@@ -55,11 +55,19 @@ assert_not_contains "$HOME_HTML" "<h3>Recent Posts</h3>" "Recent Posts block sho
 assert_contains "$HOME_HTML" "sidebar-controls" "sidebar should render controls block"
 assert_not_contains "$HOME_HTML" "header-controls" "header controls should be removed"
 assert_contains "$HOME_HTML" "language-toggle" "sidebar should render language toggle button"
+assert_contains "$HOME_HTML" "data-lang-current=\"zh\"" "zh page should expose current language state"
+assert_contains "$HOME_HTML" "data-lang-target=\"en\"" "zh page should expose target language state"
+assert_contains "$EN_HOME_HTML" "data-lang-current=\"en\"" "en page should expose current language state"
+assert_contains "$EN_HOME_HTML" "data-lang-target=\"zh\"" "en page should expose target language state"
 assert_contains "$HOME_HTML" "fa-solid fa-language" "language toggle should include language icon"
 assert_not_contains "$HOME_HTML" "language-switch" "sidebar should not render old multi-language switch list"
 assert_contains "$HOME_HTML" ">EN<" "zh page should show EN toggle entry"
 assert_contains "$EN_HOME_HTML" ">中文<" "en page should show 中文 toggle entry"
 assert_contains "$HOME_HTML" "data-theme-toggle" "sidebar should render theme toggle button"
+assert_contains "$HOME_HTML" "data-theme-auto-label=\"跟随系统\"" "zh page should expose auto theme label"
+assert_contains "$EN_HOME_HTML" "data-theme-auto-label=\"Auto\"" "en page should expose auto theme label"
+assert_contains "$HOME_HTML" "data-theme-reset-hint=\"双击恢复跟随系统\"" "zh page should expose reset-to-auto hint"
+assert_contains "$EN_HOME_HTML" "data-theme-reset-hint=\"Double-click to follow system\"" "en page should expose reset-to-auto hint"
 assert_contains "$HOME_HTML" ">关于<" "zh sidebar navigation should include localized About"
 assert_contains "$HOME_HTML" ">友情链接<" "zh sidebar navigation should include localized Friend Links"
 assert_contains "$HOME_HTML" ">最新文章<" "zh sidebar navigation should include localized Recent Posts"
@@ -88,7 +96,9 @@ assert_contains "static/css/mobile.css" "flex-wrap: nowrap;" "mobile controls sh
 assert_contains "static/css/mobile.css" "overflow-x: auto;" "mobile controls should allow horizontal scrolling on small screens"
 assert_contains "static/css/mobile.css" "justify-content: center;" "mobile nav and controls should be horizontally centered"
 assert_contains "static/css/mobile.css" "align-items: center;" "mobile nav and controls should be vertically centered"
-assert_contains "static/css/mobile.css" "padding: 8px 10px;" "mobile nav and controls should use consistent vertical whitespace"
+assert_contains "static/css/mobile.css" "padding: var(--sidebar-mobile-vpad) var(--sidebar-mobile-hpad);" "mobile nav and controls should use consistent vertical whitespace"
+assert_contains "static/css/mobile.css" "--sidebar-mobile-vpad" "mobile sidebar should define a shared vertical spacing token"
+assert_contains "static/css/mobile.css" "padding-top: 0;" "mobile nav should not add extra top padding"
 assert_contains "static/css/base.css" ".social-links-icons {" "desktop social row should keep icon list container"
 assert_contains "static/css/base.css" "display: flex;" "desktop social row should keep horizontal icon layout"
 assert_contains "static/css/base.css" ".social-controls .social-control-btn {" "desktop social controls should have dedicated style scope"
@@ -101,6 +111,13 @@ assert_contains "static/css/mobile.css" ".social-controls {" "mobile styles shou
 assert_contains "static/css/mobile.css" ".mobile-social-control {" "mobile styles should show mobile social controls"
 assert_contains "static/css/mobile.css" ".sidebar-controls .sidebar-control-btn {" "mobile unified controls should normalize button sizing"
 assert_contains "static/css/mobile.css" "height: 28px;" "mobile unified controls should keep equal button heights"
+assert_contains "assets/js/main.js" "data-theme-auto-label" "theme state logic should support explicit auto label"
+assert_contains "assets/js/main.js" "getNextThemeMode" "theme switch should use explicit mode transitions"
+assert_contains "assets/js/main.js" "addEventListener(\"dblclick\"" "theme switch should support double-click reset"
+assert_contains "assets/js/main.js" "applyThemeMode(\"auto\", true)" "double-click should reset theme mode to auto"
+assert_contains "assets/js/main.js" "easyhack-daily-quote::" "daily quote should persist with per-day cache key"
+assert_contains "assets/js/main.js" "readCachedQuote" "daily quote should read cache before network request"
+assert_contains "assets/js/main.js" "writeCachedQuote" "daily quote should write cache after network request"
 
 if [ "$fail" -ne 0 ]; then
   exit 1

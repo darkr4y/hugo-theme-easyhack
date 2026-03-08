@@ -33,6 +33,9 @@
         <ul>
             {{ range .Site.Menus.main }}
                 {{ $url := .URL }}
+                {{ with .Page }}
+                    {{ $url = .RelPermalink }}
+                {{ end }}
                 {{ $menuName := .Name }}
                 {{ with .Identifier }}
                     {{ $menuName = i18n (printf "menu_%s" .) | default $menuName }}
@@ -51,7 +54,14 @@
             {{ if eq $switchLang "zh" }}
                 {{ $switchLabel = i18n "language_to_zh" | default "中文" }}
             {{ end }}
-            <a class="sidebar-control-btn language-toggle" href="{{ $switchURL }}" aria-label="{{ i18n "language_switch" | default "Language switch" }}">
+            <a
+                class="sidebar-control-btn language-toggle"
+                href="{{ $switchURL }}"
+                lang="{{ $switchLang }}"
+                hreflang="{{ $switchLang }}"
+                data-lang-current="{{ .Site.Language.Lang }}"
+                data-lang-target="{{ $switchLang }}"
+                aria-label="{{ i18n "language_switch" | default "Language switch" }}">
                 <i class="fa-solid fa-language" aria-hidden="true"></i>
                 <span>{{ $switchLabel }}</span>
             </a>
@@ -62,6 +72,8 @@
             data-theme-toggle
             data-theme-light-label="{{ i18n "theme_light" | default "Light" }}"
             data-theme-dark-label="{{ i18n "theme_dark" | default "Dark" }}"
+            data-theme-auto-label="{{ i18n "theme_auto" | default "Auto" }}"
+            title="{{ i18n "theme_reset_hint" | default "Click to cycle Auto/Dark/Light" }}"
             aria-label="{{ i18n "theme_toggle" | default "Toggle theme" }}">
             <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
             <span data-theme-toggle-text>{{ i18n "theme_auto" | default "Auto" }}</span>

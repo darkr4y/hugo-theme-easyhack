@@ -15,6 +15,11 @@
 }
 
 @media screen and (max-width: 880px) {
+    :root {
+        --sidebar-mobile-vpad: 8px;
+        --sidebar-mobile-hpad: 10px;
+    }
+
     .container {
         margin: 12px auto;
         max-width: 96%;
@@ -37,7 +42,7 @@
         justify-content: center;
         align-items: center;
         overflow-x: auto;
-        padding: 8px 10px;
+        padding: var(--sidebar-mobile-vpad) var(--sidebar-mobile-hpad);
     }
 
     .sidebar-controls .sidebar-control-btn {
@@ -74,7 +79,7 @@
 
     .nav ul {
         margin: 0 auto;
-        padding: 8px 10px;
+        padding: var(--sidebar-mobile-vpad) var(--sidebar-mobile-hpad);
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
@@ -95,6 +100,7 @@
         min-height: 28px;
         display: inline-flex;
         align-items: center;
+        line-height: 1;
     }
 
     .content {
@@ -149,12 +155,12 @@
 
     .nav {
         text-align: center;
-        padding-top: 6px;
+        padding-top: 0;
     }
 
     .nav ul {
         margin: 0 auto;
-        padding: 8px 10px;
+        padding: var(--sidebar-mobile-vpad) var(--sidebar-mobile-hpad);
         display: flex;
         flex-wrap: wrap;
         justify-content: center;

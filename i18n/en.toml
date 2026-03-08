@@ -64,6 +64,9 @@ other = "Light"
 [theme_dark]
 other = "Dark"
 
+[theme_reset_hint]
+other = "Click to cycle Auto/Dark/Light"
+
 [daily_quote_date_label]
 other = "Today is"
 

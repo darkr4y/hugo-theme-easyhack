@@ -1,10 +1,18 @@
 (function () {
-  var storageKey = "easyhack-theme";
+  var themeStorageKey = "easyhack-theme";
+  var quoteStoragePrefix = "easyhack-daily-quote::";
   var root = document.documentElement;
   var toggleButton = document.querySelector("[data-theme-toggle]");
   var toggleText = toggleButton
     ? toggleButton.querySelector("[data-theme-toggle-text]")
     : null;
+
+  function normalizeThemeMode(mode) {
+    if (mode === "dark" || mode === "light") {
+      return mode;
+    }
+    return "auto";
+  }
 
   function getSystemTheme() {
     if (!window.matchMedia) {
@@ -15,6 +23,17 @@
       : "light";
   }
 
+  function getNextThemeMode(mode) {
+    var normalizedMode = normalizeThemeMode(mode);
+    if (normalizedMode === "auto") {
+      return "dark";
+    }
+    if (normalizedMode === "dark") {
+      return "light";
+    }
+    return "auto";
+  }
+
   function updateToggleLabel(mode) {
     if (!toggleButton || !toggleText) {
       return;
@@ -23,33 +42,41 @@
     var lightLabel =
       toggleButton.getAttribute("data-theme-light-label") || "Light";
     var darkLabel = toggleButton.getAttribute("data-theme-dark-label") || "Dark";
+    var autoLabel = toggleButton.getAttribute("data-theme-auto-label") || "Auto";
+    var normalizedMode = normalizeThemeMode(mode);
 
-    if (mode === "dark") {
+    if (normalizedMode === "dark") {
       toggleText.textContent = darkLabel;
-      return;
-    }
-
-    if (mode === "light") {
+    } else if (normalizedMode === "light") {
       toggleText.textContent = lightLabel;
-      return;
+    } else {
+      toggleText.textContent = autoLabel;
     }
 
-    toggleText.textContent = getSystemTheme() === "dark" ? darkLabel : lightLabel;
+    toggleButton.setAttribute("data-theme-mode", normalizedMode);
+    toggleButton.setAttribute(
+      "aria-pressed",
+      normalizedMode === "auto" ? "false" : "true"
+    );
   }
 
-  function applyTheme(theme, persist) {
-    if (theme === "dark" || theme === "light") {
-      root.setAttribute("data-theme", theme);
+  function applyThemeMode(mode, persist) {
+    var normalizedMode = normalizeThemeMode(mode);
+
+    if (normalizedMode === "dark" || normalizedMode === "light") {
+      root.setAttribute("data-theme", normalizedMode);
     } else {
       root.removeAttribute("data-theme");
     }
 
+    root.setAttribute("data-theme-mode", normalizedMode);
+
     if (persist) {
       try {
-        if (theme === "dark" || theme === "light") {
-          window.localStorage.setItem(storageKey, theme);
+        if (normalizedMode === "dark" || normalizedMode === "light") {
+          window.localStorage.setItem(themeStorageKey, normalizedMode);
         } else {
-          window.localStorage.removeItem(storageKey);
+          window.localStorage.removeItem(themeStorageKey);
         }
       } catch (err) {
         if (window.console && typeof window.console.warn === "function") {
@@ -58,31 +85,26 @@
       }
     }
 
-    updateToggleLabel(theme || "auto");
+    updateToggleLabel(normalizedMode);
   }
 
-  var savedTheme = null;
-  try {
-    savedTheme = window.localStorage.getItem(storageKey);
-  } catch (err) {
-    savedTheme = null;
+  function getStoredThemeMode() {
+    try {
+      return normalizeThemeMode(window.localStorage.getItem(themeStorageKey));
+    } catch (err) {
+      return "auto";
+    }
   }
 
-  if (savedTheme === "dark" || savedTheme === "light") {
-    applyTheme(savedTheme, false);
-  } else {
-    updateToggleLabel("auto");
-  }
+  applyThemeMode(getStoredThemeMode(), false);
 
   if (toggleButton) {
     toggleButton.addEventListener("click", function () {
-      var currentTheme = root.getAttribute("data-theme");
-      if (currentTheme !== "dark" && currentTheme !== "light") {
-        currentTheme = getSystemTheme();
-      }
-
-      var nextTheme = currentTheme === "dark" ? "light" : "dark";
-      applyTheme(nextTheme, true);
+      var currentMode = normalizeThemeMode(
+        root.getAttribute("data-theme-mode") || getStoredThemeMode()
+      );
+      var nextMode = getNextThemeMode(currentMode);
+      applyThemeMode(nextMode, true);
     });
   }
 
@@ -90,8 +112,8 @@
     var media = window.matchMedia("(prefers-color-scheme: dark)");
     if (typeof media.addEventListener === "function") {
       media.addEventListener("change", function () {
-        if (!root.getAttribute("data-theme")) {
-          updateToggleLabel("auto");
+        if (normalizeThemeMode(root.getAttribute("data-theme-mode")) === "auto") {
+          applyThemeMode("auto", false);
         }
       });
     }
@@ -103,7 +125,11 @@
       return;
     }
 
-    var locale = (document.documentElement.lang || "zh-cn").toLowerCase();
+    var locale = (
+      root.getAttribute("data-lang") ||
+      document.documentElement.lang ||
+      "zh-cn"
+    ).toLowerCase();
     var isZh = locale.indexOf("zh") === 0;
     var quoteApi =
       quoteElement.getAttribute("data-quote-api") ||
@@ -115,15 +141,20 @@
     var fallbackText =
       quoteElement.getAttribute("data-fallback-text") || "保持热爱，持续学习。";
 
-    function todayText() {
+    function todayDateKey() {
       var now = new Date();
       var year = now.getFullYear();
       var month = String(now.getMonth() + 1).padStart(2, "0");
       var day = String(now.getDate()).padStart(2, "0");
-      if (isZh) {
-        return year + "年" + month + "月" + day + "日";
-      }
       return year + "-" + month + "-" + day;
+    }
+
+    function todayText() {
+      var dateKey = todayDateKey();
+      if (isZh) {
+        return dateKey.replace(/-/g, "年").replace(/年(\d{2})$/, "月$1日");
+      }
+      return dateKey;
     }
 
     function prefixText() {
@@ -134,7 +165,91 @@
       return dateLabel + " " + dateText + separator + " ";
     }
 
+    function getQuoteCacheKey() {
+      return (
+        quoteStoragePrefix +
+        todayDateKey() +
+        "::" +
+        encodeURIComponent(quoteApi)
+      );
+    }
+
+    function readCachedQuote() {
+      try {
+        var raw = window.localStorage.getItem(getQuoteCacheKey());
+        if (!raw) {
+          return null;
+        }
+
+        var payload = JSON.parse(raw);
+        if (!payload || typeof payload.quote !== "string") {
+          return null;
+        }
+
+        var cachedQuote = payload.quote.trim();
+        if (!cachedQuote) {
+          return null;
+        }
+
+        return {
+          quote: cachedQuote,
+          from: String(payload.from || "").trim(),
+        };
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function writeCachedQuote(quote, from) {
+      try {
+        window.localStorage.setItem(
+          getQuoteCacheKey(),
+          JSON.stringify({
+            quote: quote,
+            from: from,
+            date: todayDateKey(),
+          })
+        );
+      } catch (err) {
+        if (window.console && typeof window.console.warn === "function") {
+          window.console.warn("Unable to cache daily quote", err);
+        }
+      }
+    }
+
+    function cleanupQuoteCache() {
+      try {
+        var activeKey = getQuoteCacheKey();
+        var staleKeys = [];
+        var i = 0;
+
+        for (i = 0; i < window.localStorage.length; i += 1) {
+          var key = window.localStorage.key(i);
+          if (key && key.indexOf(quoteStoragePrefix) === 0 && key !== activeKey) {
+            staleKeys.push(key);
+          }
+        }
+
+        for (i = 0; i < staleKeys.length; i += 1) {
+          window.localStorage.removeItem(staleKeys[i]);
+        }
+      } catch (err) {
+        return;
+      }
+    }
+
+    function renderQuote(quote, from) {
+      var sourceSuffix = from ? " —— " + from : "";
+      quoteElement.textContent = prefix + quote + sourceSuffix;
+    }
+
     var prefix = prefixText();
+    var cachedQuote = readCachedQuote();
+    if (cachedQuote) {
+      renderQuote(cachedQuote.quote, cachedQuote.from);
+      return;
+    }
+
     quoteElement.textContent = isZh
       ? loadingText + " " + prefix
       : prefix + loadingText;
@@ -160,8 +275,10 @@
         var from =
           (payload && (payload.from_who || payload.from || payload.source)) || "";
         from = String(from).trim();
-        var sourceSuffix = from ? " —— " + from : "";
-        quoteElement.textContent = prefix + quote + sourceSuffix;
+
+        renderQuote(quote, from);
+        writeCachedQuote(quote, from);
+        cleanupQuoteCache();
       })
       .catch(function () {
         quoteElement.textContent = prefix + fallbackText;

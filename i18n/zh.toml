@@ -64,6 +64,9 @@ other = "浅色"
 [theme_dark]
 other = "深色"
 
+[theme_reset_hint]
+other = "单击循环切换 跟随系统/深色/浅色"
+
 [daily_quote_date_label]
 other = "今天是"
 

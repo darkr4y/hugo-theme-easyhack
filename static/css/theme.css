@@ -219,6 +219,12 @@
     :root:not([data-theme]) a[href]:hover {
         color: #3ba0e6;
     }
+
+    :root:not([data-theme]) .sidebar-control-btn {
+        background: transparent;
+        color: #d1d5db;
+        border-color: lightgray;
+    }
 }
 
 @media (prefers-color-scheme: dark) and (max-width: 880px) {
