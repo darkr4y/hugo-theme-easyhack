@@ -1,0 +1,23 @@
+{
+  "searchableAttributes": [
+    "title",
+    "unordered(description)",
+    "unordered(summary)",
+    "unordered(content)",
+    "unordered(tags)",
+    "unordered(categories)"
+  ],
+  "attributesForFaceting": [
+    "filterOnly(tags)",
+    "filterOnly(categories)",
+    "filterOnly(section)",
+    "filterOnly(lang)"
+  ],
+  "attributesToSnippet": [
+    "content:24"
+  ],
+  "snippetEllipsisText": "…",
+  "customRanking": [
+    "desc(date_unix)"
+  ]
+}

@@ -66,3 +66,8 @@ hits_per_page = 8
 ```
 
 Do not use Admin API keys in frontend code. Use Search-only API keys.
+
+More details:
+
+- Index contract and sync scripts: `docs/integrations/algolia.md`
+- CI example workflow: `.github/workflows/algolia-sync.example.yml`
