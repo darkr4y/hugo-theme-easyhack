@@ -50,14 +50,19 @@ fi
 
 assert_contains "$HOME_HTML" "social-links-icons" "sidebar social links should use icon-style layout"
 assert_not_contains "$HOME_HTML" "<h3>Recent Posts</h3>" "Recent Posts block should not be rendered in sidebar"
-assert_contains "$HOME_HTML" "header-controls" "header should render controls block"
-assert_contains "$HOME_HTML" "language-switch" "header should render language switcher"
-assert_contains "$HOME_HTML" ">ZH<" "language switcher should contain ZH option"
-assert_contains "$HOME_HTML" ">EN<" "language switcher should contain EN option"
-assert_contains "$HOME_HTML" "data-theme-toggle" "header should render theme toggle button"
-assert_contains "$HOME_HTML" ">About<" "sidebar navigation should include About"
-assert_contains "$HOME_HTML" ">Friend Links<" "sidebar navigation should include Friend Links"
-assert_contains "$HOME_HTML" ">Recent Posts<" "sidebar navigation should include Recent Posts entry"
+assert_contains "$HOME_HTML" "sidebar-controls" "sidebar should render controls block"
+assert_not_contains "$HOME_HTML" "header-controls" "header controls should be removed"
+assert_contains "$HOME_HTML" "language-toggle" "sidebar should render language toggle button"
+assert_not_contains "$HOME_HTML" "language-switch" "sidebar should not render old multi-language switch list"
+assert_contains "$HOME_HTML" ">EN<" "zh page should show EN toggle entry"
+assert_contains "$EN_HOME_HTML" ">中文<" "en page should show 中文 toggle entry"
+assert_contains "$HOME_HTML" "data-theme-toggle" "sidebar should render theme toggle button"
+assert_contains "$HOME_HTML" ">关于<" "zh sidebar navigation should include localized About"
+assert_contains "$HOME_HTML" ">友情链接<" "zh sidebar navigation should include localized Friend Links"
+assert_contains "$HOME_HTML" ">最新文章<" "zh sidebar navigation should include localized Recent Posts"
+assert_contains "$EN_HOME_HTML" ">About<" "en sidebar navigation should include About"
+assert_contains "$EN_HOME_HTML" ">Friend Links<" "en sidebar navigation should include Friend Links"
+assert_contains "$EN_HOME_HTML" ">Recent Posts<" "en sidebar navigation should include Recent Posts"
 assert_contains "$HOME_HTML" "<h2 class=\"section-title section-title-with-icon\">" "home page section title should include icon style"
 assert_contains "$HOME_HTML" "content-intro" "home page should keep intro block"
 assert_contains "$HOME_HTML" "<div class=\"post-summary\">" "home page content block should use post summary layout"
@@ -69,6 +74,8 @@ assert_contains "$HOME_HTML" "fontawesome-free" "head should load Font Awesome s
 
 assert_contains "layouts/home.html" ".Paginate" "home template should support pagination"
 assert_contains "layouts/recent/list.html" ".Paginate" "recent template should support pagination"
+assert_contains "assets/css/main.css" "font-size: 16px;" "social icons should be larger but within circles"
+assert_contains "assets/css/main.css" "margin: 12px auto;" "profile image should be centered horizontally"
 
 if [ "$fail" -ne 0 ]; then
   exit 1

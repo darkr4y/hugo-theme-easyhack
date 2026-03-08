@@ -11,25 +11,7 @@ a {
   color: var(--easyhack-accent);
 }
 
-.header {
-  position: relative;
-}
-
-.header-controls {
-  position: absolute;
-  right: 14px;
-  top: 12px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.language-switch {
-  display: flex;
-  gap: 6px;
-}
-
-.header-control-btn {
+.sidebar-control-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -41,12 +23,6 @@ a {
   line-height: 1.2;
   font-size: 12px;
   cursor: pointer;
-}
-
-.header-control-btn.is-active {
-  border-color: var(--easyhack-accent);
-  color: var(--easyhack-accent);
-  font-weight: 700;
 }
 
 .theme-toggle i {
@@ -63,6 +39,26 @@ a {
   top: 8px;
   width: 220px;
   flex: 0 0 220px;
+  text-align: center;
+}
+
+.profile {
+  text-align: center;
+}
+
+.profile img {
+  display: block;
+  margin: 12px auto;
+}
+
+.profile span {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+.nav ul {
+  margin: 10px auto;
 }
 
 .content {
@@ -100,6 +96,15 @@ a {
   border-top: 1px dashed #666666;
   padding: 10px 16px;
   text-align: center;
+}
+
+.sidebar-controls {
+  border-top: 1px dashed #666666;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
 .sidebar-block h3 {
@@ -155,7 +160,7 @@ a {
 }
 
 .social-link-icon i {
-  font-size: 13px;
+  font-size: 16px;
 }
 
 .social-link-name {
@@ -225,15 +230,10 @@ a {
   color: #4b5563 !important;
 }
 
-:root[data-theme="light"] .header-control-btn {
+:root[data-theme="light"] .sidebar-control-btn {
   background: #ffffff;
   color: #374151;
   border-color: #666666;
-}
-
-:root[data-theme="light"] .header-control-btn.is-active {
-  color: var(--easyhack-accent);
-  border-color: var(--easyhack-accent);
 }
 
 :root[data-theme="dark"] body {
@@ -276,22 +276,15 @@ a {
   color: #3ba0e6 !important;
 }
 
-:root[data-theme="dark"] .header-control-btn {
+:root[data-theme="dark"] .sidebar-control-btn {
   background: transparent;
   color: #d1d5db;
   border-color: lightgray;
 }
 
-:root[data-theme="dark"] .header-control-btn.is-active {
-  color: #67e8f9;
-  border-color: #67e8f9;
-}
-
 @media (max-width: 880px) {
-  .header-controls {
-    position: static;
-    margin: 0 20px 12px;
-    justify-content: flex-end;
+  .sidebar-controls {
+    justify-content: center;
   }
 
   .main {

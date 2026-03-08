@@ -25,8 +25,32 @@ other = "Content"
 [friend_links]
 other = "Friend Links"
 
+[menu_home]
+other = "Home"
+
+[menu_about]
+other = "About"
+
+[menu_recent_posts]
+other = "Recent Posts"
+
+[menu_posts]
+other = "Posts"
+
+[menu_friend_links]
+other = "Friend Links"
+
+[menu_search]
+other = "Search"
+
 [language_switch]
 other = "Language switch"
+
+[language_to_en]
+other = "EN"
+
+[language_to_zh]
+other = "中文"
 
 [theme_toggle]
 other = "Toggle theme"

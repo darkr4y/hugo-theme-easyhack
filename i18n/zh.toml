@@ -25,8 +25,32 @@ other = "内容"
 [friend_links]
 other = "友情链接"
 
+[menu_home]
+other = "首页"
+
+[menu_about]
+other = "关于"
+
+[menu_recent_posts]
+other = "最新文章"
+
+[menu_posts]
+other = "文章归档"
+
+[menu_friend_links]
+other = "友情链接"
+
+[menu_search]
+other = "搜索"
+
 [language_switch]
 other = "语言切换"
+
+[language_to_en]
+other = "EN"
+
+[language_to_zh]
+other = "中文"
 
 [theme_toggle]
 other = "切换主题"
