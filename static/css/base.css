@@ -277,9 +277,16 @@ a {
     line-height: 1;
 }
 
-.social-control-btn {
-    min-width: 30px;
-    padding: 4px 7px;
+.social-controls .sidebar-list li {
+    margin: 0;
+}
+
+.social-controls .social-control-btn {
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 999px;
     justify-content: center;
 }
 
@@ -299,6 +306,7 @@ a {
 
 .social-link-icon i {
     font-size: 16px;
+    line-height: 1;
 }
 
 .footer {

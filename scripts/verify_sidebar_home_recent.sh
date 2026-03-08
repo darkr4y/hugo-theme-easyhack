@@ -91,12 +91,16 @@ assert_contains "static/css/mobile.css" "align-items: center;" "mobile nav and c
 assert_contains "static/css/mobile.css" "padding: 8px 10px;" "mobile nav and controls should use consistent vertical whitespace"
 assert_contains "static/css/base.css" ".social-links-icons {" "desktop social row should keep icon list container"
 assert_contains "static/css/base.css" "display: flex;" "desktop social row should keep horizontal icon layout"
+assert_contains "static/css/base.css" ".social-controls .social-control-btn {" "desktop social controls should have dedicated style scope"
+assert_contains "static/css/base.css" "border-radius: 999px;" "desktop social controls should keep circular style"
 assert_contains "static/css/theme.css" ":root[data-theme=\"dark\"] .content-intro" "dark theme should style homepage quote intro"
 assert_contains "static/css/theme.css" ":root[data-theme=\"dark\"] .search input.search-input" "dark theme should style search input"
 assert_contains "static/css/theme.css" ":root[data-theme=\"light\"] .content-intro" "light theme should style homepage quote intro"
 assert_contains "static/css/base.css" ".mobile-social-control {" "desktop should hide mobile-only social controls"
 assert_contains "static/css/mobile.css" ".social-controls {" "mobile styles should hide desktop social row"
 assert_contains "static/css/mobile.css" ".mobile-social-control {" "mobile styles should show mobile social controls"
+assert_contains "static/css/mobile.css" ".sidebar-controls .sidebar-control-btn {" "mobile unified controls should normalize button sizing"
+assert_contains "static/css/mobile.css" "height: 28px;" "mobile unified controls should keep equal button heights"
 
 if [ "$fail" -ne 0 ]; then
   exit 1
