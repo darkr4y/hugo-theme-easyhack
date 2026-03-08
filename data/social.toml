@@ -4,6 +4,11 @@ icon = "fa-brands fa-github"
 url = "https://github.com/"
 
 [[links]]
+name = "X"
+icon = "fa-brands fa-x-twitter"
+url = "https://x.com/easyhack_demo"
+
+[[links]]
 name = "RSS"
 icon = "fa-solid fa-rss"
 url = "/index.xml"

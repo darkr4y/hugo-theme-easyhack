@@ -17,13 +17,13 @@ other = "Search is not configured yet."
 other = "Social Links"
 
 [recent_posts]
-other = "Recent Posts"
+other = "Recent"
 
 [home_content]
 other = "Content"
 
 [friend_links]
-other = "Friend Links"
+other = "Links"
 
 [menu_home]
 other = "Home"
@@ -32,13 +32,13 @@ other = "Home"
 other = "About"
 
 [menu_recent_posts]
-other = "Recent Posts"
+other = "Recent"
 
 [menu_posts]
 other = "Posts"
 
 [menu_friend_links]
-other = "Friend Links"
+other = "Links"
 
 [menu_search]
 other = "Search"
@@ -87,3 +87,6 @@ other = "Prev"
 
 [pagination_next]
 other = "Next"
+
+[pagination_page_status]
+other = "Page {{ .PageNumber }} of {{ .TotalPages }}"

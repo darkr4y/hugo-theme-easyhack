@@ -7,7 +7,7 @@
         {{ if $pag.HasPrev }}
             <a href="{{ $pag.Prev.URL }}">{{ i18n "pagination_prev" | default "Prev" }}</a>
         {{ end }}
-        <span class="page-number">Page {{ $pag.PageNumber }} of {{ $pag.TotalPages }}</span>
+        <span class="page-number">{{ i18n "pagination_page_status" (dict "PageNumber" $pag.PageNumber "TotalPages" $pag.TotalPages) | default (printf "Page %d of %d" $pag.PageNumber $pag.TotalPages) }}</span>
         {{ if $pag.HasNext }}
             <a href="{{ $pag.Next.URL }}">{{ i18n "pagination_next" | default "Next" }}</a>
         {{ end }}

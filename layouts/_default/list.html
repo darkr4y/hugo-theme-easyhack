@@ -3,11 +3,9 @@
 <div class="content">
     <ul class="post-list">
     {{ $posts := where .Site.RegularPages "Type" "in" (slice "post" "posts") }}
-    
     {{ $grouped := $posts.GroupByDate "2006" }}
-    {{ $paginated := .Paginate $grouped }}
 
-        {{ range $paginated.PageGroups }}
+        {{ range $grouped }}
             <h2>{{ .Key }}</h2>
             {{ range .Pages }}
             <li class="post-item">
@@ -18,9 +16,6 @@
         {{ end }}
 
     </ul>
-
-    {{ $.Scratch.Set "paginator" $paginated }}
-    {{- partial "pagination.html" . -}}
 
 </div> 
 
