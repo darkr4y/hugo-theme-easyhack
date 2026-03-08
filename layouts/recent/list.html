@@ -2,14 +2,15 @@
 <div class="content">
   <h2 class="section-title">{{ i18n "recent_posts" | default "Recent Posts" }}</h2>
   {{ $postPages := where .Site.RegularPages "Type" "in" (slice "post" "posts") }}
-  {{ $paginator := .Paginate $postPages }}
+  {{ $sortedPages := sort $postPages "Lastmod" "desc" }}
+  {{ $paginator := .Paginate $sortedPages }}
   {{ range $paginator.Pages }}
   <div class="post">
     <div class="post-title">
-      <h2><a href="{{ .Permalink }}" title="{{ .Title }}">{{ .Title }}</a></h2>
+      <h2><a href="{{ .RelPermalink }}" title="{{ .Title }}">{{ .Title }}</a></h2>
     </div>
     <div class="post-meta">
-      {{ .Date.Format "2006-01-02" }} · {{ .ReadingTime }} {{ i18n "read_time" | default "min read" }}
+      <span class="post-update">{{ i18n "updated" | default "Updated" }}: {{ .Lastmod.Format "2006-01-02" }}</span> · {{ .ReadingTime }} {{ i18n "read_time" | default "min read" }}
     </div>
     <div class="post-summary">
       {{ with .Description }}

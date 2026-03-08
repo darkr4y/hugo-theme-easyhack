@@ -17,14 +17,15 @@
   </h2>
 
   {{ $postPages := where .Site.RegularPages "Type" "in" (slice "post" "posts") }}
-  {{ $paginator := .Paginate $postPages }}
+  {{ $sortedPages := sort $postPages "Date" "desc" }}
+  {{ $paginator := .Paginate $sortedPages }}
   {{ range $paginator.Pages }}
   <div class="post">
     <div class="post-title">
-      <h2><a href="{{ .Permalink }}" title="{{ .Title }}">{{ .Title }}</a></h2>
+      <h2><a href="{{ .RelPermalink }}" title="{{ .Title }}">{{ .Title }}</a></h2>
     </div>
     <div class="post-meta">
-      {{ .Date.Format "2006-01-02" }} · {{ .ReadingTime }} {{ i18n "read_time" | default "min read" }}
+      <span class="post-date">{{ i18n "published" | default "Published" }}: {{ .Date.Format "2006-01-02" }}</span> · {{ .ReadingTime }} {{ i18n "read_time" | default "min read" }}
     </div>
     <div class="post-summary">
       {{ with .Description }}

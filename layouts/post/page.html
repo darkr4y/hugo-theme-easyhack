@@ -7,6 +7,14 @@
             <div class="post-meta">
                 Create: {{ .PublishDate.Local | time.Format "2006-01-02 15:04" }} | Update: {{ .Lastmod.Local | time.Format "2006-01-02 15:04" }} | {{ .ReadingTime }} {{ i18n "read_time" | default "min read" }}
             </div>
+            {{ with .Params.categories }}
+            <div class="post-catagory">
+                Categories:
+                {{ range $idx, $cat := . }}
+                    {{ if gt $idx 0 }}, {{ end }}<a href="{{ "/categories/" | relURL }}{{ $cat | urlize }}/">{{ $cat }}</a>
+                {{ end }}
+            </div>
+            {{ end }}
             {{ with .Params.tags }}
             <div class="post-tag">
                 Tags:
