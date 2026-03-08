@@ -90,3 +90,9 @@ other = "Next"
 
 [pagination_page_status]
 other = "Page {{ .PageNumber }} of {{ .TotalPages }}"
+
+[published]
+other = "Published"
+
+[updated]
+other = "Updated"

@@ -90,3 +90,9 @@ other = "下一页"
 
 [pagination_page_status]
 other = "第 {{ .PageNumber }} / {{ .TotalPages }} 页"
+
+[published]
+other = "发布于"
+
+[updated]
+other = "更新于"
