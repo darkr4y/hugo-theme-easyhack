@@ -19,13 +19,6 @@
     <link rel="stylesheet" href="{{ "css/github-markdown.css" | relURL }}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
-    {{ with resources.Get "css/main.css" }}
-        {{ with . | minify | fingerprint }}
-    <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
-        {{ end }}
-    {{ else }}
-    <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
-    {{ end }}
     <!-- javascript -->
     {{ with resources.Get "js/main.js" }}
         {{ with . | minify | fingerprint }}

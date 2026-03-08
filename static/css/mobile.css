@@ -1,0 +1,145 @@
+@media screen and (min-width: 1201px) {
+
+}
+
+@media screen and (max-width: 1024px) {
+    .container {
+        max-width: 96%;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .container {
+        max-width: 96%;
+    }
+}
+
+@media screen and (max-width: 880px) {
+    .container {
+        margin: 12px auto;
+        max-width: 96%;
+    }
+
+    .main {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        margin: 10px auto;
+        position: relative;
+        left: auto;
+    }
+
+    .sidebar-controls {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .nav ul {
+        margin: 0 auto;
+        padding: 6px 10px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px 12px;
+    }
+
+    .nav li {
+        float: none;
+        font-size: 17px;
+        margin: 0;
+    }
+
+    .content {
+        margin: 0;
+        min-height: auto;
+        border-top: 1px dashed #666666;
+        border-left: 0 !important;
+        padding: 12px;
+    }
+
+    .content-intro,
+    .section-title,
+    .post,
+    .post-list {
+        margin-left: 12px;
+        margin-right: 12px;
+    }
+
+    .search {
+        margin: 14px 12px;
+    }
+
+    .search input.search-input {
+        max-width: 100%;
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    .container {
+        max-width: 96%;
+    }
+
+    .header {
+        text-align: center;
+    }
+
+    .logo {
+        display: none;
+    }
+
+    .sidebar {
+        margin: 10px auto;
+        position: relative;
+        
+    }
+
+    .profile {
+        display: block;
+    }
+
+    .profile img {
+        width: 96px;
+        height: 96px;
+    }
+
+    .nav {
+        text-align: center;
+        padding-top: 6px;
+    }
+
+    .nav ul {
+        margin: 0 auto;
+        padding: 0 10px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px 10px;
+    }
+
+    .nav li {
+        float: none;
+        font-size: 16px;
+        margin: 0;
+    }
+
+    .nav a {
+        margin: 0;
+    }
+    
+    .content {
+        margin: 10px auto;
+        min-height: auto;
+        vertical-align: top;
+        background-color: #FFFFFF;
+        padding: 10px;
+        border-top: 1px dashed #666666;
+        border-left: initial !important;
+    }
+
+    .search input.search-input {
+        width: 100%;
+    }
+}

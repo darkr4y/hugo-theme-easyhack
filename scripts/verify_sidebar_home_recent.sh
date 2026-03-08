@@ -77,8 +77,8 @@ assert_contains "$HOME_HTML" "fontawesome-free" "head should load Font Awesome s
 
 assert_contains "layouts/home.html" ".Paginate" "home template should support pagination"
 assert_contains "layouts/recent/list.html" ".Paginate" "recent template should support pagination"
-assert_contains "assets/css/main.css" "font-size: 16px;" "social icons should be larger but within circles"
-assert_contains "assets/css/main.css" "margin: 12px auto;" "profile image should be centered horizontally"
+assert_contains "static/css/base.css" "font-size: 16px;" "social icons should be larger but within circles"
+assert_contains "static/css/base.css" "margin: 12px auto;" "profile image should be centered horizontally"
 
 if [ "$fail" -ne 0 ]; then
   exit 1

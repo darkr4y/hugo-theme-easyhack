@@ -1,0 +1,410 @@
+/* by darkray */
+
+:root {
+    --easyhack-accent: #0f766e;
+    --easyhack-muted: #6b7280;
+}
+
+a {
+    text-underline-offset: .12em;
+}
+
+.container {
+    margin: 24px auto;
+    max-width: 960px;
+    border: 1px dashed #666666;
+    padding: 0;
+
+}
+
+
+.header {
+    background-color: #FFFFFF;
+    border-bottom: 1px dashed #666666;
+    padding: 0;
+    letter-spacing: .01em;
+}
+
+.header a {
+    color: inherit;
+    text-decoration: none;
+    background: 0 0;
+}
+
+.header .title h1 {
+    color: var(--easyhack-accent);
+}
+
+.logo {
+    float: left;
+    margin: 0 20px 0 20px;
+    width: 80px;
+    height: 80px;
+    background-repeat: no-repeat;
+    background-size: 80px 80px;
+    border-radius: 5px;
+    -webkit-filter: grayscale(100%);
+    filter: grayscale(100%);
+}
+
+
+.title h1 {  
+    line-height: 2rem;
+    padding: 5px 0 0 0;
+    margin: 18px 0 16px 0;
+}
+
+.slogan p {
+    margin: 0 0 24px 0;
+    color: grey;
+}
+
+.main {
+    position: relative;
+}
+
+.main a {
+    text-decoration-color: initial;
+    color:black;
+    text-decoration: none;
+}
+
+.main a:hover {
+    color:darkgray;
+}
+
+.sidebar {
+    position: absolute;
+    left: 0px;
+    width: 200px;
+    vertical-align: top;
+    background-color: #FFFFFF;
+    padding: 0;
+    text-align: center;
+
+}
+
+.content {
+    margin-left: 200px;
+    min-height: 600px;
+    vertical-align: top;
+    background-color: #FFFFFF;
+    padding: 10px;
+    border-left: 1px dashed #666666;
+}
+
+.content-intro {
+    margin: 20px;
+    padding: 12px 14px;
+    border: 1px dashed #666666;
+    color: var(--easyhack-muted);
+    background: #f8fafc;
+}
+
+.section-title {
+    margin: 20px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed #666666;
+}
+
+
+.post {
+    margin: 20px 20px 0 20px;
+    padding-bottom: 10px;
+}
+
+.post-title {
+    margin: 2px 0;
+}
+
+.post-title h2 {
+    margin: 0;
+}
+
+.post-meta {
+    margin: 2px 0;
+    color: darkgray;
+}
+
+.post-summary {
+    margin: 4px 0;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed #666666;
+}
+
+.post-catagory {
+    margin: 2px 0;
+}
+
+.post-tag {
+    margin: 2px 0;
+}
+
+.post-content {
+    margin: 2px 0;
+}
+
+.markdown-body {
+    box-sizing: border-box;
+    min-width: 200px;
+    max-width: 980px;
+    margin: 10px auto;
+    padding: 0;
+}
+
+/*
+.post-content img,.post-content video {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: auto;
+}
+*/
+
+.post-list {
+  
+    list-style-type: none;
+    text-transform: none;
+    margin: 20px;
+    padding: 0 0 30px 0;
+    border-bottom: 1px dashed #666666;
+    
+}
+
+.post-item {
+    color: darkgray;
+}
+
+.post-item span {
+    margin-left: 20px;
+}
+
+.profile {
+    border-bottom: 1px dashed #666666;
+}
+
+.profile img {
+    width: 120px;
+    height: 120px;
+    display: block;
+    margin: 12px auto;
+}
+
+.profile span {
+    display: inline-block;
+    text-align:center;
+    width: 100%;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.nav ul {
+    color: #000000;
+    list-style-type: none;
+    margin: 10px auto;
+    padding: 5px 10px;
+    text-transform: none;
+}
+
+.nav li {
+    text-align: center;
+    font-size: 18px;
+    margin: 4px 0;
+}
+
+.sidebar-block {
+    border-top: 1px dashed #666666;
+    padding: 10px 16px;
+    text-align: center;
+}
+
+.sidebar-controls {
+    border-top: 1px dashed #666666;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.sidebar-control-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px dashed #666666;
+    background: #ffffff;
+    color: #374151;
+    text-decoration: none;
+    padding: 3px 8px;
+    line-height: 1.2;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.theme-toggle i {
+    font-size: 11px;
+}
+
+.sidebar-block h3 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    color: #374151;
+}
+
+.sidebar-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sidebar-list li {
+    margin: 6px 0;
+    line-height: 1.35;
+}
+
+.social-links-icons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 12px;
+}
+
+.social-link-item {
+    margin: 0;
+}
+
+.social-link-item a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px dashed #666666;
+    border-radius: 999px;
+    color: #111827;
+    text-decoration: none;
+}
+
+.social-link-item a:hover {
+    color: #0f766e;
+}
+
+.social-link-icon {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .03em;
+}
+
+.social-link-icon i {
+    font-size: 16px;
+}
+
+.social-link-name {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+
+.footer {
+    border-top: 1px dashed #666666;
+    margin-bottom: 0;
+    background: #FFFFFF;
+    text-align: center;
+    padding: 4px;
+}
+
+.footer a {
+    text-decoration-color: initial;
+    color:lightgray;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color:black;
+}
+
+.footer p {
+    margin: 2px;
+    padding: 0;
+}
+
+.search {
+    margin: 20px;
+}
+
+.search input.search-input {
+    background: #FFFFFF;
+    border: 1px dashed #666666;
+    color: #000000;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    line-height: 18px;
+}
+
+
+
+.search-result ul {
+    list-style-type: none;
+    padding: 0px;
+}
+
+.search-result li {
+    margin: 2em auto;
+}
+
+.search-result a {
+    line-height: 1.2;
+    font-weight: bold;
+    color: black;
+    text-transform: capitalize;
+    background-image: none;
+}
+
+.search-result a:hover {
+    color: darkgray;
+  
+}
+    
+.search-result p {
+    margin: 0.4em auto;
+    max-height: 13em;
+    overflow: hidden;
+    text-align: justify;
+}
+
+.search-result em {
+    color: blue;
+    border-bottom: 1px dashed red;
+    font-weight: bold;
+    font-style: normal;
+}
+
+.search-no-result {
+    display: none;
+    padding-bottom: 0.5em;
+    color: grey;
+}
+  
+.pagination {
+    text-align: center;
+}
+
+.markdown-body img {
+    border-radius: 4px;
+}
+
+body {
+    font-size: 14px;
+    font-family: "lucida grande", "lucida sans unicode", lucida, helvetica, "Hiragino Sans GB", "MicrosoftYaHei", "WenQuanYi Micro Hei", sans-serif;
+    font-weight: 400;
+    line-height: 1.725;
+    text-rendering: geometricPrecision;
+    min-height: 100%;
+}

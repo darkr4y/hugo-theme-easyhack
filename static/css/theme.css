@@ -1,0 +1,164 @@
+:root[data-theme="light"] body {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+}
+
+:root[data-theme="light"] .container,
+:root[data-theme="light"] .header,
+:root[data-theme="light"] .main,
+:root[data-theme="light"] .sidebar,
+:root[data-theme="light"] .content,
+:root[data-theme="light"] .footer {
+    background-color: #FFFFFF !important;
+}
+
+:root[data-theme="light"] .container {
+    border: 1px dashed #666666 !important;
+}
+
+:root[data-theme="light"] .header,
+:root[data-theme="light"] .profile,
+:root[data-theme="light"] .post-summary {
+    border-bottom: 1px dashed #666666 !important;
+}
+
+:root[data-theme="light"] .content {
+    border-left: 1px dashed #666666 !important;
+}
+
+:root[data-theme="light"] .footer {
+    border-top: 1px dashed #666666 !important;
+}
+
+:root[data-theme="light"] a[href] {
+    color: #000000 !important;
+}
+
+:root[data-theme="light"] a[href]:hover {
+    color: #4b5563 !important;
+}
+
+:root[data-theme="light"] .sidebar-control-btn {
+    background: #FFFFFF;
+    color: #374151;
+    border-color: #666666;
+}
+
+:root[data-theme="dark"] body {
+    background-color: #222222 !important;
+    color: #aaaaaa !important;
+}
+
+:root[data-theme="dark"] .container,
+:root[data-theme="dark"] .header,
+:root[data-theme="dark"] .main,
+:root[data-theme="dark"] .sidebar,
+:root[data-theme="dark"] .content,
+:root[data-theme="dark"] .footer {
+    background-color: initial !important;
+}
+
+:root[data-theme="dark"] .container {
+    border: 1px dashed lightgray !important;
+}
+
+:root[data-theme="dark"] .header,
+:root[data-theme="dark"] .profile,
+:root[data-theme="dark"] .post-summary {
+    border-bottom: 1px dashed lightgray !important;
+}
+
+:root[data-theme="dark"] .content {
+    border-left: 1px dashed lightgray !important;
+}
+
+:root[data-theme="dark"] .footer {
+    border-top: 1px dashed lightgray !important;
+}
+
+:root[data-theme="dark"] a[href] {
+    color: #aaaaaa !important;
+}
+
+:root[data-theme="dark"] a[href]:hover {
+    color: #3ba0e6 !important;
+}
+
+:root[data-theme="dark"] .sidebar-control-btn {
+    background: transparent;
+    color: #d1d5db;
+    border-color: lightgray;
+}
+
+@media screen and (max-width: 880px) {
+    :root[data-theme="light"] .content,
+    :root[data-theme="dark"] .content {
+        border-left: 0 !important;
+        border-top: 1px dashed #666666 !important;
+    }
+}
+
+/* Auto mode: apply dark scheme only when user has not selected an explicit theme. */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) body {
+        background-color: #222;
+        color: #aaa;
+    }
+
+    :root:not([data-theme]) .container,
+    :root:not([data-theme]) .header,
+    :root:not([data-theme]) .main,
+    :root:not([data-theme]) .sidebar,
+    :root:not([data-theme]) .content,
+    :root:not([data-theme]) .footer {
+        background-color: initial !important;
+    }
+
+    :root:not([data-theme]) .container {
+        border: 1px dashed lightgray;
+    }
+
+    :root:not([data-theme]) .header,
+    :root:not([data-theme]) .profile,
+    :root:not([data-theme]) .post-summary {
+        border-bottom: 1px dashed lightgray;
+    }
+
+    :root:not([data-theme]) .content {
+        border-left: 1px dashed lightgray;
+    }
+
+    :root:not([data-theme]) .footer {
+        border-top: 1px dashed lightgray;
+    }
+
+    :root:not([data-theme]) .markdown-body {
+        background-color: #222;
+        color: #aaa;
+    }
+
+    :root:not([data-theme]) .search input.search-input {
+        background-color: #222;
+        border: 1px dashed lightgray;
+        color: #FFFFFF;
+    }
+
+    :root:not([data-theme]) .search-result em {
+        color: #FFFFFF;
+    }
+
+    :root:not([data-theme]) a[href] {
+        color: #aaa;
+    }
+
+    :root:not([data-theme]) a[href]:hover {
+        color: #3ba0e6;
+    }
+}
+
+@media (prefers-color-scheme: dark) and (max-width: 880px) {
+    :root:not([data-theme]) .content {
+        border-left: 0;
+        border-top: 1px dashed #666666;
+    }
+}
