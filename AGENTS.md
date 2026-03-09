@@ -1,6 +1,6 @@
 # EasyHack Hugo Theme - Agent Guidelines
 
-**Last Updated**: 2026-03-08  
+**Last Updated**: 2026-03-09  
 **Hugo Version**: v0.157.0+ (Using v0.146.0+ new template system)  
 **Theme**: Hugo Theme
 
@@ -36,7 +36,7 @@ easyhack-theme/
 │   ├── index.json        # JSON output format
 │   └── robots.txt        # Robots metadata
 ├── assets/
-│   ├── css/              # SCSS stylesheets
+│   ├── css/              # CSS stylesheets (Hugo Pipes)
 │   └── js/               # JavaScript files
 ├── i18n/
 │   ├── zh.toml           # Chinese translations
@@ -111,6 +111,29 @@ easyhack-theme/
 
 **Exception**: Links in `_partials/head.html` use `.Permalink` for canonical and RSS (correct).
 
+## CSS Pipeline & Naming
+
+### CSS Build Pipeline
+- Main site styles are generated in `layouts/_partials/head.html` via Hugo Pipes:
+	- `assets/css/base.css`
+	- `assets/css/mobile.css`
+	- `assets/css/theme.css`
+- These are concatenated/minified/fingerprinted into one `main.css` output.
+- `assets/css/main.css` is an entrypoint note file and is not using `@import` for runtime loading.
+
+### Conditional Stylesheet Loading
+- `assets/css/github-markdown.css` is loaded only for `.IsPage` pages in `layouts/_partials/head.html`.
+- Do not convert this back to site-wide loading unless explicitly required.
+
+### Naming Conventions (Current)
+- Use lowercase kebab-case CSS classes.
+- Prefer semantic classes over anonymous wrappers.
+- Canonical class for categories is `.post-category`.
+- Keep `.post-catagory` only as compatibility alias in CSS (legacy typo support).
+- For list rows, prefer:
+	- `.post-item-title`
+	- `.post-item-link`
+
 ## Internationalization (i18n)
 
 ### Translation Files
@@ -179,6 +202,7 @@ hugo --themesDir ../..
 ### DO ✅
 - Use `.RelPermalink` for internal content links
 - Use `_partials/` for reusable components
+- Keep CSS naming semantic and consistent with template classes
 - Group content-type-specific templates in subdirectories (e.g., `post/`)
 - Add translations before adding new UI text
 - Test with `hugo --themesDir ../..` before commit
@@ -190,6 +214,8 @@ hugo --themesDir ../..
 - Create duplicate templates with identical content
 - Use old naming conventions (`index.html`, `single.html`)
 - Skip internationalization for user-facing strings
+- Reintroduce `@import` in `assets/css/main.css`
+- Rename/remove legacy class aliases without compatibility check
 - Store generated `public/` directory in version control
 
 ## Potential Pitfalls

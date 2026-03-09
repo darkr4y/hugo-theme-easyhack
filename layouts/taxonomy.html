@@ -6,7 +6,7 @@
     </div>
     <ul class="post-list">
       {{ range .Pages }}
-      <li class="post-item"><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      <li class="post-item"><span class="post-item-title"><a class="post-item-link" href="{{ .RelPermalink }}">{{ .Title }}</a></span></li>
       {{ end }}
     </ul>
   </div>

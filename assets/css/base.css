@@ -196,7 +196,8 @@ a {
     border-bottom: var(--border-style);
 }
 
-.post-catagory {
+.post-catagory,
+.post-category {
     margin: 2px 0;
 }
 
@@ -248,8 +249,12 @@ a {
     vertical-align: top;
 }
 
-.post-item span:not(.link-desc) {
+.post-item-title {
     margin-left: var(--space-xl);
+}
+
+.post-item-link {
+    color: inherit;
 }
 
 .profile {

@@ -9,7 +9,7 @@
     {{ range .Pages }}
     <li class="post-item">
       {{ .Date.Format "2006-01-02" }}
-      <span><a href="{{ .RelPermalink }}"> {{ .Title }}</a></span>
+      <span class="post-item-title"><a class="post-item-link" href="{{ .RelPermalink }}"> {{ .Title }}</a></span>
     </li>
     {{ end }}
     {{ end }}
