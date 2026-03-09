@@ -56,47 +56,66 @@ a {
 .header {
     background-color: var(--color-bg);
     border-bottom: var(--border-style);
-    padding: 0;
+    padding: var(--space-2xl) 0;
     letter-spacing: .01em;
     display: flex;
     align-items: center;
 }
 
-.header a {
+.header .title h1 {
+    color: var(--easyhack-accent);
+    overflow-wrap: anywhere;
+}
+
+.header .title-link {
     color: inherit;
     text-decoration: none;
     background: 0 0;
 }
 
-.header .title h1 {
-    color: var(--easyhack-accent);
+.header .title-link:hover {
+    color: var(--color-link-hover);
+}
+
+.header .title-link:focus-visible {
+    outline: 2px dashed var(--easyhack-accent);
+    outline-offset: 4px;
 }
 
 .logo {
-    margin: 0 var(--space-2xl) 0 var(--space-3xl);
+    margin: 0 var(--space-2xl);
     width: var(--logo-size);
     height: var(--logo-size);
-    background-repeat: no-repeat;
-    background-size: var(--logo-size) var(--logo-size);
+    display: block;
+    object-fit: cover;
     border-radius: 5px;
     filter: grayscale(100%);
     flex-shrink: 0;
 }
 
-
-.title h1 {  
-    line-height: 2rem;
-    padding: 5px 0 0 0;
-    margin: 18px 0 var(--space-lg) 0;
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    min-width: 0;
 }
 
-.slogan p {
-    margin: 0 0 var(--space-2xl) 0;
+
+.header .title h1 {
+    line-height: 1.3;
+    padding: 0;
+    margin: 0;
+}
+
+.header .slogan p {
+    margin: var(--space-xs) 0 0;
     color: var(--color-text-muted);
 }
 
 .main {
-    position: relative;
+    display: flex;
+    align-items: stretch;
 }
 
 .main a {
@@ -110,19 +129,17 @@ a {
 }
 
 .sidebar {
-    position: absolute;
-    left: 0px;
+    flex: 0 0 var(--sidebar-width);
     width: var(--sidebar-width);
-    vertical-align: top;
     background-color: var(--color-bg);
     padding: 0;
     text-align: center;
 }
 
 .content {
-    margin-left: var(--sidebar-width);
+    flex: 1 1 auto;
+    min-width: 0;
     min-height: 600px;
-    vertical-align: top;
     background-color: var(--color-bg);
     padding: 10px;
     border-left: var(--border-style);

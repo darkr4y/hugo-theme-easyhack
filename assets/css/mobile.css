@@ -22,11 +22,22 @@
         max-width: 96%;
     }
 
+    .header {
+        padding: var(--space-md) 0;
+    }
+
+    .logo {
+        margin-left: var(--space-lg);
+        margin-right: var(--space-lg);
+    }
+
     .main {
-        display: block;
+        display: flex;
+        flex-direction: column;
     }
 
     .sidebar {
+        flex: 0 0 auto;
         width: 100%;
         margin: 10px auto;
         position: relative;
@@ -102,6 +113,8 @@
 
     .content {
         margin: 0;
+        width: 100%;
+        box-sizing: border-box;
         min-height: auto;
         border-top: var(--border-style);
         border-left: 0 !important;
@@ -138,6 +151,23 @@
     }
 
     .header {
+        text-align: center;
+        padding: var(--space-md) 0;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .header .brand-text {
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .header .title-link {
+        display: inline-block;
+    }
+
+    .header .slogan p {
         text-align: center;
     }
 
@@ -184,13 +214,8 @@
     }
     
     .content {
-        margin: 10px auto;
-        min-height: auto;
-        vertical-align: top;
-        background-color: var(--color-bg);
+        margin: 10px 0 0;
         padding: 10px;
-        border-top: var(--border-style);
-        border-left: initial !important;
     }
 
     .search input.search-input {

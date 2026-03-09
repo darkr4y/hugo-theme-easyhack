@@ -1,17 +1,18 @@
-<div class="header">
+<header class="header">
     {{ $logo := .Site.Params.header.logo | default "img/logo.png" }}
     {{ $headerTitle := .Site.Params.header.title | default .Site.Title }}
     {{ $slogan := .Site.Params.header.slogan | default (.Site.Params.description | default "Security notes and research") }}
-    <a href="{{ "/" | relLangURL }}">
-        <div class="logo" style="background-image: url('{{ $logo | relURL }}');">
-        </div>
+    <img class="logo" src="{{ $logo | relURL }}" alt="" aria-hidden="true" width="80" height="80">
+    <div class="brand-text">
         <!-- blog title -->
         <div class="title">
-            <h1>{{ $headerTitle }}</h1>
+            <h1>
+                <a class="title-link" href="{{ "/" | relLangURL }}" aria-label="{{ i18n "home" | default "Home" }}">{{ $headerTitle }}</a>
+            </h1>
         </div>
-    </a>
         <!-- blog slogan -->
-    <div class="slogan">
-        <p>{{ $slogan }}</p>
+        <div class="slogan">
+            <p>{{ $slogan }}</p>
+        </div>
     </div>
-</div>
+</header>

@@ -54,7 +54,6 @@
         background-color: var(--color-bg);
         color: var(--color-text);
     }
-}
 
     :root:not([data-theme]) .search-result a {
         color: #d1d5db;
