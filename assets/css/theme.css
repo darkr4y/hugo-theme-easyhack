@@ -1,7 +1,4 @@
-/* 亮色主题 - 使用默认变量值，无需覆盖 */
-:root[data-theme="light"] {
-    /* 颜色已在 base.css 的 :root 中定义为默认值 */
-}
+/* 亮色主题使用 base.css 中 :root 默认变量，无需额外覆盖。 */
 
 /* 深色主题 - 只需重新定义变量值 */
 :root[data-theme="dark"] {
@@ -29,6 +26,12 @@
 :root[data-theme="dark"] .search-result em {
     color: #FFFFFF;
     border-bottom: 1px dashed #f87171;
+}
+
+:root[data-theme="dark"] .sidebar-control-btn {
+    background: transparent;
+    color: #d1d5db;
+    border-color: lightgray;
 }
 
 /* 自动模式 - 根据系统偏好自动切换 */

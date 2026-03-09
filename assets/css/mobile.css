@@ -9,11 +9,33 @@
     }
 }
 
+/* 平板竖屏 - 768px 以下 */
+@media screen and (max-width: 768px) {
+    .header {
+        padding: var(--space-md) 0;
+    }
+
+    .logo {
+        margin-left: var(--space-lg);
+        margin-right: var(--space-lg);
+        width: 72px;
+        height: 72px;
+    }
+
+    .post-item {
+        gap: var(--space-sm);
+    }
+
+    .post-item .link-title {
+        width: 108px;
+    }
+}
+
 /* 移动端 - 880px 以下 */
 @media screen and (max-width: 880px) {
     :root {
         --sidebar-mobile-vpad: var(--space-sm);
-        --sidebar-mobile-hpad: 10px;
+        --sidebar-mobile-hpad: var(--space-sm-plus);
         --sidebar-mobile-row-height: 30px;
     }
 
@@ -39,7 +61,7 @@
     .sidebar {
         flex: 0 0 auto;
         width: 100%;
-        margin: 10px auto;
+        margin: var(--space-sm-plus) auto;
         position: relative;
         left: auto;
     }
@@ -55,7 +77,6 @@
 
     .sidebar-controls .sidebar-control-btn {
         min-height: var(--sidebar-mobile-row-height);
-        box-sizing: border-box;
         padding: var(--space-xs) var(--space-sm);
         line-height: 1;
     }
@@ -114,10 +135,9 @@
     .content {
         margin: 0;
         width: 100%;
-        box-sizing: border-box;
         min-height: auto;
         border-top: var(--border-style);
-        border-left: 0 !important;
+        border-left: 0;
         padding: var(--space-md);
     }
 
@@ -176,7 +196,7 @@
     }
 
     .sidebar {
-        margin: 10px auto;
+        margin: var(--space-sm-plus) auto;
         position: relative;
         
     }
@@ -198,7 +218,7 @@
         flex-wrap: wrap;
         justify-content: center;
         align-items: center;
-        gap: 6px 10px;
+        gap: 6px var(--space-sm-plus);
     }
 
     .nav li {
@@ -214,8 +234,8 @@
     }
     
     .content {
-        margin: 10px 0 0;
-        padding: 10px;
+        margin: var(--space-sm-plus) 0 0;
+        padding: var(--space-sm-plus);
     }
 
     .search input.search-input {

@@ -15,8 +15,10 @@
     {{ if .IsHome }}{{ $title = .Site.Title }}{{ end }}
     <title>{{ $title }}</title>
     <!-- styles -->
+    {{ if .IsPage }}
     {{ $ghMarkdown := resources.Get "css/github-markdown.css" | minify | fingerprint }}
     <link rel="stylesheet" href="{{ $ghMarkdown.RelPermalink }}" integrity="{{ $ghMarkdown.Data.Integrity }}">
+    {{ end }}
     <link rel="stylesheet" href="{{ "vendor/fontawesome/css/all.min.css" | relURL }}">
     {{ $base := resources.Get "css/base.css" }}
     {{ $mobile := resources.Get "css/mobile.css" }}
