@@ -42,6 +42,10 @@
     --line-height-base: 1.725;
 }
 
+html {
+    scrollbar-gutter: stable;
+}
+
 *,
 *::before,
 *::after {
@@ -160,6 +164,8 @@ a {
     border: var(--border-style);
     color: var(--easyhack-muted);
     background: var(--color-bg-secondary);
+    /* 预留两行文本高度，防止 JS 异步替换名言时触发垂直 CLS */
+    min-height: calc(var(--space-md) * 2 + var(--line-height-base) * var(--font-size-base) * 2);
 }
 
 .section-title {
