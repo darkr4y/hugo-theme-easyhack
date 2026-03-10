@@ -5,11 +5,11 @@
     {{ end }}
     {{ if gt $pag.TotalPages 1 }}
         {{ if $pag.HasPrev }}
-            <a href="{{ $pag.Prev.URL }}">{{ i18n "pagination_prev" | default "Prev" }}</a>
+            <a href="{{ $pag.Prev.URL }}">{{ i18n "pagination_prev" | default "上一页" }}</a>
         {{ end }}
-        <span class="page-number">{{ i18n "pagination_page_status" (dict "PageNumber" $pag.PageNumber "TotalPages" $pag.TotalPages) | default (printf "Page %d of %d" $pag.PageNumber $pag.TotalPages) }}</span>
+        <span class="page-number">{{ i18n "pagination_page_status" (dict "PageNumber" $pag.PageNumber "TotalPages" $pag.TotalPages) | default (printf "第 %d / %d 页" $pag.PageNumber $pag.TotalPages) }}</span>
         {{ if $pag.HasNext }}
-            <a href="{{ $pag.Next.URL }}">{{ i18n "pagination_next" | default "Next" }}</a>
+            <a href="{{ $pag.Next.URL }}">{{ i18n "pagination_next" | default "下一页" }}</a>
         {{ end }}
     {{ end }}
 </div>

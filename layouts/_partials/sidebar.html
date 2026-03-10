@@ -61,7 +61,7 @@
                 hreflang="{{ $switchLang }}"
                 data-lang-current="{{ .Site.Language.Lang }}"
                 data-lang-target="{{ $switchLang }}"
-                aria-label="{{ i18n "language_switch" | default "Language switch" }}">
+                aria-label="{{ i18n "language_switch" | default "语言切换" }}">
                 <i class="fa-solid fa-language" aria-hidden="true"></i>
                 <span>{{ $switchLabel }}</span>
             </a>
@@ -70,13 +70,13 @@
             class="sidebar-control-btn theme-toggle"
             type="button"
             data-theme-toggle
-            data-theme-light-label="{{ i18n "theme_light" | default "Light" }}"
-            data-theme-dark-label="{{ i18n "theme_dark" | default "Dark" }}"
-            data-theme-auto-label="{{ i18n "theme_auto" | default "Auto" }}"
-            title="{{ i18n "theme_reset_hint" | default "Click to cycle Auto/Dark/Light" }}"
-            aria-label="{{ i18n "theme_toggle" | default "Toggle theme" }}">
+            data-theme-light-label="{{ i18n "theme_light" | default "浅色" }}"
+            data-theme-dark-label="{{ i18n "theme_dark" | default "深色" }}"
+            data-theme-auto-label="{{ i18n "theme_auto" | default "跟随系统" }}"
+            title="{{ i18n "theme_reset_hint" | default "点击切换 自动/深色/浅色" }}"
+            aria-label="{{ i18n "theme_toggle" | default "切换主题" }}">
             <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
-            <span data-theme-toggle-text>{{ i18n "theme_auto" | default "Auto" }}</span>
+            <span data-theme-toggle-text>{{ i18n "theme_auto" | default "跟随系统" }}</span>
         </button>
         {{ with .Site.Data.social.links }}
             {{ range . }}
@@ -96,8 +96,8 @@
         {{ end }}
     </div>
     {{ with .Site.Data.social.links }}
-    <div class="sidebar-controls social-controls" aria-label="{{ i18n "social_links" | default "Social Links" }}">
-        <ul class="sidebar-list social-links-icons" aria-label="{{ i18n "social_links" | default "Social Links" }}">
+    <div class="sidebar-controls social-controls" aria-label="{{ i18n "social_links" | default "社交链接" }}">
+        <ul class="sidebar-list social-links-icons" aria-label="{{ i18n "social_links" | default "社交链接" }}">
             {{ range . }}
             {{ $label := .name | default .url }}
             {{ $iconClass := .icon | default "" }}

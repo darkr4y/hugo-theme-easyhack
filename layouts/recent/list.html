@@ -1,6 +1,6 @@
 {{ define "main" }}
 <div class="content">
-  <h2 class="section-title">{{ i18n "recent_posts" | default "Recent Posts" }}</h2>
+  <h2 class="section-title">{{ i18n "recent_posts" | default "最新文章" }}</h2>
   {{ $postPages := where .Site.RegularPages "Type" "in" (slice "post" "posts") }}
   {{ $sortedPages := sort $postPages "Lastmod" "desc" }}
   {{ $paginator := .Paginate $sortedPages }}
@@ -10,7 +10,7 @@
       <h2><a href="{{ .RelPermalink }}" title="{{ .Title }}">{{ .Title }}</a></h2>
     </div>
     <div class="post-meta">
-      <span class="post-update">{{ i18n "updated" | default "Updated" }}: {{ .Lastmod.Format "2006-01-02" }}</span> · {{ .ReadingTime }} {{ i18n "read_time" | default "min read" }}
+      <span class="post-update">{{ i18n "updated" | default "更新" }}: {{ .Lastmod.Format "2006-01-02" }}</span> · {{ .ReadingTime }} {{ i18n "read_time" | default "分钟阅读" }}
     </div>
     <div class="post-summary">
       {{ with .Description }}

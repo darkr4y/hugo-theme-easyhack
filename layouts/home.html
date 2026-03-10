@@ -13,7 +13,8 @@
   </div>
 
   <h2 class="section-title">
-    {{ i18n "home_content" | default "Content" }}
+    <i class="fa-regular fa-house"></i>
+    {{ i18n "home_content" | default "首页" }}
   </h2>
 
   {{ $postPages := where .Site.RegularPages "Type" "in" (slice "post" "posts") }}
@@ -25,7 +26,7 @@
       <h2><a href="{{ .RelPermalink }}" title="{{ .Title }}">{{ .Title }}</a></h2>
     </div>
     <div class="post-meta">
-      <span class="post-date">{{ i18n "published" | default "Published" }}: {{ .Date.Format "2006-01-02" }}</span> · {{ .ReadingTime }} {{ i18n "read_time" | default "min read" }}
+      <span class="post-date">{{ i18n "published" | default "发布" }}: {{ .Date.Format "2006-01-02" }}</span> · {{ .ReadingTime }} {{ i18n "read_time" | default "分钟阅读" }}
     </div>
     <div class="post-summary">
       {{ with .Description }}

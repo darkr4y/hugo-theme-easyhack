@@ -1,13 +1,13 @@
 <header class="header">
     {{ $logo := .Site.Params.header.logo | default "img/logo.png" }}
     {{ $headerTitle := .Site.Params.header.title | default .Site.Title }}
-    {{ $slogan := .Site.Params.header.slogan | default (.Site.Params.description | default "Security notes and research") }}
+    {{ $slogan := .Site.Params.header.slogan | default (.Site.Params.description | default "安全笔记与技术研究") }}
     <img class="logo" src="{{ $logo | relURL }}" alt="" aria-hidden="true" width="80" height="80">
     <div class="brand-text">
         <!-- blog title -->
         <div class="title">
             <h1>
-                <a class="title-link" href="{{ "/" | relLangURL }}" aria-label="{{ i18n "home" | default "Home" }}">{{ $headerTitle }}</a>
+                <a class="title-link" href="{{ "/" | relLangURL }}" aria-label="{{ i18n "home" | default "首页" }}">{{ $headerTitle }}</a>
             </h1>
         </div>
         <!-- blog slogan -->

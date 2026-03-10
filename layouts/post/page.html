@@ -5,11 +5,11 @@
                 <h2>{{ .Title }}</h2>
             </div>
             <div class="post-meta">
-                Create: {{ .PublishDate.Local | time.Format "2006-01-02 15:04" }} | Update: {{ .Lastmod.Local | time.Format "2006-01-02 15:04" }} | {{ .ReadingTime }} {{ i18n "read_time" | default "min read" }}
+                {{ i18n "create_label" | default "创建" }}: {{ .PublishDate.Local | time.Format "2006-01-02 15:04" }} | {{ i18n "update_label" | default "更新" }}: {{ .Lastmod.Local | time.Format "2006-01-02 15:04" }} | {{ .ReadingTime }} {{ i18n "read_time" | default "分钟阅读" }}
             </div>
             {{ with .Params.categories }}
             <div class="post-category">
-                Categories:
+                {{ i18n "categories_label" | default "分类" }}：
                 {{ range $idx, $cat := . }}
                     {{ if gt $idx 0 }}, {{ end }}<a href="{{ "/categories/" | relURL }}{{ $cat | urlize }}/">{{ $cat }}</a>
                 {{ end }}
@@ -17,7 +17,7 @@
             {{ end }}
             {{ with .Params.tags }}
             <div class="post-tag">
-                Tags:
+                {{ i18n "tags_label" | default "标签" }}：
                 {{ range $idx, $tag := . }}
                     {{ if gt $idx 0 }}, {{ end }}<a href="{{ "/tags/" | relURL }}{{ $tag | urlize }}/">{{ $tag }}</a>
                 {{ end }}

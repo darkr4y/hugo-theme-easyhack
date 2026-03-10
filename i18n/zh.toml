@@ -14,13 +14,13 @@ other = "搜索中 ..."
 other = "搜索尚未配置"
 
 [social_links]
-other = "社交链接"
+other = "友情链接"
 
 [recent_posts]
 other = "最新文章"
 
 [home_content]
-other = "内容"
+other = "首页"
 
 [friend_links]
 other = "友情链接"
@@ -65,19 +65,16 @@ other = "浅色"
 other = "深色"
 
 [theme_reset_hint]
-other = "单击循环切换 跟随系统/深色/浅色"
+other = "点击切换 自动/深色/浅色"
 
-[daily_quote_date_label]
-other = "今天是"
+[home]
+other = "首页"
 
-[daily_quote_separator]
-other = "："
+[published]
+other = "发布"
 
-[daily_quote_loading]
-other = "正在获取今日名言..."
-
-[daily_quote_fallback]
-other = "保持热爱，持续学习。"
+[updated]
+other = "更新"
 
 [read_time]
 other = "分钟阅读"
@@ -91,11 +88,29 @@ other = "下一页"
 [pagination_page_status]
 other = "第 {{ .PageNumber }} / {{ .TotalPages }} 页"
 
-[published]
-other = "发布于"
+[daily_quote_date_label]
+other = "今天是"
 
-[updated]
-other = "更新于"
+[daily_quote_separator]
+other = "："
+
+[daily_quote_loading]
+other = "正在获取今日名言..."
+
+[daily_quote_fallback]
+other = "保持热爱，持续学习。"
 
 [security_enthusiast]
 other = "网络安全爱好者"
+
+[create_label]
+other = "创建"
+
+[update_label]
+other = "更新"
+
+[categories_label]
+other = "分类"
+
+[tags_label]
+other = "标签"

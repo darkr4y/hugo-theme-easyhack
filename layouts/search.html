@@ -6,9 +6,9 @@
         "provider" $provider
         "hitsPerPage" $hitsPerPage
         "indexURL" ("/index.json" | relURL)
-        "loadingText" (i18n "search_loading" | default "Searching ...")
-        "noResultsText" (i18n "search_no_results" | default "No results found")
-        "configErrorText" (i18n "search_config_error" | default "Search is not configured yet.")
+        "loadingText" (i18n "search_loading" | default "搜索中 ...")
+        "noResultsText" (i18n "search_no_results" | default "未找到结果")
+        "configErrorText" (i18n "search_config_error" | default "搜索尚未配置")
         "algolia" (dict
             "appId" (.Site.Params.search.algolia.app_id | default "")
             "searchApiKey" (.Site.Params.search.algolia.search_api_key | default "")
@@ -17,12 +17,12 @@
       }}
     <div class="search">
         <form>
-            <input type="text" id="searchInput" class="search-input" placeholder="{{ i18n "search_placeholder" | default "Search ..." }}">
+            <input type="text" id="searchInput" class="search-input" placeholder="{{ i18n "search_placeholder" | default "搜索 ..." }}">
         </form>
         <div class="search-result">
             <ul id="searchResults" class="search-result-list">
             </ul>
-            <p id="noSearchResults" class="search-no-result">{{ i18n "search_no_results" | default "No results found" }}</p>
+            <p id="noSearchResults" class="search-no-result">{{ i18n "search_no_results" | default "未找到结果" }}</p>
         </div>
        
     </div>

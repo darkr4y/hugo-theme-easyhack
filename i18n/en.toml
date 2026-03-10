@@ -20,7 +20,7 @@ other = "Social Links"
 other = "Recent"
 
 [home_content]
-other = "Content"
+other = "Home"
 
 [friend_links]
 other = "Links"
@@ -67,17 +67,14 @@ other = "Dark"
 [theme_reset_hint]
 other = "Click to cycle Auto/Dark/Light"
 
-[daily_quote_date_label]
-other = "Today is"
+[home]
+other = "Home"
 
-[daily_quote_separator]
-other = ":"
+[published]
+other = "Published"
 
-[daily_quote_loading]
-other = "Loading daily quote..."
-
-[daily_quote_fallback]
-other = "Stay curious and keep learning."
+[updated]
+other = "Updated"
 
 [read_time]
 other = "min read"
@@ -91,11 +88,29 @@ other = "Next"
 [pagination_page_status]
 other = "Page {{ .PageNumber }} of {{ .TotalPages }}"
 
-[published]
-other = "Published"
+[daily_quote_date_label]
+other = "Today is"
 
-[updated]
-other = "Updated"
+[daily_quote_separator]
+other = ": "
+
+[daily_quote_loading]
+other = "Loading today's quote..."
+
+[daily_quote_fallback]
+other = "Keep learning, stay curious."
 
 [security_enthusiast]
 other = "CyberSecurity Enthusiast"
+
+[create_label]
+other = "Created"
+
+[update_label]
+other = "Updated"
+
+[categories_label]
+other = "Categories"
+
+[tags_label]
+other = "Tags"

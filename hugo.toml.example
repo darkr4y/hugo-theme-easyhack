@@ -7,8 +7,8 @@
 # =============================================================================
 
 baseURL = "https://example.com/"
-languageCode = "en"
-defaultContentLanguage = "en"
+languageCode = "zh-cn"
+defaultContentLanguage = "zh"
 title = "My Tech Blog"
 theme = "easyhack-theme"
 

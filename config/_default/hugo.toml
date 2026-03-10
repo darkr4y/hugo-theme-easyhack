@@ -1,6 +1,8 @@
 # Theme starter config template.
 # Copy values into your site-level `hugo.toml` and adjust as needed.
 
+defaultContentLanguage = "zh"
+
 [pagination]
   pagerSize = 20
 
@@ -21,7 +23,7 @@
 
   [params.header]
     title = "EasyHack"
-    slogan = "Security notes and research"
+    slogan = "安全笔记与技术研究"
     logo = "img/logo.png"
 
   [params.sidebar]
@@ -35,7 +37,7 @@
     tagline = "Themes Design by EasyHack"
 
   [params.home]
-    intro = "A clean Hugo theme for security notes and long-form technical posts."
+    intro = "一个简洁的 Hugo 主题，适合安全研究笔记与长篇技术文章。"
     quote_api = "https://v1.hitokoto.cn/?encode=json"
 
   [params.search]
@@ -50,31 +52,31 @@
 [menus]
   [[menus.main]]
     identifier = "home"
-    name = "Home"
+    name = "首页"
     pageRef = "/"
     weight = 1
   [[menus.main]]
     identifier = "about"
-    name = "About"
+    name = "关于"
     pageRef = "/about"
     weight = 2
   [[menus.main]]
     identifier = "recent_posts"
-    name = "Recent Posts"
+    name = "最新文章"
     pageRef = "/recent"
     weight = 3
   [[menus.main]]
     identifier = "posts"
-    name = "Posts"
+    name = "文章归档"
     pageRef = "/post"
     weight = 4
   [[menus.main]]
     identifier = "friend_links"
-    name = "Friend Links"
+    name = "友情链接"
     pageRef = "/links"
     weight = 5
   [[menus.main]]
     identifier = "search"
-    name = "Search"
+    name = "搜索"
     pageRef = "/search"
     weight = 6

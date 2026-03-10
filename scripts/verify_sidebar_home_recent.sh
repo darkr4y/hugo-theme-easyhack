@@ -75,7 +75,7 @@ assert_contains "$EN_HOME_HTML" ">About<" "en sidebar navigation should include 
 assert_contains "$EN_HOME_HTML" ">Friend Links<" "en sidebar navigation should include Friend Links"
 assert_contains "$EN_HOME_HTML" ">Recent Posts<" "en sidebar navigation should include Recent Posts"
 assert_contains "$HOME_HTML" "<h2 class=\"section-title\">" "home page section title should not include icon style"
-assert_contains "$HOME_HTML" "内容" "home page section title should render localized content text"
+assert_contains "$HOME_HTML" "首页" "home page section title should render localized content text"
 assert_not_contains "$HOME_HTML" "section-title-with-icon" "home page section title icon style should be removed"
 assert_contains "$HOME_HTML" "content-intro" "home page should keep intro block"
 assert_contains "$HOME_HTML" "data-daily-quote" "home page intro should support auto quote loading"

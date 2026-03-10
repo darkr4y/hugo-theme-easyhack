@@ -222,7 +222,7 @@ cp themes/easyhack-theme/config/_default/hugo.toml config/_default/
 
 详见 [`docs/ALGOLIA.md`](docs/ALGOLIA.md)。
 
-#### 社交链接
+#### 友情链接
 
 编辑 `data/social.toml`：
 

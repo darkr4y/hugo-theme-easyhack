@@ -6,7 +6,7 @@
     {{ if lt $since $currentYear }}
         {{ $copyrightYear = printf "%d~%d" $since $currentYear }}
     {{ end }}
-    {{ $tagline := .Site.Params.footer.tagline | default "Themes Design by EasyHack" }}
+    {{ $tagline := .Site.Params.footer.tagline | default "主题由 EasyHack 设计" }}
     
     {{/* CyberSecurity Enthusiast configuration */}}
     {{ $securityEnthusiast := .Site.Params.footer.security_enthusiast }}
