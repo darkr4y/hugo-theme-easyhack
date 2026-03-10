@@ -88,7 +88,7 @@
 
 @media (prefers-color-scheme: dark) and (max-width: 880px) {
     :root:not([data-theme]) .content {
-        border-left: 0;
-        border-top: 1px dashed #666666;
+        border-inline-start: 0;
+        border-block-start: var(--border-style);
     }
 }

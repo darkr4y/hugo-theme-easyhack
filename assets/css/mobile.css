@@ -27,7 +27,7 @@
     }
 
     .post-item .link-title {
-        width: 108px;
+        flex-basis: 108px;
     }
 }
 
@@ -54,16 +54,11 @@
     }
 
     .main {
-        display: flex;
-        flex-direction: column;
+        grid-template-columns: 1fr;
     }
 
     .sidebar {
-        flex: 0 0 auto;
-        width: 100%;
         margin: var(--space-sm-plus) auto;
-        position: relative;
-        left: auto;
     }
 
     .sidebar-controls {
@@ -117,7 +112,6 @@
     }
 
     .nav li {
-        float: none;
         font-size: 17px;
         margin: 0;
         display: inline-flex;
@@ -136,8 +130,8 @@
         margin: 0;
         width: 100%;
         min-height: auto;
-        border-top: var(--border-style);
-        border-left: 0;
+        border-block-start: var(--border-style);
+        border-inline-start: 0;
         padding: var(--space-md);
     }
 
@@ -183,10 +177,6 @@
         width: 100%;
     }
 
-    .header .title-link {
-        display: inline-block;
-    }
-
     .header .slogan p {
         text-align: center;
     }
@@ -197,8 +187,6 @@
 
     .sidebar {
         margin: var(--space-sm-plus) auto;
-        position: relative;
-        
     }
 
     .profile img {
@@ -222,7 +210,6 @@
     }
 
     .nav li {
-        float: none;
         font-size: var(--font-size-md);
         margin: 0;
         display: inline-flex;
