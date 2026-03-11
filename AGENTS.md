@@ -160,14 +160,17 @@ other = "最新文章" / "Recent"
 
 ### Build Static Site
 ```bash
-cd exampleSite
-hugo --themesDir ../..
+hugo --source exampleSite --themesDir ../..
 ```
 
 ### Run Development Server
 ```bash
-cd exampleSite
 hugo server --source exampleSite --themesDir ../.. --disableFastRender
+```
+
+### Runtime Template Verification (Required for template edits)
+```bash
+bash scripts/verify_hugo_templates_runtime.sh
 ```
 
 ### Build with Specific Language
@@ -245,7 +248,8 @@ hugo --ignoreCache --themesDir ../..
 ## Testing Checklist
 
 Before committing changes:
-- [ ] `hugo --themesDir ../..` builds without errors
+- [ ] `hugo --source exampleSite --themesDir ../..` builds without errors
+- [ ] `bash scripts/verify_hugo_templates_runtime.sh` passes after template edits in `layouts/`
 - [ ] No 404 pages in `public/`
 - [ ] Homepage loads correctly
 - [ ] Links use relative paths (not absolute URLs)

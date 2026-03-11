@@ -375,6 +375,9 @@ hugo --source exampleSite --themesDir ../.. --minify
 # 验证脚手架结构
 bash scripts/verify_scaffold.sh
 
+# 验证 Hugo 模板运行时（启动 server 并探测关键页面）
+bash scripts/verify_hugo_templates_runtime.sh
+
 # 验证侧边栏/首页/最近更新功能
 bash scripts/verify_sidebar_home_recent.sh
 ```

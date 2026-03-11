@@ -374,6 +374,9 @@ hugo --source exampleSite --themesDir ../.. --minify
 # Verify scaffold structure
 bash scripts/verify_scaffold.sh
 
+# Verify Hugo template runtime (server render + key page probes)
+bash scripts/verify_hugo_templates_runtime.sh
+
 # Verify sidebar/home/recent functionality
 bash scripts/verify_sidebar_home_recent.sh
 ```
