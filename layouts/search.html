@@ -16,7 +16,7 @@
         )
       }}
     <div class="search">
-        <form>
+        <form role="search" aria-label="{{ i18n "search" | default "搜索" }}">
             <input type="text" id="searchInput" class="search-input" placeholder="{{ i18n "search_placeholder" | default "搜索 ..." }}">
         </form>
         <div class="search-result">

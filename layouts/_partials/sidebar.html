@@ -23,7 +23,7 @@
 
     <div class="profile">
         <a href="{{ $profileLink }}">
-            <img src="{{ $profileImage | relURL }}" alt="{{ $profileName }}">
+            <img src="{{ $profileImage | relURL }}" alt="{{ $profileName }}" loading="lazy">
         </a>
         <span>
             <a href="{{ $profileLink }}"><strong>{{ $profileName }}</strong></a>

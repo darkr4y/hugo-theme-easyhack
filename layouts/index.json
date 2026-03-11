@@ -1,7 +1,7 @@
-{{- $.Scratch.Add "index" slice -}}
+{{- $index := slice -}}
 {{- range .Site.RegularPages -}}
 
-    {{- $.Scratch.Add "index" (dict 
+    {{- $index = $index | append (dict 
     "title" .Title 
     "tags" .Params.tags 
     "categories" .Params.categories 
@@ -17,4 +17,4 @@
     "lang" .Lang) -}}
 
 {{- end -}}
-{{- $.Scratch.Get "index" | jsonify -}}
+{{- $index | jsonify -}}

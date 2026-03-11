@@ -11,11 +11,9 @@
     --color-border: lightgray;
     --color-link: #aaaaaa;
     --color-link-hover: #3ba0e6;
-}
-
-:root[data-theme="dark"] body {
-    background-color: var(--color-bg);
-    color: var(--color-text);
+    /* 搜索高亮 - 深色模式 */
+    --search-em-highlight: #FFFFFF;
+    --search-em-border-color: #f87171;
 }
 
 :root[data-theme="dark"] .markdown-body {
@@ -23,9 +21,20 @@
     color: var(--color-text);
 }
 
-:root[data-theme="dark"] .search-result em {
-    color: #FFFFFF;
-    border-bottom: 1px dashed #f87171;
+:root[data-theme="dark"] .search-result a {
+    color: #d1d5db;
+}
+
+:root[data-theme="dark"] .search-result a:hover {
+    color: #3ba0e6;
+}
+
+:root[data-theme="dark"] a[href] {
+    color: var(--color-link);
+}
+
+:root[data-theme="dark"] a[href]:hover {
+    color: var(--color-link-hover);
 }
 
 :root[data-theme="dark"] .sidebar-control-btn {
@@ -46,11 +55,9 @@
         --color-border: lightgray;
         --color-link: #aaaaaa;
         --color-link-hover: #3ba0e6;
-    }
-
-    :root:not([data-theme]) body {
-        background-color: var(--color-bg);
-        color: var(--color-text);
+        /* 搜索高亮 - 深色模式 */
+        --search-em-highlight: #FFFFFF;
+        --search-em-border-color: #f87171;
     }
 
     :root:not([data-theme]) .markdown-body {
@@ -67,8 +74,8 @@
     }
 
     :root:not([data-theme]) .search-result em {
-        color: #FFFFFF;
-        border-bottom: 1px dashed #f87171;
+        color: var(--search-em-highlight);
+        border-bottom: 1px dashed var(--search-em-border-color);
     }
 
     :root:not([data-theme]) a[href] {

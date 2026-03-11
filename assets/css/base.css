@@ -40,6 +40,10 @@
     --font-size-md: 16px;
     --font-size-lg: 18px;
     --line-height-base: 1.725;
+
+    /* 搜索高亮（亮色模式默认值，暗色模式在 theme.css 中覆盖） */
+    --search-em-highlight: blue;
+    --search-em-border-color: red;
 }
 
 html {
@@ -202,10 +206,33 @@ a {
 .post-catagory,
 .post-category {
     margin: 2px 0;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0;
 }
 
 .post-tag {
     margin: 2px 0;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0;
+}
+
+.inline-tag-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0;
+}
+
+.inline-tag-list li {
+    display: inline;
+    margin: 0;
+    line-height: inherit;
 }
 
 .post-content {
@@ -219,6 +246,20 @@ a {
     padding: 0;
 }
 
+.post-year-group {
+    margin: var(--space-xl) var(--space-xl) 0;
+}
+
+.post-year-group h2 {
+    margin: 0 0 var(--space-sm);
+    padding-bottom: 4px;
+    border-bottom: var(--border-style);
+}
+
+.post-year-group + .post-year-group {
+    margin-top: var(--space-xl);
+}
+
 .post-list {
   
     list-style-type: none;
@@ -227,6 +268,12 @@ a {
     padding: 0 0 30px 0;
     border-bottom: var(--border-style);
     
+}
+
+.post-year-group .post-list {
+    margin: 0;
+    padding: 0 0 var(--space-sm);
+    border-bottom: none;
 }
 
 .post-item {
@@ -470,8 +517,8 @@ a {
 }
 
 .search-result em {
-    color: blue;
-    border-bottom: 1px dashed red;
+    color: var(--search-em-highlight);
+    border-bottom: 1px dashed var(--search-em-border-color);
     font-weight: bold;
     font-style: normal;
 }
@@ -518,6 +565,8 @@ body {
     line-height: var(--line-height-base);
     text-rendering: geometricPrecision;
     min-height: 100%;
+    color: var(--color-text);
+    background-color: var(--color-bg);
 }
 
 @media (prefers-reduced-motion: reduce) {

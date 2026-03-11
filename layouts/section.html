@@ -1,18 +1,20 @@
 {{ define "main" }}
 <div class="content">
-  <ul class="post-list">
     {{ $posts := where .Pages "Type" "in" (slice "post" "posts") }}
     {{ $grouped := $posts.GroupByDate "2006" }}
 
     {{ range $grouped }}
-    <h2>{{ .Key }}</h2>
-    {{ range .Pages }}
-    <li class="post-item">
-      {{ .Date.Format "2006-01-02" }}
-      <span class="post-item-title"><a class="post-item-link" href="{{ .RelPermalink }}"> {{ .Title }}</a></span>
-    </li>
+    <div class="post-year-group">
+        <h2>{{ .Key }}</h2>
+        <ul class="post-list">
+            {{ range .Pages }}
+            <li class="post-item">
+                {{ .Date.Format "2006-01-02" }}
+                <span class="post-item-title"><a class="post-item-link" href="{{ .RelPermalink }}"> {{ .Title }}</a></span>
+            </li>
+            {{ end }}
+        </ul>
+    </div>
     {{ end }}
-    {{ end }}
-  </ul>
 </div>
 {{ end }}

@@ -18,17 +18,17 @@
     {{/* Determine if security_enthusiast should be shown */}}
     {{ $showSE := and (not (eq $sePosition "disable")) ($securityEnthusiast) }}
     
-    {{/* First line: copyright info */}}
+    {{/* Show CyberSecurity Enthusiast before copyright line if position = before */}}
+    {{ if and $showSE (eq $sePosition "before") }}
+    <p>😈 {{ $securityEnthusiast }}</p>
+    {{ end }}
+
+    {{/* Copyright line; optionally append CyberSecurity Enthusiast if position = after */}}
     <p>
         <a href="#"><strong>{{ $owner }}</strong></a> © Copyright {{ $copyrightYear }}
-        {{/* Show CyberSecurity Enthusiast before tagline if configured */}}
-        {{ if eq $sePosition "before" }}
-            {{ if $showSE }}😈 {{ $securityEnthusiast }}{{ end }}
-        {{ else if eq $sePosition "after" }}
-            {{ if $showSE }}😈 {{ $securityEnthusiast }}{{ end }}
-        {{ end }}
+        {{ if and $showSE (eq $sePosition "after") }} 😈 {{ $securityEnthusiast }}{{ end }}
     </p>
     
-    {{/* Second line: tagline and Hugo link */}}
+    {{/* Tagline and Hugo link */}}
     <p>{{ $tagline }}. Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener"><strong>Hugo</strong></a></p>
 </div>

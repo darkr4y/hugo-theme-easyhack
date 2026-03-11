@@ -9,18 +9,22 @@
             </div>
             {{ with .Params.categories }}
             <div class="post-category">
-                {{ i18n "categories_label" | default "分类" }}：
+                <span>{{ i18n "categories_label" | default "分类" }}：</span>
+                <ul class="inline-tag-list" aria-label="{{ i18n "categories_label" | default "分类" }}">
                 {{ range $idx, $cat := . }}
-                    {{ if gt $idx 0 }}, {{ end }}<a href="{{ "/categories/" | relURL }}{{ $cat | urlize }}/">{{ $cat }}</a>
+                    <li>{{ if gt $idx 0 }}<span aria-hidden="true">, </span>{{ end }}<a href="{{ "/categories/" | relURL }}{{ $cat | urlize }}/" aria-label="{{ $cat }}">{{ $cat }}</a></li>
                 {{ end }}
+                </ul>
             </div>
             {{ end }}
             {{ with .Params.tags }}
             <div class="post-tag">
-                {{ i18n "tags_label" | default "标签" }}：
+                <span>{{ i18n "tags_label" | default "标签" }}：</span>
+                <ul class="inline-tag-list" aria-label="{{ i18n "tags_label" | default "标签" }}">
                 {{ range $idx, $tag := . }}
-                    {{ if gt $idx 0 }}, {{ end }}<a href="{{ "/tags/" | relURL }}{{ $tag | urlize }}/">{{ $tag }}</a>
+                    <li>{{ if gt $idx 0 }}<span aria-hidden="true">, </span>{{ end }}<a href="{{ "/tags/" | relURL }}{{ $tag | urlize }}/" aria-label="{{ $tag }}">{{ $tag }}</a></li>
                 {{ end }}
+                </ul>
             </div>
             {{ end }}
             <div class="post-content markdown-body">
