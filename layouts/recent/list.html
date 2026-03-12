@@ -13,12 +13,14 @@
       <span class="post-update">{{ i18n "updated" | default "更新" }}: {{ .Lastmod.Format "2006-01-02" }}</span> · {{ .ReadingTime }} {{ i18n "read_time" | default "分钟阅读" }}
     </div>
     <div class="post-summary">
+      {{ $excerpt := "" }}
       {{ with .Description }}
-      {{ . }}
+      {{ $excerpt = . }}
       {{ else }}
-      {{ .Summary }}
+      {{ $excerpt = .Summary }}
       {{ end }}
-      ...
+      {{ $excerpt = $excerpt | plainify | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace }}
+      {{ $excerpt | truncate 140 "..." }}
     </div>
   </div>
   {{ end }}

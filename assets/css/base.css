@@ -40,6 +40,7 @@
     --font-size-md: 16px;
     --font-size-lg: 18px;
     --line-height-base: 1.725;
+    --friend-link-title-width: clamp(132px, 18vw, 210px);
 
     /* 搜索高亮（亮色模式默认值，暗色模式在 theme.css 中覆盖） */
     --search-em-highlight: blue;
@@ -284,7 +285,7 @@ a {
 }
 
 .post-item .link-title {
-    flex: 0 0 120px;
+    flex: 0 0 var(--friend-link-title-width);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;

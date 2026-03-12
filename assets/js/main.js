@@ -250,9 +250,7 @@
       return;
     }
 
-    quoteElement.textContent = isZh
-      ? loadingText + " " + prefix
-      : prefix + loadingText;
+    quoteElement.textContent = prefix + loadingText;
 
     fetch(quoteApi, {
       method: "GET",
