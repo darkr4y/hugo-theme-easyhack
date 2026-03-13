@@ -2,30 +2,30 @@
 
 /* 已解析为深色主题时覆盖变量与组件配色。 */
 :root[data-resolved-theme="dark"] {
-    /* 颜色系统 - 深色模式 */
-    --color-bg: #222222;
-    --color-bg-secondary: #1f2937;
-    --color-text: #aaaaaa;
+    /* Color tokens - dark theme */
+    --color-surface-base: #222222;
+    --color-surface-subtle: #1f2937;
+    --color-text-primary: #aaaaaa;
+    --color-text-secondary: #d1d5db;
     --color-text-muted: #d1d5db;
-    --color-text-gray: #d1d5db;
-    --color-border: lightgray;
-    --color-link: #aaaaaa;
+    --color-border-default: lightgray;
+    --color-link-primary: #aaaaaa;
     --color-link-hover: #3ba0e6;
-    /* 搜索高亮 - 深色模式 */
-    --search-em-highlight: #FFFFFF;
-    --search-em-border-color: #f87171;
+    --color-control-foreground: #d1d5db;
+    --color-search-highlight: #ffffff;
+    --color-search-highlight-border: #f87171;
 }
 
 :root[data-resolved-theme="dark"] .search-result a {
-    color: #d1d5db;
+    color: var(--color-text-secondary);
 }
 
 :root[data-resolved-theme="dark"] .search-result a:hover {
-    color: #3ba0e6;
+    color: var(--color-link-hover);
 }
 
 :root[data-resolved-theme="dark"] a[href] {
-    color: var(--color-link);
+    color: var(--color-link-primary);
 }
 
 :root[data-resolved-theme="dark"] a[href]:hover {
@@ -33,12 +33,12 @@
 }
 
 :root[data-resolved-theme="dark"] .search-result em {
-    color: var(--search-em-highlight);
-    border-bottom: 1px dashed var(--search-em-border-color);
+    color: var(--color-search-highlight);
+    border-bottom: 1px dashed var(--color-search-highlight-border);
 }
 
 :root[data-resolved-theme="dark"] .sidebar-control-btn {
     background: transparent;
-    color: #d1d5db;
-    border-color: lightgray;
+    color: var(--color-control-foreground);
+    border-color: var(--color-border-default);
 }

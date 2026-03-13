@@ -12,9 +12,16 @@
 /* 移动端 - 880px 以下 */
 @media screen and (max-width: 880px) {
     :root {
-        --sidebar-mobile-vpad: var(--space-sm);
-        --sidebar-mobile-hpad: var(--space-sm-plus);
-        --sidebar-mobile-row-height: 30px;
+        /* Mobile-only tokens live here so desktop tokens stay focused on shared primitives. */
+        --mobile-sidebar-padding-block: var(--space-sm);
+        --mobile-sidebar-padding-inline: var(--space-sm-plus);
+        --mobile-sidebar-control-size: 30px;
+        --mobile-nav-gap-inline: var(--space-md);
+        --mobile-control-gap: var(--space-xs-plus);
+        --mobile-nav-font-size: 17px;
+        --mobile-search-margin-block: var(--content-inline-padding);
+        --mobile-logo-size: 72px;
+        --mobile-profile-image-size: 96px;
     }
 
     .container {
@@ -37,19 +44,23 @@
 
     .sidebar {
         margin: var(--space-sm-plus) auto;
+        width: 100%;
+        min-width: 0;
     }
 
     .sidebar-controls {
+        width: 100%;
+        min-width: 0;
         flex-wrap: nowrap;
-        gap: 6px;
+        gap: var(--mobile-control-gap);
         justify-content: center;
         align-items: center;
         overflow-x: auto;
-        padding: var(--sidebar-mobile-vpad) var(--sidebar-mobile-hpad);
+        padding: var(--mobile-sidebar-padding-block) var(--mobile-sidebar-padding-inline);
     }
 
     .sidebar-controls .sidebar-control-btn {
-        min-height: var(--sidebar-mobile-row-height);
+        min-height: var(--mobile-sidebar-control-size);
         padding: var(--space-xs) var(--space-sm);
         line-height: 1;
     }
@@ -64,7 +75,7 @@
 
     .mobile-social-control {
         display: inline-flex;
-        min-width: var(--sidebar-mobile-row-height);
+        min-width: var(--mobile-sidebar-control-size);
         padding: var(--space-xs) var(--space-sm);
         gap: 0;
     }
@@ -74,23 +85,25 @@
     }
 
     .mobile-social-control .social-link-icon i {
-        font-size: var(--font-size-sm);
+        font-size: var(--font-size-caption);
         line-height: 1;
     }
 
     .nav ul {
         margin: 0 auto;
-        padding: var(--sidebar-mobile-vpad) var(--sidebar-mobile-hpad);
+        width: 100%;
+        min-width: 0;
+        padding: var(--mobile-sidebar-padding-block) var(--mobile-sidebar-padding-inline);
         display: flex;
         flex-direction: row;
         flex-wrap: wrap;
         justify-content: center;
         align-items: center;
-        gap: 6px 12px;
+        gap: var(--mobile-control-gap) var(--mobile-nav-gap-inline);
     }
 
     .nav li {
-        font-size: 17px;
+        font-size: var(--mobile-nav-font-size);
         margin: 0;
         display: inline-flex;
         align-items: center;
@@ -98,7 +111,7 @@
 
     .nav a,
     .sidebar-control-btn {
-        min-height: var(--sidebar-mobile-row-height);
+        min-height: var(--mobile-sidebar-control-size);
         display: inline-flex;
         align-items: center;
         line-height: 1;
@@ -108,7 +121,7 @@
         margin: 0;
         width: 100%;
         min-height: auto;
-        border-block-start: var(--border-style);
+        border-block-start: var(--border-default);
         border-inline-start: 0;
         padding: var(--space-md);
     }
@@ -127,7 +140,7 @@
     }
 
     .search {
-        margin: 14px var(--space-md);
+        margin: var(--mobile-search-margin-block) var(--space-md);
     }
 
     .search input.search-input {
@@ -144,8 +157,8 @@
     .logo {
         margin-left: var(--space-lg);
         margin-right: var(--space-lg);
-        width: 72px;
-        height: 72px;
+        width: var(--mobile-logo-size);
+        height: var(--mobile-logo-size);
     }
 
     .post-item {
@@ -186,8 +199,8 @@
     }
 
     .profile img {
-        width: 96px;
-        height: 96px;
+        width: var(--mobile-profile-image-size);
+        height: var(--mobile-profile-image-size);
     }
 
     .nav {
@@ -197,16 +210,16 @@
 
     .nav ul {
         margin: 0 auto;
-        padding: var(--sidebar-mobile-vpad) var(--sidebar-mobile-hpad);
+        padding: var(--mobile-sidebar-padding-block) var(--mobile-sidebar-padding-inline);
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
         align-items: center;
-        gap: 6px var(--space-sm-plus);
+        gap: var(--mobile-control-gap) var(--space-sm-plus);
     }
 
     .nav li {
-        font-size: var(--font-size-md);
+        font-size: var(--font-size-lead);
         margin: 0;
         display: inline-flex;
         align-items: center;
