@@ -1,6 +1,6 @@
 /* 亮色主题使用 base.css 中 :root 默认变量，无需额外覆盖。 */
 
-/* 已解析为深色主题时覆盖变量与组件配色。 */
+/* 已解析为深色主题时只覆盖 token；组件结构仍沿用 base.css。 */
 :root[data-resolved-theme="dark"] {
     /* Color tokens - dark theme */
     --color-surface-base: #222222;
@@ -16,6 +16,7 @@
     --color-search-highlight-border: #f87171;
 }
 
+/* Search results intentionally use a slightly brighter text tone than generic links. */
 :root[data-resolved-theme="dark"] .search-result a {
     color: var(--color-text-secondary);
 }
@@ -32,11 +33,13 @@
     color: var(--color-link-hover);
 }
 
+/* Highlight style stays explicit so matched keywords remain obvious in both themes. */
 :root[data-resolved-theme="dark"] .search-result em {
     color: var(--color-search-highlight);
     border-bottom: 1px dashed var(--color-search-highlight-border);
 }
 
+/* Keep the control shell visually light in dark mode; interaction feedback still comes from base.css. */
 :root[data-resolved-theme="dark"] .sidebar-control-btn {
     background: transparent;
     color: var(--color-control-foreground);

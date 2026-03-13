@@ -108,6 +108,7 @@ a {
     text-underline-offset: .12em;
 }
 
+/* Outer frame: keep the theme shell narrow and centered on large screens. */
 .container {
     margin: var(--space-2xl) auto;
     max-width: var(--layout-container-max);
@@ -115,7 +116,7 @@ a {
     padding: 0;
 }
 
-
+/* Header and two-column shell */
 .header {
     background-color: var(--color-surface-base);
     border-bottom: var(--border-default);
@@ -176,6 +177,7 @@ a {
 
 .main {
     display: grid;
+    /* minmax(0, ...) prevents long content from forcing the grid wider than the viewport. */
     grid-template-columns: minmax(0, var(--layout-sidebar-width)) minmax(0, 1fr);
 }
 
@@ -211,6 +213,7 @@ a {
     border-inline-start: var(--border-default);
 }
 
+/* Content blocks */
 .content-intro {
     margin: var(--space-xl);
     padding: var(--space-md) var(--content-inline-padding);
@@ -228,7 +231,6 @@ a {
     border-bottom: var(--border-default);
     text-wrap: balance;
 }
-
 
 .post {
     margin: var(--space-xl) var(--space-xl) 0 var(--space-xl);
@@ -256,14 +258,7 @@ a {
     text-wrap: pretty;
 }
 
-.post-category {
-    margin: var(--space-2xs) 0;
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 0;
-}
-
+.post-category,
 .post-tag {
     margin: var(--space-2xs) 0;
     display: flex;
@@ -318,13 +313,11 @@ a {
 }
 
 .post-list {
-  
     list-style-type: none;
     text-transform: none;
     margin: var(--space-xl);
     padding: 0 0 var(--space-4xl) 0;
     border-bottom: var(--border-default);
-    
 }
 
 .post-year-group .post-list {
@@ -360,6 +353,7 @@ a {
     color: inherit;
 }
 
+/* Sidebar and auxiliary controls */
 .profile {
     border-bottom: var(--border-default);
 }
@@ -524,6 +518,7 @@ a {
     line-height: 1;
 }
 
+/* Footer, search and pagination */
 .footer {
     border-top: var(--border-default);
     margin-bottom: 0;
@@ -562,8 +557,6 @@ a {
     line-height: var(--line-height-control);
 }
 
-
-
 .search-result ul {
     list-style-type: none;
     padding: 0;
@@ -583,9 +576,8 @@ a {
 
 .search-result a:hover {
     color: var(--color-link-hover);
-  
 }
-    
+
 .search-result p {
     margin: 0.4em auto;
     max-height: 13em;
@@ -606,7 +598,7 @@ a {
     padding-bottom: 0.5em;
     color: var(--color-text-muted);
 }
-  
+
 .pagination {
     margin: var(--space-lg) var(--space-xl) var(--space-2xl);
     padding-top: var(--space-sm);
@@ -631,6 +623,7 @@ a {
     color: var(--color-text-secondary);
 }
 
+/* Rich content constraints */
 .markdown-body img {
     display: block;
     max-width: 100%;

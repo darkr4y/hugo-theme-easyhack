@@ -2,6 +2,7 @@
 <div class="content">
     {{ $provider := lower (.Site.Params.search.provider | default "local") }}
     {{ $hitsPerPage := .Site.Params.search.hits_per_page | default 8 }}
+    {{/* Keep template data and runtime search.js config in one place. */}}
     {{ $searchCfg := dict
         "provider" $provider
         "hitsPerPage" $hitsPerPage
@@ -24,8 +25,8 @@
             </ul>
             <p id="noSearchResults" class="search-no-result">{{ i18n "search_no_results" | default "未找到结果" }}</p>
         </div>
-       
     </div>
+    {{/* search.js reads this global once and handles both local and Algolia providers. */}}
     <script>
       window.EASYHACK_SEARCH_CONFIG = {{ $searchCfg | jsonify | safeJS }};
     </script>
