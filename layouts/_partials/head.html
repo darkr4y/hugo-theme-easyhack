@@ -12,11 +12,29 @@
     <!-- title -->
     {{ $title := print .Site.Title " - " .Title }}
     {{ if .IsHome }}{{ $title = .Site.Title }}{{ end }}
+    {{ $themeScript := resources.Get "js/theme.js" | minify | fingerprint }}
+    {{ $ghMarkdownLightHref := "" }}
+    {{ $ghMarkdownDarkHref := "" }}
+    {{ $ghMarkdownLightIntegrity := "" }}
+    {{ $ghMarkdownDarkIntegrity := "" }}
+    {{ if .IsPage }}
+    {{ $ghMarkdownLight := resources.Get "css/github-markdown-light.css" | minify | fingerprint }}
+    {{ $ghMarkdownDark := resources.Get "css/github-markdown-dark.css" | minify | fingerprint }}
+    {{ $ghMarkdownLightHref = $ghMarkdownLight.RelPermalink }}
+    {{ $ghMarkdownDarkHref = $ghMarkdownDark.RelPermalink }}
+    {{ $ghMarkdownLightIntegrity = $ghMarkdownLight.Data.Integrity }}
+    {{ $ghMarkdownDarkIntegrity = $ghMarkdownDark.Data.Integrity }}
+    {{ end }}
     <title>{{ $title }}</title>
+    <script src="{{ $themeScript.RelPermalink }}" integrity="{{ $themeScript.Data.Integrity }}"></script>
     <!-- styles -->
     {{ if .IsPage }}
-    {{ $ghMarkdown := resources.Get "css/github-markdown.css" | minify | fingerprint }}
-    <link rel="stylesheet" href="{{ $ghMarkdown.RelPermalink }}" integrity="{{ $ghMarkdown.Data.Integrity }}">
+    <link
+        rel="stylesheet"
+        data-markdown-theme-link="true"
+        data-light-href="{{ $ghMarkdownLightHref }}"
+        data-dark-href="{{ $ghMarkdownDarkHref }}"
+        href="{{ $ghMarkdownLightHref }}">
     {{ end }}
     <link rel="stylesheet" href="{{ "vendor/fontawesome/css/all.min.css" | relURL }}">
     {{ $base := resources.Get "css/base.css" }}

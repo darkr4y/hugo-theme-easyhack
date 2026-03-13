@@ -204,7 +204,6 @@ a {
     border-bottom: var(--border-style);
 }
 
-.post-catagory,
 .post-category {
     margin: 2px 0;
     display: flex;
@@ -245,6 +244,8 @@ a {
     max-width: 980px;
     margin: var(--space-sm-plus) auto;
     padding: 0;
+    background-color: var(--color-bg);
+    color: var(--color-text);
 }
 
 .post-year-group {

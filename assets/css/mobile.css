@@ -9,24 +9,6 @@
     }
 }
 
-/* 平板竖屏 - 768px 以下 */
-@media screen and (max-width: 768px) {
-    .header {
-        padding: var(--space-md) 0;
-    }
-
-    .logo {
-        margin-left: var(--space-lg);
-        margin-right: var(--space-lg);
-        width: 72px;
-        height: 72px;
-    }
-
-    .post-item {
-        gap: var(--space-sm);
-    }
-
-
 /* 移动端 - 880px 以下 */
 @media screen and (max-width: 880px) {
     :root {
@@ -150,6 +132,24 @@
 
     .search input.search-input {
         max-width: 100%;
+    }
+}
+
+/* 平板竖屏 - 768px 以下 */
+@media screen and (max-width: 768px) {
+    .header {
+        padding: var(--space-md) 0;
+    }
+
+    .logo {
+        margin-left: var(--space-lg);
+        margin-right: var(--space-lg);
+        width: 72px;
+        height: 72px;
+    }
+
+    .post-item {
+        gap: var(--space-sm);
     }
 }
 
