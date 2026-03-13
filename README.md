@@ -371,6 +371,9 @@ hugo --source exampleSite --themesDir ../.. --minify
 ### Running Tests
 
 ```bash
+# Audit tracked files and git history for hardcoded credentials
+bash scripts/audit_secrets.sh
+
 # Verify scaffold structure
 bash scripts/verify_scaffold.sh
 
@@ -386,6 +389,7 @@ bash scripts/verify_sidebar_home_recent.sh
 - [Hugo v0.146.0+ Migration Guide](docs/hugo-v0146-migration.md)
 - [Template Lookup Analysis](docs/template-lookup-analysis.md)
 - [Algolia Integration](docs/ALGOLIA.md)
+- [Security & Theme Audit](docs/AUDIT.md)
 - [Agent Guidelines](AGENTS.md) - For AI-assisted development
 
 ## 🤝 Contributing

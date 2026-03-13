@@ -372,6 +372,9 @@ hugo --source exampleSite --themesDir ../.. --minify
 ### 运行测试
 
 ```bash
+# 审计当前文件与 git 历史中的硬编码凭据
+bash scripts/audit_secrets.sh
+
 # 验证脚手架结构
 bash scripts/verify_scaffold.sh
 
@@ -387,6 +390,7 @@ bash scripts/verify_sidebar_home_recent.sh
 - [Hugo v0.146.0+ 迁移指南](docs/hugo-v0146-migration.md)
 - [模板查找分析](docs/template-lookup-analysis.md)
 - [Algolia 集成](docs/ALGOLIA.md)
+- [安全与主题审计](docs/AUDIT.md)
 - [Agent 指南](AGENTS.md) - 用于 AI 辅助开发
 
 ## 🤝 贡献
