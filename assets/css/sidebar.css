@@ -1,0 +1,183 @@
+/* ===================================
+   侧边栏与辅助控件
+   =================================== */
+
+.profile {
+    border-bottom: var(--border-default);
+}
+
+.profile img {
+    inline-size: var(--size-profile-image);
+    block-size: var(--size-profile-image);
+    display: block;
+    margin: var(--space-md) auto;
+}
+
+.profile span {
+    display: inline-block;
+    text-align: center;
+    width: 100%;
+    font-size: var(--font-size-lead);
+    margin-bottom: var(--space-sm-plus);
+}
+
+.nav ul {
+    color: var(--color-text-primary);
+    list-style-type: none;
+    margin: 0 auto;
+    padding: var(--space-xl) var(--space-sm-plus);
+    text-transform: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.nav li {
+    text-align: center;
+    font-size: var(--font-size-heading);
+    margin: 0;
+    line-height: 1;
+}
+
+.nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--space-3xl);
+    line-height: 1;
+    padding: 0 var(--space-xs-plus);
+    border-radius: var(--radius-sm);
+    transition:
+        background-color var(--motion-duration-fast) var(--motion-easing-standard),
+        color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.nav a:hover,
+.nav a:focus-visible {
+    background: var(--color-control-background-hover);
+}
+
+.nav a[aria-current="page"] {
+    color: var(--color-accent);
+    background: var(--color-surface-subtle);
+}
+
+.sidebar-block {
+    border-top: var(--border-default);
+    padding: var(--space-sm-plus) var(--space-lg);
+    text-align: center;
+}
+
+.sidebar-controls {
+    border-top: var(--border-default);
+    padding: var(--space-sm-plus) var(--space-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+}
+
+.sidebar-control-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--control-gap);
+    appearance: none;
+    border: var(--border-default);
+    background: var(--color-surface-base);
+    color: var(--color-control-foreground);
+    text-decoration: none;
+    padding: var(--control-padding-block) var(--space-sm);
+    min-height: var(--space-3xl);
+    line-height: 1;
+    font-size: var(--font-size-caption);
+    font: inherit;
+    white-space: nowrap;
+    border-radius: var(--radius-sm);
+    transition:
+        background-color var(--motion-duration-fast) var(--motion-easing-standard),
+        border-color var(--motion-duration-fast) var(--motion-easing-standard),
+        color var(--motion-duration-fast) var(--motion-easing-standard),
+        transform var(--motion-duration-fast) var(--motion-easing-standard);
+    cursor: pointer;
+}
+
+.sidebar-control-btn:hover,
+.sidebar-control-btn:focus-visible {
+    background: var(--color-control-background-hover);
+    border-color: var(--color-control-border-hover);
+}
+
+.sidebar-control-btn:active {
+    background: var(--color-control-background-active);
+    transform: translateY(1px);
+}
+
+.theme-toggle i {
+    font-size: var(--font-size-icon);
+}
+
+.sidebar-block h3 {
+    margin: 0 0 var(--space-sm);
+    font-size: var(--font-size-body);
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    color: var(--color-control-foreground);
+}
+
+.sidebar-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sidebar-list li {
+    margin: var(--space-xs-plus) 0;
+    line-height: 1.35;
+}
+
+.social-links-icons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.social-link-item {
+    margin: 0;
+    line-height: 1;
+}
+
+.social-controls .sidebar-list li {
+    margin: 0;
+}
+
+.social-controls .social-control-btn {
+    inline-size: var(--size-social-control);
+    min-inline-size: var(--size-social-control);
+    block-size: var(--size-social-control);
+    padding: 0;
+    border-radius: var(--radius-pill);
+    justify-content: center;
+}
+
+.mobile-social-control {
+    display: none;
+}
+
+.social-control-btn:hover {
+    color: var(--color-accent);
+}
+
+.social-link-icon {
+    font-size: var(--font-size-icon);
+    font-weight: 700;
+    letter-spacing: .03em;
+}
+
+.social-link-icon i {
+    font-size: var(--font-size-icon-lg);
+    line-height: 1;
+}

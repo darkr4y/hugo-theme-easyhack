@@ -115,7 +115,11 @@ easyhack-theme/
 
 ### CSS Build Pipeline
 - Main site styles are generated in `layouts/_partials/head.html` via Hugo Pipes:
-	- `assets/css/base.css`
+	- `assets/css/tokens.css`
+	- `assets/css/shell.css`
+	- `assets/css/content.css`
+	- `assets/css/sidebar.css`
+	- `assets/css/support.css`
 	- `assets/css/mobile.css`
 	- `assets/css/theme.css`
 - These are concatenated/minified/fingerprinted into one `main.css` output.

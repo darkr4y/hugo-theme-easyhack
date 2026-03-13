@@ -1,8 +1,8 @@
-/* 亮色主题使用 base.css 中 :root 默认变量，无需额外覆盖。 */
+/* 亮色主题沿用共享 token 默认值，无需额外覆盖。 */
 
-/* 已解析为深色主题时只覆盖 token；组件结构仍沿用 base.css。 */
+/* 已解析为深色主题时只覆盖 token；组件结构仍沿用共享样式层。 */
 :root[data-resolved-theme="dark"] {
-    /* Color tokens - dark theme */
+    /* 深色主题颜色 token */
     --color-surface-base: #222222;
     --color-surface-subtle: #1f2937;
     --color-text-primary: #aaaaaa;
@@ -16,7 +16,7 @@
     --color-search-highlight-border: #f87171;
 }
 
-/* Search results intentionally use a slightly brighter text tone than generic links. */
+/* 搜索结果使用略亮于普通链接的文字色，避免深色背景下层次过平。 */
 :root[data-resolved-theme="dark"] .search-result a {
     color: var(--color-text-secondary);
 }
@@ -33,13 +33,13 @@
     color: var(--color-link-hover);
 }
 
-/* Highlight style stays explicit so matched keywords remain obvious in both themes. */
+/* 高亮样式单独保留，确保两种主题下的命中词都足够醒目。 */
 :root[data-resolved-theme="dark"] .search-result em {
     color: var(--color-search-highlight);
     border-bottom: 1px dashed var(--color-search-highlight-border);
 }
 
-/* Keep the control shell visually light in dark mode; interaction feedback still comes from base.css. */
+/* 深色模式下让控件外壳保持轻量，交互反馈仍复用共享控件样式。 */
 :root[data-resolved-theme="dark"] .sidebar-control-btn {
     background: transparent;
     color: var(--color-control-foreground);

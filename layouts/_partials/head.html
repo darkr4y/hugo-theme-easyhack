@@ -37,10 +37,14 @@
         href="{{ $ghMarkdownLightHref }}">
     {{ end }}
     <link rel="stylesheet" href="{{ "vendor/fontawesome/css/all.min.css" | relURL }}">
-    {{ $base := resources.Get "css/base.css" }}
+    {{ $tokens := resources.Get "css/tokens.css" }}
+    {{ $shell := resources.Get "css/shell.css" }}
+    {{ $content := resources.Get "css/content.css" }}
+    {{ $sidebar := resources.Get "css/sidebar.css" }}
+    {{ $support := resources.Get "css/support.css" }}
     {{ $mobile := resources.Get "css/mobile.css" }}
     {{ $theme := resources.Get "css/theme.css" }}
-    {{ $mainCSS := slice $base $mobile $theme | resources.Concat "css/main.css" | minify | fingerprint }}
+    {{ $mainCSS := slice $tokens $shell $content $sidebar $support $mobile $theme | resources.Concat "css/main.css" | minify | fingerprint }}
     <link rel="stylesheet" href="{{ $mainCSS.RelPermalink }}" integrity="{{ $mainCSS.Data.Integrity }}">
     <!-- javascript -->
     {{ with resources.Get "js/main.js" }}

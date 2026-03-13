@@ -1,0 +1,135 @@
+/* ===================================
+   页脚、搜索、分页与富文本补充
+   =================================== */
+
+.footer {
+    border-top: var(--border-default);
+    margin-bottom: 0;
+    background: var(--color-surface-base);
+    text-align: center;
+    padding: var(--space-xs);
+}
+
+.footer a {
+    text-decoration-color: initial;
+    color: var(--color-text-muted);
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: var(--color-link-primary);
+}
+
+.footer p {
+    margin: var(--space-2xs);
+    padding: 0;
+}
+
+.search {
+    margin: var(--space-xl);
+}
+
+.search input.search-input {
+    background: var(--color-surface-base);
+    border: var(--border-default);
+    color: var(--color-text-primary);
+    width: 100%;
+    max-width: var(--layout-search-max-width);
+    margin: 0 auto;
+    padding: var(--space-sm) var(--space-sm-plus);
+    line-height: var(--line-height-control);
+}
+
+.search-result ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.search-result li {
+    margin: 2em auto;
+}
+
+.search-result a {
+    line-height: 1.2;
+    font-weight: bold;
+    color: var(--color-link-primary);
+    text-transform: capitalize;
+    background-image: none;
+}
+
+.search-result a:hover {
+    color: var(--color-link-hover);
+}
+
+.search-result p {
+    margin: 0.4em auto;
+    max-height: 13em;
+    overflow: hidden;
+    text-align: justify;
+    text-wrap: pretty;
+}
+
+.search-result em {
+    color: var(--color-search-highlight);
+    border-bottom: var(--border-width-default) dashed var(--color-search-highlight-border);
+    font-weight: bold;
+    font-style: normal;
+}
+
+.search-no-result {
+    display: none;
+    padding-bottom: 0.5em;
+    color: var(--color-text-muted);
+}
+
+.pagination {
+    margin: var(--space-lg) var(--space-xl) var(--space-2xl);
+    padding-top: var(--space-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm-plus);
+}
+
+.pagination a,
+.pagination .page-number,
+.pagination .pagination-disabled {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--space-3xl);
+    padding: var(--space-xs) var(--space-sm);
+    line-height: 1;
+}
+
+.pagination .page-number {
+    color: var(--color-text-secondary);
+}
+
+.pagination .pagination-disabled {
+    color: var(--color-text-secondary);
+    opacity: 0.35;
+    cursor: default;
+    user-select: none;
+}
+
+/* 富文本内容约束 */
+.markdown-body img {
+    display: block;
+    max-width: 100%;
+    border-radius: var(--radius-sm);
+    height: auto;
+}
+
+.markdown-body pre,
+.markdown-body table {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.markdown-body iframe,
+.markdown-body video,
+.markdown-body canvas,
+.markdown-body svg {
+    max-width: 100%;
+}

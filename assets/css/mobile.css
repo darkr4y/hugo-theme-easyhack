@@ -2,18 +2,17 @@
    响应式布局
    =================================== */
 
-/* Keep the main shell slightly inset before the mobile layout fully collapses. */
-/* 平板 - 1024px 以下 */
+/* 平板：在移动布局完全折叠前，先略微收窄外层容器。 */
 @media screen and (max-width: 1024px) {
     .container {
         max-width: 96%;
     }
 }
 
-/* 移动端 - 880px 以下 */
+/* 移动端：880px 以下 */
 @media screen and (max-width: 880px) {
     :root {
-        /* Mobile-only tokens live here so desktop tokens stay focused on shared primitives. */
+        /* 移动端专用 token 放在这里，避免桌面端共享变量被噪音淹没。 */
         --mobile-sidebar-padding-block: var(--space-sm);
         --mobile-sidebar-padding-inline: var(--space-sm-plus);
         --mobile-sidebar-control-size: 30px;

@@ -1,0 +1,137 @@
+/* ===================================
+   设计 token 与全局基础规则
+   =================================== */
+
+:root {
+    /* 颜色 token */
+    --color-accent: #0f766e;
+    --color-surface-base: #ffffff;
+    --color-surface-subtle: #f8fafc;
+    --color-text-primary: #000000;
+    --color-text-secondary: #6b7280;
+    --color-text-muted: #808080;
+    --color-border-default: #666666;
+    --color-link-primary: var(--color-text-primary);
+    --color-link-hover: #4b5563;
+    --color-control-foreground: #374151;
+    --color-search-highlight: blue;
+    --color-search-highlight-border: red;
+    --color-control-background-hover: color-mix(in srgb, var(--color-accent) 8%, var(--color-surface-base));
+    --color-control-background-active: color-mix(in srgb, var(--color-accent) 14%, var(--color-surface-base));
+    --color-control-border-hover: color-mix(in srgb, var(--color-accent) 45%, var(--color-border-default));
+
+    /* 间距刻度 */
+    --space-2xs: 2px;
+    --space-xs: 4px;
+    --space-xs-plus: 6px;
+    --space-sm: 8px;
+    --space-sm-plus: 10px;
+    --space-md: 12px;
+    --space-lg: 16px;
+    --space-xl: 20px;
+    --space-2xl: 24px;
+    --space-3xl: 28px;
+    --space-4xl: 30px;
+
+    /* 布局与尺寸 token */
+    --layout-container-max: 960px;
+    --layout-sidebar-width: 200px;
+    --layout-content-min-height: 600px;
+    --layout-search-max-width: 560px;
+    --size-logo: 80px;
+    --size-profile-image: 120px;
+    --size-social-control: 34px;
+    --size-friend-link-title: clamp(132px, 18vw, 210px);
+
+    /* 边框 token */
+    --border-width-default: 1px;
+    --border-default: 1px dashed var(--color-border-default);
+
+    /* 排版 token */
+    --font-size-body: 14px;
+    --font-size-caption: 12px;
+    --font-size-lead: 16px;
+    --font-size-heading: 18px;
+    --font-size-page-title: clamp(1.35rem, 2vw, 1.55rem);
+    --font-size-site-title: clamp(2rem, 4vw, 2.9rem);
+    --font-size-site-tagline: clamp(0.98rem, 1.6vw, 1.1rem);
+    --font-size-icon: 11px;
+    --font-size-icon-lg: 16px;
+    --line-height-body: 1.725;
+    --line-height-control: 18px;
+
+    /* 动效 token */
+    --motion-duration-fast: 160ms;
+    --motion-easing-standard: ease;
+
+    /* 圆角 token */
+    --radius-sm: 4px;
+    --radius-md: 5px;
+    --radius-pill: 999px;
+
+    /* 组件 token：收敛控件与卡片中重复出现的零散数值。 */
+    --control-gap: var(--space-xs-plus);
+    --control-padding-block: 3px;
+    --content-inline-padding: 14px;
+    --interactive-outline-width: 2px;
+
+    /* 为渐进迁移保留的旧变量别名 */
+    --easyhack-accent: var(--color-accent);
+    --easyhack-muted: var(--color-text-secondary);
+    --color-bg: var(--color-surface-base);
+    --color-bg-secondary: var(--color-surface-subtle);
+    --color-text: var(--color-text-primary);
+    --color-text-gray: var(--color-text-secondary);
+    --color-border: var(--color-border-default);
+    --color-link: var(--color-link-primary);
+    --container-width: var(--layout-container-max);
+    --sidebar-width: var(--layout-sidebar-width);
+    --logo-size: var(--size-logo);
+    --profile-img-size: var(--size-profile-image);
+    --border-style: var(--border-default);
+    --font-size-base: var(--font-size-body);
+    --font-size-sm: var(--font-size-caption);
+    --font-size-md: var(--font-size-lead);
+    --font-size-lg: var(--font-size-heading);
+    --line-height-base: var(--line-height-body);
+    --friend-link-title-width: var(--size-friend-link-title);
+    --search-em-highlight: var(--color-search-highlight);
+    --search-em-border-color: var(--color-search-highlight-border);
+}
+
+html {
+    scrollbar-gutter: stable both-edges;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+a {
+    text-underline-offset: .12em;
+}
+
+body {
+    margin: 0;
+    font-size: var(--font-size-body);
+    font-family: "lucida grande", "lucida sans unicode", lucida, helvetica, "Hiragino Sans GB", "MicrosoftYaHei", "WenQuanYi Micro Hei", sans-serif;
+    font-weight: 400;
+    line-height: var(--line-height-body);
+    text-rendering: geometricPrecision;
+    min-height: 100%;
+    color: var(--color-text-primary);
+    background-color: var(--color-surface-base);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
