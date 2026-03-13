@@ -34,8 +34,7 @@
     }
 
     .logo {
-        margin-left: var(--space-lg);
-        margin-right: var(--space-lg);
+        margin-inline: var(--space-lg);
     }
 
     .main {
@@ -130,8 +129,7 @@
     .section-title,
     .post,
     .post-list {
-        margin-left: var(--space-md);
-        margin-right: var(--space-md);
+        margin-inline: var(--space-md);
     }
 
     .pagination {
@@ -140,7 +138,8 @@
     }
 
     .search {
-        margin: var(--mobile-search-margin-block) var(--space-md);
+        margin-block: var(--mobile-search-margin-block);
+        margin-inline: var(--space-md);
     }
 
     .search input.search-input {
@@ -155,10 +154,9 @@
     }
 
     .logo {
-        margin-left: var(--space-lg);
-        margin-right: var(--space-lg);
-        width: var(--mobile-logo-size);
-        height: var(--mobile-logo-size);
+        margin-inline: var(--space-lg);
+        inline-size: var(--mobile-logo-size);
+        block-size: var(--mobile-logo-size);
     }
 
     .post-item {
@@ -199,8 +197,8 @@
     }
 
     .profile img {
-        width: var(--mobile-profile-image-size);
-        height: var(--mobile-profile-image-size);
+        inline-size: var(--mobile-profile-image-size);
+        block-size: var(--mobile-profile-image-size);
     }
 
     .nav {

@@ -14,6 +14,9 @@
     --color-control-foreground: #374151;
     --color-search-highlight: blue;
     --color-search-highlight-border: red;
+    --color-control-background-hover: color-mix(in srgb, var(--color-accent) 8%, var(--color-surface-base));
+    --color-control-background-active: color-mix(in srgb, var(--color-accent) 14%, var(--color-surface-base));
+    --color-control-border-hover: color-mix(in srgb, var(--color-accent) 45%, var(--color-border-default));
 
     /* Spacing scale */
     --space-2xs: 2px;
@@ -52,6 +55,10 @@
     --line-height-body: 1.725;
     --line-height-control: 18px;
 
+    /* Motion tokens */
+    --motion-duration-fast: 160ms;
+    --motion-easing-standard: ease;
+
     /* Radius tokens */
     --radius-sm: 4px;
     --radius-md: 5px;
@@ -61,6 +68,7 @@
     --control-gap: var(--space-xs-plus);
     --control-padding-block: 3px;
     --content-inline-padding: 14px;
+    --interactive-outline-width: 2px;
 
     /* Legacy aliases kept for incremental migration */
     --easyhack-accent: var(--color-accent);
@@ -120,6 +128,7 @@ a {
 .header .title h1 {
     color: var(--color-accent);
     overflow-wrap: anywhere;
+    text-wrap: balance;
     line-height: 1.3;
     padding: 0;
     margin: 0;
@@ -136,14 +145,14 @@ a {
 }
 
 .header .title-link:focus-visible {
-    outline: 2px dashed var(--color-accent);
+    outline: var(--interactive-outline-width) dashed var(--color-accent);
     outline-offset: var(--space-xs);
 }
 
 .logo {
     margin: 0 var(--space-2xl);
-    width: var(--size-logo);
-    height: var(--size-logo);
+    inline-size: var(--size-logo);
+    block-size: var(--size-logo);
     display: block;
     object-fit: cover;
     border-radius: var(--radius-md);
@@ -167,7 +176,7 @@ a {
 
 .main {
     display: grid;
-    grid-template-columns: var(--layout-sidebar-width) 1fr;
+    grid-template-columns: minmax(0, var(--layout-sidebar-width)) minmax(0, 1fr);
 }
 
 .main a {
@@ -184,7 +193,7 @@ a {
 .sidebar-control-btn:focus-visible,
 .pagination a:focus-visible,
 .search input.search-input:focus-visible {
-    outline: 2px dashed var(--color-accent);
+    outline: var(--interactive-outline-width) dashed var(--color-accent);
     outline-offset: var(--space-2xs);
 }
 
@@ -208,6 +217,7 @@ a {
     border: var(--border-default);
     color: var(--color-text-secondary);
     background: var(--color-surface-subtle);
+    text-wrap: pretty;
     /* 预留两行文本高度，防止 JS 异步替换名言时触发垂直 CLS */
     min-height: calc(var(--space-md) * 2 + var(--line-height-body) * var(--font-size-body) * 2);
 }
@@ -216,6 +226,7 @@ a {
     margin: var(--space-xl);
     padding-bottom: var(--space-xs-plus);
     border-bottom: var(--border-default);
+    text-wrap: balance;
 }
 
 
@@ -230,6 +241,7 @@ a {
 
 .post-title h2 {
     margin: 0;
+    text-wrap: balance;
 }
 
 .post-meta {
@@ -241,6 +253,7 @@ a {
     margin: var(--space-xs) 0;
     padding-bottom: var(--space-xl);
     border-bottom: var(--border-default);
+    text-wrap: pretty;
 }
 
 .post-category {
@@ -297,6 +310,7 @@ a {
     margin: 0 0 var(--space-sm);
     padding-bottom: var(--space-xs);
     border-bottom: var(--border-default);
+    text-wrap: balance;
 }
 
 .post-year-group + .post-year-group {
@@ -351,8 +365,8 @@ a {
 }
 
 .profile img {
-    width: var(--size-profile-image);
-    height: var(--size-profile-image);
+    inline-size: var(--size-profile-image);
+    block-size: var(--size-profile-image);
     display: block;
     margin: var(--space-md) auto;
 }
@@ -411,6 +425,7 @@ a {
     align-items: center;
     justify-content: center;
     gap: var(--control-gap);
+    appearance: none;
     border: var(--border-default);
     background: var(--color-surface-base);
     color: var(--color-control-foreground);
@@ -419,7 +434,26 @@ a {
     min-height: var(--space-3xl);
     line-height: 1;
     font-size: var(--font-size-caption);
+    font: inherit;
+    white-space: nowrap;
+    border-radius: var(--radius-sm);
+    transition:
+        background-color var(--motion-duration-fast) var(--motion-easing-standard),
+        border-color var(--motion-duration-fast) var(--motion-easing-standard),
+        color var(--motion-duration-fast) var(--motion-easing-standard),
+        transform var(--motion-duration-fast) var(--motion-easing-standard);
     cursor: pointer;
+}
+
+.sidebar-control-btn:hover,
+.sidebar-control-btn:focus-visible {
+    background: var(--color-control-background-hover);
+    border-color: var(--color-control-border-hover);
+}
+
+.sidebar-control-btn:active {
+    background: var(--color-control-background-active);
+    transform: translateY(1px);
 }
 
 .theme-toggle i {
@@ -463,9 +497,9 @@ a {
 }
 
 .social-controls .social-control-btn {
-    width: var(--size-social-control);
-    min-width: var(--size-social-control);
-    height: var(--size-social-control);
+    inline-size: var(--size-social-control);
+    min-inline-size: var(--size-social-control);
+    block-size: var(--size-social-control);
     padding: 0;
     border-radius: var(--radius-pill);
     justify-content: center;
@@ -557,6 +591,7 @@ a {
     max-height: 13em;
     overflow: hidden;
     text-align: justify;
+    text-wrap: pretty;
 }
 
 .search-result em {
