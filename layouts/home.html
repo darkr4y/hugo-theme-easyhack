@@ -12,10 +12,10 @@
     {{ i18n "daily_quote_loading" | default "正在获取今日名言..." }}
   </div>
 
-  <h2 class="section-title">
-    <i class="fa-regular fa-house"></i>
+  <h1 class="section-title">
+    <i class="fa-regular fa-house" aria-hidden="true"></i>
     {{ i18n "home_content" | default "首页" }}
-  </h2>
+  </h1>
 
   {{ $postPages := where .Site.RegularPages "Type" "in" (slice "post" "posts") }}
   {{ $sortedPages := sort $postPages "Date" "desc" }}

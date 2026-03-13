@@ -1,6 +1,6 @@
 {{ define "main" }}
 <div class="content">
-  <h2 class="section-title">{{ i18n "recent_posts" | default "最新文章" }}</h2>
+  <h1 class="section-title">{{ i18n "recent_posts" | default "最新文章" }}</h1>
   {{ $postPages := where .Site.RegularPages "Type" "in" (slice "post" "posts") }}
   {{ $sortedPages := sort $postPages "Lastmod" "desc" }}
   {{ $paginator := .Paginate $sortedPages }}

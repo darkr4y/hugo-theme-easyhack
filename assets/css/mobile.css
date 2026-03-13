@@ -129,8 +129,23 @@
     .content-intro,
     .section-title,
     .post,
-    .post-list {
+    .post-list,
+    .taxonomy-overview-list {
         margin-inline: var(--space-md);
+    }
+
+    .taxonomy-overview-list {
+        grid-template-columns: 1fr;
+    }
+
+    .taxonomy-cloud {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media screen and (max-width: 560px) {
+    .taxonomy-cloud {
+        grid-template-columns: 1fr;
     }
 
     .pagination {

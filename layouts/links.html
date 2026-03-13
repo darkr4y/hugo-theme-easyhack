@@ -1,6 +1,6 @@
 {{ define "main" }}
 <div class="content">
-  <h2 class="section-title">{{ i18n "friend_links" | default "友情链接" }}</h2>
+  <h1 class="section-title">{{ i18n "friend_links" | default "友情链接" }}</h1>
   {{ with .Site.Data.friends.links }}
   <ul class="post-list">
     {{ range . }}

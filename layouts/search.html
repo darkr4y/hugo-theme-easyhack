@@ -1,5 +1,6 @@
 {{ define "main" }}
 <div class="content">
+    <h1 class="section-title">{{ i18n "search" | default "搜索" }}</h1>
     {{ $provider := lower (.Site.Params.search.provider | default "local") }}
     {{ $hitsPerPage := .Site.Params.search.hits_per_page | default 8 }}
     {{/* Keep template data and runtime search.js config in one place. */}}

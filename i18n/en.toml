@@ -37,6 +37,12 @@ other = "Recent"
 [menu_posts]
 other = "Posts"
 
+[menu_categories]
+other = "Categories"
+
+[menu_tags]
+other = "Tags"
+
 [menu_friend_links]
 other = "Links"
 

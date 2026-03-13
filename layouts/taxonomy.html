@@ -1,14 +1,25 @@
 {{ define "main" }}
 <div class="content">
-  <div class="post">
-    <div class="post-title">
-      <h2>{{ .Title }}</h2>
-    </div>
-    <ul class="post-list">
-      {{ range .Pages }}
-      <li class="post-item"><span class="post-item-title"><a class="post-item-link" href="{{ .RelPermalink }}">{{ .Title }}</a></span></li>
-      {{ end }}
-    </ul>
+  {{ $isTagTaxonomy := eq .Data.Plural "tags" }}
+  {{ $taxonomyTitle := .Title }}
+  {{ if $isTagTaxonomy }}
+    {{ $taxonomyTitle = i18n "tags_label" | default "标签" }}
+  {{ else if eq .Data.Plural "categories" }}
+    {{ $taxonomyTitle = i18n "categories_label" | default "分类" }}
+  {{ end }}
+  <h1 class="section-title">{{ $taxonomyTitle }}</h1>
+  <div class="taxonomy-overview taxonomy-overview-list{{ if $isTagTaxonomy }} taxonomy-cloud{{ end }}" role="list" aria-label="{{ .Title }}">
+    {{ range .Pages.ByTitle }}
+    {{ $termCount := len .Pages }}
+    <a
+      class="taxonomy-term-card{{ if $isTagTaxonomy }} taxonomy-cloud-item{{ end }}"
+      href="{{ .RelPermalink }}"
+      role="listitem"
+      aria-label="{{ .Title }} ({{ $termCount }})">
+      <span class="taxonomy-term-name">{{ .Title }}</span>
+      <span class="taxonomy-term-count">{{ $termCount }}</span>
+    </a>
+    {{ end }}
   </div>
 </div>
 {{ end }}

@@ -147,22 +147,34 @@ enableEmoji = true
     weight = 4
 
   [[menus.main]]
+    identifier = "categories"
+    name = "Categories"
+    pageRef = "/categories"
+    weight = 5
+
+  [[menus.main]]
+    identifier = "tags"
+    name = "Tags"
+    pageRef = "/tags"
+    weight = 6
+
+  [[menus.main]]
     identifier = "about"
     name = "About"
     pageRef = "/about"
-    weight = 5
+    weight = 7
 
   [[menus.main]]
     identifier = "links"
     name = "Links"
     pageRef = "/links"
-    weight = 6
+    weight = 8
 
   [[menus.main]]
     identifier = "search"
     name = "Search"
     pageRef = "/search"
-    weight = 7
+    weight = 9
 
 # =============================================================================
 # Markup & Rendering

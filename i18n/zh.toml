@@ -37,6 +37,12 @@ other = "最新文章"
 [menu_posts]
 other = "文章归档"
 
+[menu_categories]
+other = "分类"
+
+[menu_tags]
+other = "标签"
+
 [menu_friend_links]
 other = "友情链接"
 
@@ -56,7 +62,7 @@ other = "中文"
 other = "切换主题"
 
 [theme_auto]
-other = "跟随系统"
+other = "自动"
 
 [theme_light]
 other = "浅色"
