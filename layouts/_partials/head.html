@@ -29,12 +29,21 @@
     <script src="{{ $themeScript.RelPermalink }}" integrity="{{ $themeScript.Data.Integrity }}"></script>
     <!-- styles -->
     {{ if .IsPage }}
-    <link
-        rel="stylesheet"
-        data-markdown-theme-link="true"
-        data-light-href="{{ $ghMarkdownLightHref }}"
-        data-dark-href="{{ $ghMarkdownDarkHref }}"
-        href="{{ $ghMarkdownLightHref }}">
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var resolvedTheme = root.getAttribute("data-resolved-theme") || "light";
+            var markdownThemeLink = document.createElement("link");
+
+            markdownThemeLink.rel = "stylesheet";
+            markdownThemeLink.setAttribute("data-markdown-theme-link", "true");
+            markdownThemeLink.setAttribute("data-light-href", "{{ $ghMarkdownLightHref }}");
+            markdownThemeLink.setAttribute("data-dark-href", "{{ $ghMarkdownDarkHref }}");
+            markdownThemeLink.href = resolvedTheme === "dark" ? "{{ $ghMarkdownDarkHref }}" : "{{ $ghMarkdownLightHref }}";
+
+            document.head.appendChild(markdownThemeLink);
+        })();
+    </script>
     {{ end }}
     <link rel="stylesheet" href="{{ "vendor/fontawesome/css/all.min.css" | relURL }}">
     {{ $tokens := resources.Get "css/tokens.css" }}

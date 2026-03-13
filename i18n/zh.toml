@@ -13,6 +13,9 @@ other = "搜索中 ..."
 [search_config_error]
 other = "搜索尚未配置"
 
+[search_runtime_error]
+other = "搜索暂时不可用，请稍后重试"
+
 [social_links]
 other = "友情链接"
 

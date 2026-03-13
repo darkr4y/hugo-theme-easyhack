@@ -13,6 +13,9 @@ other = "Searching ..."
 [search_config_error]
 other = "Search is not configured yet."
 
+[search_runtime_error]
+other = "Search is temporarily unavailable. Please try again later."
+
 [social_links]
 other = "Social Links"
 

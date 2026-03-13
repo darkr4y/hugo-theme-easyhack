@@ -10,6 +10,7 @@
         "indexURL" ("/index.json" | relURL)
         "loadingText" (i18n "search_loading" | default "搜索中 ...")
         "noResultsText" (i18n "search_no_results" | default "未找到结果")
+        "runtimeErrorText" (i18n "search_runtime_error" | default "搜索暂时不可用，请稍后重试")
         "configErrorText" (i18n "search_config_error" | default "搜索尚未配置")
         "algolia" (dict
             "appId" (.Site.Params.search.algolia.app_id | default "")

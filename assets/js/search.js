@@ -7,6 +7,7 @@
     indexURL: '/index.json',
     loadingText: 'Searching ...',
     noResultsText: 'No results found',
+    runtimeErrorText: 'Search is temporarily unavailable.',
     configErrorText: 'Search is not configured yet.',
     algolia: {
       appId: '',
@@ -16,12 +17,23 @@
   };
 
   var rawConfig = window.EASYHACK_SEARCH_CONFIG || {};
+
+  function toPositiveInteger(value, fallback) {
+    var parsed = Number(value);
+    if (!Number.isFinite(parsed) || parsed < 1) {
+      return fallback;
+    }
+
+    return Math.floor(parsed);
+  }
+
   var config = {
     provider: (rawConfig.provider || defaults.provider).toLowerCase(),
-    hitsPerPage: Number(rawConfig.hitsPerPage || defaults.hitsPerPage),
+    hitsPerPage: toPositiveInteger(rawConfig.hitsPerPage, defaults.hitsPerPage),
     indexURL: rawConfig.indexURL || defaults.indexURL,
     loadingText: rawConfig.loadingText || defaults.loadingText,
     noResultsText: rawConfig.noResultsText || defaults.noResultsText,
+    runtimeErrorText: rawConfig.runtimeErrorText || defaults.runtimeErrorText,
     configErrorText: rawConfig.configErrorText || defaults.configErrorText,
     algolia: {
       appId: (rawConfig.algolia && rawConfig.algolia.appId) || defaults.algolia.appId,
@@ -33,6 +45,7 @@
   var input = document.getElementById('searchInput');
   var list = document.getElementById('searchResults');
   var noResults = document.getElementById('noSearchResults');
+  var form = input ? input.form : null;
 
   if (!input || !list || !noResults) {
     return;
@@ -41,6 +54,7 @@
   var timerFlag;
   var lastTerm = '';
   var localIndexPromise;
+  var latestRequestId = 0;
 
   function escapeHtml(value) {
     return String(value)
@@ -140,10 +154,22 @@
           throw new Error('Index request failed with status ' + response.status);
         }
         return response.json();
+      }).catch(function (error) {
+        localIndexPromise = null;
+        throw error;
       });
     }
 
     return localIndexPromise;
+  }
+
+  function isConfigError(error) {
+    if (!error || typeof error.message !== 'string') {
+      return false;
+    }
+
+    return error.message === 'Missing Algolia configuration.' ||
+      error.message === 'Algolia SDK is not loaded.';
   }
 
   function matchesLocal(item, keywords) {
@@ -196,12 +222,17 @@
   }
 
   function runSearch(term) {
+    var requestId;
+
     if (!term) {
       list.innerHTML = '';
       setNoResults(false, config.noResultsText);
+      lastTerm = '';
       return;
     }
 
+    requestId = latestRequestId + 1;
+    latestRequestId = requestId;
     var loader = '<li><p class="search-result">' + escapeHtml(config.loadingText) + '</p></li>';
     list.innerHTML = loader;
     setNoResults(false, config.noResultsText);
@@ -210,12 +241,20 @@
 
     searchPromise
       .then(function (results) {
+        if (requestId !== latestRequestId) {
+          return;
+        }
+
         renderResults(results, term);
       })
       .catch(function (error) {
+        if (requestId !== latestRequestId) {
+          return;
+        }
+
         console.error('[easyhack-theme] search failed:', error);
         list.innerHTML = '';
-        setNoResults(true, config.configErrorText);
+        setNoResults(true, isConfigError(error) ? config.configErrorText : config.runtimeErrorText);
       });
   }
 
@@ -232,4 +271,20 @@
       runSearch(term);
     }, 300);
   });
+
+  if (form) {
+    form.addEventListener('submit', function (event) {
+      var term = input.value.trim();
+
+      event.preventDefault();
+      clearTimeout(timerFlag);
+
+      if (term === lastTerm && term) {
+        return;
+      }
+
+      lastTerm = term;
+      runSearch(term);
+    });
+  }
 })();

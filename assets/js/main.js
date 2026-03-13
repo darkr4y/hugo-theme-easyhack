@@ -1,6 +1,7 @@
 (function () {
   var quoteStoragePrefix = "easyhack-daily-quote::";
   var root = document.documentElement;
+  var quoteRequestTimeout = 4000;
 
   function initDailyQuote() {
     var quoteElement = document.querySelector("[data-daily-quote]");
@@ -23,6 +24,11 @@
       quoteElement.getAttribute("data-loading-text") || "正在获取今日名言...";
     var fallbackText =
       quoteElement.getAttribute("data-fallback-text") || "保持热爱，持续学习。";
+
+    if (typeof window.fetch !== "function") {
+      quoteElement.textContent = prefixText() + fallbackText;
+      return;
+    }
 
     function todayDateKey() {
       var now = new Date();
@@ -135,9 +141,19 @@
 
     quoteElement.textContent = prefix + loadingText;
 
+    var controller = typeof window.AbortController === "function"
+      ? new window.AbortController()
+      : null;
+    var timeoutId = controller
+      ? window.setTimeout(function () {
+          controller.abort();
+        }, quoteRequestTimeout)
+      : null;
+
     fetch(quoteApi, {
       method: "GET",
       headers: { Accept: "application/json" },
+      signal: controller ? controller.signal : undefined,
     })
       .then(function (response) {
         if (!response.ok) {
@@ -163,12 +179,13 @@
       })
       .catch(function () {
         quoteElement.textContent = prefix + fallbackText;
+      })
+      .finally(function () {
+        if (timeoutId !== null) {
+          window.clearTimeout(timeoutId);
+        }
       });
   }
 
   initDailyQuote();
-
-  if (window.console && typeof window.console.info === "function") {
-    window.console.info("EasyHack theme assets loaded");
-  }
 })();

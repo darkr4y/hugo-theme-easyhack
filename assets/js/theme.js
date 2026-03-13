@@ -150,12 +150,16 @@
 
   if (window.matchMedia) {
     var media = window.matchMedia("(prefers-color-scheme: dark)");
+    var handleThemeChange = function () {
+      if (normalizeThemeMode(root.getAttribute("data-theme-mode")) === "auto") {
+        applyThemeMode("auto", false);
+      }
+    };
+
     if (typeof media.addEventListener === "function") {
-      media.addEventListener("change", function () {
-        if (normalizeThemeMode(root.getAttribute("data-theme-mode")) === "auto") {
-          applyThemeMode("auto", false);
-        }
-      });
+      media.addEventListener("change", handleThemeChange);
+    } else if (typeof media.addListener === "function") {
+      media.addListener(handleThemeChange);
     }
   }
 
