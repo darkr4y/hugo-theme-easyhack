@@ -30,6 +30,7 @@
 }
 
 .search input.search-input {
+    display: block;
     background: var(--color-surface-base);
     border: var(--border-default);
     color: var(--color-text-primary);

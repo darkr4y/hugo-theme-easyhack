@@ -114,6 +114,6 @@
     min-width: 0;
     min-height: var(--layout-content-min-height);
     background-color: var(--color-surface-base);
-    padding: var(--space-sm-plus);
+    padding: var(--space-2xl);
     border-inline-start: var(--border-default);
 }
