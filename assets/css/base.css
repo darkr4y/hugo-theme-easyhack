@@ -479,7 +479,7 @@ a {
     color: var(--color-text-primary);
     list-style-type: none;
     margin: 0 auto;
-    padding: var(--space-sm-plus);
+    padding: var(--space-xl) var(--space-sm-plus);
     text-transform: none;
     display: flex;
     flex-direction: column;
@@ -725,11 +725,11 @@ a {
     align-items: center;
     justify-content: center;
     gap: var(--space-sm-plus);
-    flex-wrap: wrap;
 }
 
 .pagination a,
-.pagination .page-number {
+.pagination .page-number,
+.pagination .pagination-disabled {
     display: inline-flex;
     align-items: center;
     min-height: var(--space-3xl);
@@ -739,6 +739,13 @@ a {
 
 .pagination .page-number {
     color: var(--color-text-secondary);
+}
+
+.pagination .pagination-disabled {
+    color: var(--color-text-secondary);
+    opacity: 0.35;
+    cursor: default;
+    user-select: none;
 }
 
 /* Rich content constraints */
