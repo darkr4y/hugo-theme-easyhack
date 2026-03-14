@@ -1,0 +1,73 @@
+/* ===================================
+   搜索
+   =================================== */
+
+@layer components {
+
+.search {
+    margin: var(--space-xl);
+}
+
+.search-input {
+    display: block;
+    background: var(--color-surface-base);
+    border: var(--border-default);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-primary);
+    width: 100%;
+    max-width: var(--layout-search-max-width);
+    margin: 0 auto;
+    padding: var(--space-sm) var(--search-input-padding-inline);
+    line-height: 18px;
+    transition: var(--motion-transition-surface);
+}
+
+.search-input:hover,
+.search-input:focus-visible {
+    border-color: var(--color-control-border-hover);
+    background: var(--color-surface-subtle);
+}
+
+.search-result-list {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+.search-result li {
+    margin: var(--search-result-spacing) auto;
+}
+
+.search-result a {
+    line-height: 1.2;
+    font-weight: bold;
+    color: var(--color-search-result-link);
+    text-transform: capitalize;
+    background-image: none;
+}
+
+.search-result a:hover {
+    color: var(--color-search-result-link-hover);
+}
+
+.search-result p {
+    margin: var(--search-result-gap) auto;
+    max-height: var(--size-search-result-max-height);
+    overflow: hidden;
+    text-align: justify;
+    text-wrap: pretty;
+}
+
+.search-result em {
+    color: var(--color-search-highlight);
+    border-bottom: var(--border-width-default) dashed var(--color-search-highlight-border);
+    font-weight: bold;
+    font-style: normal;
+}
+
+.search-no-result {
+    display: none;
+    padding-bottom: var(--search-status-spacing);
+    color: var(--color-text-muted);
+}
+}

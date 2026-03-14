@@ -2,6 +2,6 @@
  * EasyHack 样式入口。
  *
  * 最终输出的 main.css 由 Hugo 在 layouts/_partials/head.html 中拼接生成，
- * 来源文件为 css/tokens.css、css/shell.css、css/content.css、
- * css/sidebar.css、css/support.css、css/mobile.css 和 css/theme.css。
+ * 来源文件为 css/tokens.css、css/layout.css、css/content.css、css/markdown.css、
+ * css/sidebar.css、css/footer.css、css/search.css、css/pagination.css、css/responsive.css 和 css/theme.css。
  */

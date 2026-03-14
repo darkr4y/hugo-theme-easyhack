@@ -47,13 +47,16 @@
     {{ end }}
     <link rel="stylesheet" href="{{ "vendor/fontawesome/css/all.min.css" | relURL }}">
     {{ $tokens := resources.Get "css/tokens.css" }}
-    {{ $shell := resources.Get "css/shell.css" }}
+    {{ $layout := resources.Get "css/layout.css" }}
     {{ $content := resources.Get "css/content.css" }}
+    {{ $markdown := resources.Get "css/markdown.css" }}
     {{ $sidebar := resources.Get "css/sidebar.css" }}
-    {{ $support := resources.Get "css/support.css" }}
-    {{ $mobile := resources.Get "css/mobile.css" }}
+    {{ $footer := resources.Get "css/footer.css" }}
+    {{ $search := resources.Get "css/search.css" }}
+    {{ $pagination := resources.Get "css/pagination.css" }}
+    {{ $responsive := resources.Get "css/responsive.css" }}
     {{ $theme := resources.Get "css/theme.css" }}
-    {{ $mainCSS := slice $tokens $shell $content $sidebar $support $mobile $theme | resources.Concat "css/main.css" | minify | fingerprint }}
+    {{ $mainCSS := slice $tokens $layout $content $markdown $sidebar $footer $search $pagination $responsive $theme | resources.Concat "css/main.css" | minify | fingerprint }}
     <link rel="stylesheet" href="{{ $mainCSS.RelPermalink }}" integrity="{{ $mainCSS.Data.Integrity }}">
     <!-- javascript -->
     {{ with resources.Get "js/main.js" }}

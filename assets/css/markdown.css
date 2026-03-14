@@ -1,0 +1,46 @@
+/* ===================================
+   Markdown 内容
+   =================================== */
+
+.markdown-body {
+    background-color: var(--color-markdown-canvas);
+    color: var(--color-text-primary);
+}
+
+.markdown-body table tr {
+    background-color: var(--color-markdown-canvas);
+}
+
+.markdown-body table tr:nth-child(2n),
+.markdown-body :is(.highlight pre, pre, kbd) {
+    background-color: var(--color-markdown-surface);
+}
+
+.markdown-body :is(code, tt) {
+    background-color: var(--color-markdown-surface-emphasis);
+}
+
+.markdown-body pre :is(code, tt) {
+    background-color: transparent;
+}
+
+.markdown-body img {
+    display: block;
+    max-width: 100%;
+    border-radius: var(--radius-sm);
+    height: auto;
+}
+
+.markdown-body pre,
+.markdown-body table {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.markdown-body iframe,
+.markdown-body video,
+.markdown-body canvas,
+.markdown-body svg {
+    max-width: 100%;
+}

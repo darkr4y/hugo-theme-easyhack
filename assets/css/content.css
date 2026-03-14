@@ -262,25 +262,3 @@
     }
 }
 }
-
-.markdown-body {
-    background-color: var(--color-markdown-canvas);
-    color: var(--color-text-primary);
-}
-
-.markdown-body table tr {
-    background-color: var(--color-markdown-canvas);
-}
-
-.markdown-body table tr:nth-child(2n),
-.markdown-body :is(.highlight pre, pre, kbd) {
-    background-color: var(--color-markdown-surface);
-}
-
-.markdown-body :is(code, tt) {
-    background-color: var(--color-markdown-surface-emphasis);
-}
-
-.markdown-body pre :is(code, tt) {
-    background-color: transparent;
-}
