@@ -2,6 +2,8 @@
    侧边栏与辅助控件
    =================================== */
 
+@layer components {
+
 .profile {
     border-bottom: var(--border-default);
 }
@@ -44,13 +46,11 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: var(--space-3xl);
+    min-height: 1.5556em;
     line-height: 1;
-    padding: 0 var(--space-xs-plus);
+    padding: 0 0.3333em;
     border-radius: var(--radius-sm);
-    transition:
-        background-color var(--motion-duration-fast) var(--motion-easing-standard),
-        color var(--motion-duration-fast) var(--motion-easing-standard);
+    transition: var(--motion-transition-color);
 }
 
 .nav a:hover,
@@ -85,21 +85,17 @@
     gap: var(--control-gap);
     appearance: none;
     border: var(--border-default);
-    background: var(--color-surface-base);
+    background: var(--color-control-background);
     color: var(--color-control-foreground);
     text-decoration: none;
-    padding: var(--control-padding-block) var(--space-sm);
-    min-height: var(--space-3xl);
+    padding: 0.25em 0.6667em;
+    min-height: 2.3333em;
     line-height: 1;
     font-size: var(--font-size-caption);
     font: inherit;
     white-space: nowrap;
     border-radius: var(--radius-sm);
-    transition:
-        background-color var(--motion-duration-fast) var(--motion-easing-standard),
-        border-color var(--motion-duration-fast) var(--motion-easing-standard),
-        color var(--motion-duration-fast) var(--motion-easing-standard),
-        transform var(--motion-duration-fast) var(--motion-easing-standard);
+    transition: var(--motion-transition-surface);
     cursor: pointer;
 }
 
@@ -180,4 +176,5 @@
 .social-link-icon i {
     font-size: var(--font-size-icon-lg);
     line-height: 1;
+}
 }

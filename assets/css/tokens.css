@@ -2,6 +2,9 @@
    设计 token 与全局基础规则
    =================================== */
 
+@layer tokens, base, layout, components, responsive, theme;
+
+@layer tokens {
 :root {
     /* 颜色 token */
     --color-accent: #0f766e;
@@ -13,7 +16,15 @@
     --color-border-default: #666666;
     --color-link-primary: var(--color-text-primary);
     --color-link-hover: #4b5563;
+    --color-link-muted: var(--color-text-muted);
+    --color-link-muted-hover: var(--color-link-primary);
+    --color-search-result-link: var(--color-link-primary);
+    --color-search-result-link-hover: var(--color-link-hover);
     --color-control-foreground: #374151;
+    --color-control-background: var(--color-surface-base);
+    --color-markdown-canvas: var(--color-surface-base);
+    --color-markdown-surface: var(--color-surface-subtle);
+    --color-markdown-surface-emphasis: color-mix(in srgb, var(--color-surface-subtle) 74%, var(--color-surface-base));
     --color-search-highlight: blue;
     --color-search-highlight-border: red;
     --color-control-background-hover: color-mix(in srgb, var(--color-accent) 8%, var(--color-surface-base));
@@ -30,18 +41,18 @@
     --space-lg: 16px;
     --space-xl: 20px;
     --space-2xl: 24px;
-    --space-3xl: 28px;
     --space-4xl: 30px;
 
     /* 布局与尺寸 token */
-    --layout-container-max: 960px;
-    --layout-sidebar-width: 200px;
-    --layout-content-min-height: 600px;
-    --layout-search-max-width: 560px;
-    --size-logo: 80px;
-    --size-profile-image: 120px;
-    --size-social-control: 34px;
-    --size-friend-link-title: clamp(132px, 18vw, 210px);
+    --layout-container-max: 60rem;
+    --layout-sidebar-width: clamp(10.5rem, 18vw, 12.5rem);
+    --layout-content-min-height: 37.5rem;
+    --layout-search-max-width: 35rem;
+    --size-logo: 5rem;
+    --size-logo-compact: 4.5rem;
+    --size-profile-image: 7.5rem;
+    --size-social-control: 2.125rem;
+    --size-friend-link-title: clamp(9.5em, 18vw, 15em);
 
     /* 边框 token */
     --border-width-default: 1px;
@@ -58,11 +69,18 @@
     --font-size-icon: 11px;
     --font-size-icon-lg: 16px;
     --line-height-body: 1.725;
-    --line-height-control: 18px;
 
     /* 动效 token */
     --motion-duration-fast: 160ms;
     --motion-easing-standard: ease;
+    --motion-transition-color:
+        background-color var(--motion-duration-fast) var(--motion-easing-standard),
+        color var(--motion-duration-fast) var(--motion-easing-standard);
+    --motion-transition-surface:
+        background-color var(--motion-duration-fast) var(--motion-easing-standard),
+        border-color var(--motion-duration-fast) var(--motion-easing-standard),
+        color var(--motion-duration-fast) var(--motion-easing-standard),
+        transform var(--motion-duration-fast) var(--motion-easing-standard);
 
     /* 圆角 token */
     --radius-sm: 4px;
@@ -71,8 +89,7 @@
 
     /* 组件 token：收敛控件与卡片中重复出现的零散数值。 */
     --control-gap: var(--space-xs-plus);
-    --control-padding-block: 3px;
-    --content-inline-padding: 14px;
+    --content-inline-padding: 1em;
     --interactive-outline-width: 2px;
 
     /* 为渐进迁移保留的旧变量别名 */
@@ -98,7 +115,9 @@
     --search-em-highlight: var(--color-search-highlight);
     --search-em-border-color: var(--color-search-highlight-border);
 }
+}
 
+@layer base {
 html {
     scrollbar-gutter: stable both-edges;
 }
@@ -134,4 +153,5 @@ body {
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
+}
 }

@@ -2,10 +2,13 @@
    站点骨架与主布局
    =================================== */
 
+@layer layout {
+
 /* 外层容器：在大屏上保持主题骨架居中且不过宽。 */
 .container {
-    margin: var(--space-2xl) auto;
-    max-width: var(--layout-container-max);
+    margin: clamp(var(--space-md), 2vw, var(--space-2xl)) auto;
+    inline-size: min(calc(100% - clamp(1rem, 3vw, 2rem)), var(--layout-container-max));
+    max-width: 100%;
     border: var(--border-default);
     padding: 0;
 }
@@ -14,11 +17,13 @@
 .header {
     background-color: var(--color-surface-base);
     border-bottom: var(--border-default);
-    padding: var(--space-2xl);
+    padding: clamp(var(--space-md), 2vw, var(--space-2xl));
     letter-spacing: .01em;
     display: flex;
     align-items: center;
-    gap: var(--space-xl);
+    gap: clamp(var(--space-md), 2vw, var(--space-xl));
+    container-type: inline-size;
+    container-name: site-header;
 }
 
 .header .title h1 {
@@ -114,6 +119,38 @@
     min-width: 0;
     min-height: var(--layout-content-min-height);
     background-color: var(--color-surface-base);
-    padding: var(--space-2xl);
+    padding: clamp(var(--space-md), 2vw, var(--space-2xl));
     border-inline-start: var(--border-default);
+    container-type: inline-size;
+    container-name: page-content;
+}
+
+@container site-header (max-width: 34rem) {
+    .header {
+        padding: var(--space-md);
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        gap: var(--space-md);
+        text-align: center;
+    }
+
+    .logo {
+        margin: 0;
+        inline-size: var(--size-logo-compact);
+        block-size: var(--size-logo-compact);
+    }
+
+    .brand-text,
+    .header .title {
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .header .slogan p {
+        margin-inline: auto;
+        text-align: center;
+    }
+}
 }

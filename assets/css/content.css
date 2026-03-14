@@ -2,6 +2,8 @@
    内容区块与列表视图
    =================================== */
 
+@layer components {
+
 /* 内容区块 */
 .content-intro {
     margin: var(--space-xl);
@@ -88,8 +90,6 @@
     max-width: 100%;
     margin: var(--space-sm-plus) auto;
     padding: 0;
-    background-color: var(--color-surface-base);
-    color: var(--color-text-primary);
     overflow-wrap: anywhere;
 }
 
@@ -149,6 +149,11 @@
     color: inherit;
 }
 
+.post-item-link:hover,
+.post-item-link:focus-visible {
+    color: var(--color-link-hover);
+}
+
 .taxonomy-overview {
     margin-top: 0;
 }
@@ -178,11 +183,7 @@
     background: var(--color-surface-subtle);
     color: var(--color-text-primary);
     text-decoration: none;
-    transition:
-        transform var(--motion-duration-fast) var(--motion-easing-standard),
-        background-color var(--motion-duration-fast) var(--motion-easing-standard),
-        border-color var(--motion-duration-fast) var(--motion-easing-standard),
-        color var(--motion-duration-fast) var(--motion-easing-standard);
+    transition: var(--motion-transition-surface);
 }
 
 .taxonomy-term-card:hover,
@@ -227,4 +228,43 @@
 
 .taxonomy-cloud-item .taxonomy-term-name {
     font-weight: 500;
+}
+
+@container page-content (max-width: 44rem) {
+    .taxonomy-overview-list {
+        grid-template-columns: 1fr;
+    }
+
+    .taxonomy-cloud {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@container page-content (max-width: 30rem) {
+    .taxonomy-cloud {
+        grid-template-columns: 1fr;
+    }
+}
+}
+
+.markdown-body {
+    background-color: var(--color-markdown-canvas);
+    color: var(--color-text-primary);
+}
+
+.markdown-body table tr {
+    background-color: var(--color-markdown-canvas);
+}
+
+.markdown-body table tr:nth-child(2n),
+.markdown-body :is(.highlight pre, pre, kbd) {
+    background-color: var(--color-markdown-surface);
+}
+
+.markdown-body :is(code, tt) {
+    background-color: var(--color-markdown-surface-emphasis);
+}
+
+.markdown-body pre :is(code, tt) {
+    background-color: transparent;
 }

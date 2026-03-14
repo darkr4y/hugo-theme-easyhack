@@ -2,6 +2,8 @@
    页脚、搜索、分页与富文本补充
    =================================== */
 
+@layer components {
+
 .footer {
     border-top: var(--border-default);
     margin-bottom: 0;
@@ -12,12 +14,12 @@
 
 .footer a {
     text-decoration-color: initial;
-    color: var(--color-text-muted);
+    color: var(--color-link-muted);
     text-decoration: none;
 }
 
 .footer a:hover {
-    color: var(--color-link-primary);
+    color: var(--color-link-muted-hover);
 }
 
 .footer p {
@@ -33,12 +35,20 @@
     display: block;
     background: var(--color-surface-base);
     border: var(--border-default);
+    border-radius: var(--radius-sm);
     color: var(--color-text-primary);
     width: 100%;
     max-width: var(--layout-search-max-width);
     margin: 0 auto;
-    padding: var(--space-sm) var(--space-sm-plus);
-    line-height: var(--line-height-control);
+    padding: 0.5714em 0.7143em;
+    line-height: 1.2857;
+    transition: var(--motion-transition-surface);
+}
+
+.search input.search-input:hover,
+.search input.search-input:focus-visible {
+    border-color: var(--color-control-border-hover);
+    background: var(--color-surface-subtle);
 }
 
 .search-result ul {
@@ -53,13 +63,13 @@
 .search-result a {
     line-height: 1.2;
     font-weight: bold;
-    color: var(--color-link-primary);
+    color: var(--color-search-result-link);
     text-transform: capitalize;
     background-image: none;
 }
 
 .search-result a:hover {
-    color: var(--color-link-hover);
+    color: var(--color-search-result-link-hover);
 }
 
 .search-result p {
@@ -97,16 +107,38 @@
 .pagination .pagination-disabled {
     display: inline-flex;
     align-items: center;
-    min-height: var(--space-3xl);
-    padding: var(--space-xs) var(--space-sm);
+    justify-content: center;
+    min-height: 2em;
+    padding: 0.2857em 0.5714em;
     line-height: 1;
+    border-radius: var(--radius-sm);
+}
+
+.pagination a {
+    border: var(--border-default);
+    background: var(--color-control-background);
+    color: var(--color-link-primary);
+    text-decoration: none;
+    transition: var(--motion-transition-surface);
+}
+
+.pagination a:hover,
+.pagination a:focus-visible {
+    background: var(--color-control-background-hover);
+    border-color: var(--color-control-border-hover);
+    color: var(--color-accent);
+    transform: translateY(-1px);
 }
 
 .pagination .page-number {
+    border: var(--border-default);
+    background: var(--color-surface-subtle);
     color: var(--color-text-secondary);
 }
 
 .pagination .pagination-disabled {
+    border: var(--border-default);
+    background: var(--color-surface-subtle);
     color: var(--color-text-secondary);
     opacity: 0.35;
     cursor: default;
@@ -133,4 +165,5 @@
 .markdown-body canvas,
 .markdown-body svg {
     max-width: 100%;
+}
 }

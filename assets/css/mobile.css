@@ -2,31 +2,24 @@
    响应式布局
    =================================== */
 
-/* 平板：在移动布局完全折叠前，先略微收窄外层容器。 */
-@media screen and (max-width: 1024px) {
-    .container {
-        max-width: 96%;
-    }
-}
+@layer responsive {
 
 /* 移动端：880px 以下 */
-@media screen and (max-width: 880px) {
+@media screen and (max-width: 55em) {
     :root {
         /* 移动端专用 token 放在这里，避免桌面端共享变量被噪音淹没。 */
         --mobile-sidebar-padding-block: var(--space-sm);
         --mobile-sidebar-padding-inline: var(--space-sm-plus);
-        --mobile-sidebar-control-size: 30px;
+        --mobile-sidebar-control-size: 1.875rem;
         --mobile-nav-gap-inline: var(--space-md);
         --mobile-control-gap: var(--space-xs-plus);
-        --mobile-nav-font-size: 17px;
+        --mobile-nav-font-size: 1.0625rem;
         --mobile-search-margin-block: var(--content-inline-padding);
-        --mobile-logo-size: 72px;
-        --mobile-profile-image-size: 96px;
     }
 
     .container {
         margin: var(--space-md) auto;
-        max-width: 96%;
+        inline-size: calc(100% - (var(--space-md) * 2));
     }
 
     .header {
@@ -133,20 +126,9 @@
         margin-inline: var(--space-md);
     }
 
-    .taxonomy-overview-list {
-        grid-template-columns: 1fr;
-    }
-
-    .taxonomy-cloud {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
 }
 
-@media screen and (max-width: 560px) {
-    .taxonomy-cloud {
-        grid-template-columns: 1fr;
-    }
-
+@media screen and (max-width: 35em) {
     .pagination {
         margin: var(--space-md);
         gap: var(--space-sm);
@@ -160,18 +142,52 @@
     .search input.search-input {
         max-width: 100%;
     }
+
+    @supports (-webkit-touch-callout: none) {
+        .content-intro,
+        .search form {
+            border: 0;
+            background-image:
+                repeating-linear-gradient(to right, var(--color-border-default) 0 6px, transparent 6px 10px),
+                repeating-linear-gradient(to right, var(--color-border-default) 0 6px, transparent 6px 10px),
+                repeating-linear-gradient(to bottom, var(--color-border-default) 0 6px, transparent 6px 10px),
+                repeating-linear-gradient(to bottom, var(--color-border-default) 0 6px, transparent 6px 10px);
+            background-position: top left, bottom left, top left, top right;
+            background-repeat: no-repeat;
+            background-size: 100% var(--border-width-default), 100% var(--border-width-default), var(--border-width-default) 100%, var(--border-width-default) 100%;
+        }
+
+        .search form {
+            width: 100%;
+            max-width: var(--layout-search-max-width);
+            margin: 0 auto;
+            background-color: var(--color-surface-base);
+        }
+
+        .search input.search-input {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            border: 0;
+            border-radius: 0;
+            max-width: none;
+            margin: 0;
+            font: inherit;
+        }
+
+        .search form:focus-within {
+            outline: var(--interactive-outline-width) dashed var(--color-accent);
+            outline-offset: var(--space-2xs);
+        }
+    }
 }
 
 /* 平板竖屏：缩小 logo，但保持现有信息密度。 */
-@media screen and (max-width: 768px) {
-    .header {
-        padding: var(--space-md) 0;
-    }
-
+@media screen and (max-width: 48em) {
     .logo {
         margin-inline: var(--space-lg);
-        inline-size: var(--mobile-logo-size);
-        block-size: var(--mobile-logo-size);
+        inline-size: var(--size-logo-compact);
+        block-size: var(--size-logo-compact);
     }
 
     .post-item {
@@ -180,39 +196,9 @@
 }
 
 /* 小屏手机：只做排版压缩，不改变信息结构。 */
-@media screen and (max-width: 480px) {
-    .container {
-        max-width: 96%;
-    }
-
-    .header {
-        text-align: center;
-        padding: var(--space-md) 0;
-        justify-content: center;
-        align-items: center;
-    }
-
-    .header .brand-text {
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-    }
-
-    .header .slogan p {
-        text-align: center;
-    }
-
+@media screen and (max-width: 30em) {
     .logo {
         display: none;
-    }
-
-    .sidebar {
-        margin: var(--space-sm-plus) auto;
-    }
-
-    .profile img {
-        inline-size: var(--mobile-profile-image-size);
-        block-size: var(--mobile-profile-image-size);
     }
 
     .nav {
@@ -220,33 +206,10 @@
         padding-top: 0;
     }
 
-    .nav ul {
-        margin: 0 auto;
-        padding: var(--mobile-sidebar-padding-block) var(--mobile-sidebar-padding-inline);
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        align-items: center;
-        gap: var(--mobile-control-gap) var(--space-sm-plus);
-    }
-
-    .nav li {
-        font-size: var(--font-size-lead);
-        margin: 0;
-        display: inline-flex;
-        align-items: center;
-    }
-
-    .nav a {
-        margin: 0;
-    }
-
     .content {
         margin: var(--space-sm-plus) 0 0;
         padding: var(--space-sm-plus);
     }
+}
 
-    .search input.search-input {
-        width: 100%;
-    }
 }
