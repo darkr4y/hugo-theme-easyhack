@@ -46,9 +46,9 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 1.5556em;
+    min-height: var(--size-nav-link-min-height);
     line-height: 1;
-    padding: 0 0.3333em;
+    padding: 0 var(--control-padding-inline-tight);
     border-radius: var(--radius-sm);
     transition: var(--motion-transition-color);
 }
@@ -61,12 +61,6 @@
 .nav a[aria-current="page"] {
     color: var(--color-accent);
     background: var(--color-surface-subtle);
-}
-
-.sidebar-block {
-    border-top: var(--border-default);
-    padding: var(--space-sm-plus) var(--space-lg);
-    text-align: center;
 }
 
 .sidebar-controls {
@@ -88,8 +82,8 @@
     background: var(--color-control-background);
     color: var(--color-control-foreground);
     text-decoration: none;
-    padding: 0.25em 0.6667em;
-    min-height: 2.3333em;
+    padding: var(--control-padding-block) var(--control-padding-inline-wide);
+    min-height: var(--size-control-min-height);
     line-height: 1;
     font-size: var(--font-size-caption);
     font: inherit;
@@ -107,19 +101,11 @@
 
 .sidebar-control-btn:active {
     background: var(--color-control-background-active);
-    transform: translateY(1px);
+    transform: translateY(var(--motion-offset-active));
 }
 
 .theme-toggle i {
     font-size: var(--font-size-icon);
-}
-
-.sidebar-block h3 {
-    margin: 0 0 var(--space-sm);
-    font-size: var(--font-size-body);
-    letter-spacing: .02em;
-    text-transform: uppercase;
-    color: var(--color-control-foreground);
 }
 
 .sidebar-list {
@@ -170,7 +156,7 @@
 .social-link-icon {
     font-size: var(--font-size-icon);
     font-weight: 700;
-    letter-spacing: .03em;
+    letter-spacing: var(--letter-spacing-icon);
 }
 
 .social-link-icon i {

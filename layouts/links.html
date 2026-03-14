@@ -12,8 +12,10 @@
   </ul>
   {{ else }}
   <div class="post">
-    <div class="post-content markdown-body">
+    <div class="post-content">
+      <div class="markdown-body">
       {{ .Content }}
+      </div>
     </div>
   </div>
   {{ end }}

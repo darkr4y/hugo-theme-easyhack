@@ -44,15 +44,24 @@
     --space-4xl: 30px;
 
     /* 布局与尺寸 token */
-    --layout-container-max: 60rem;
-    --layout-sidebar-width: clamp(10.5rem, 18vw, 12.5rem);
-    --layout-content-min-height: 37.5rem;
-    --layout-search-max-width: 35rem;
-    --size-logo: 5rem;
-    --size-logo-compact: 4.5rem;
-    --size-profile-image: 7.5rem;
-    --size-social-control: 2.125rem;
-    --size-friend-link-title: clamp(9.5em, 18vw, 15em);
+    --layout-container-max: 960px;
+    --layout-sidebar-width: clamp(168px, 18vw, 200px);
+    --layout-content-min-height: 600px;
+    --layout-search-max-width: 560px;
+    --size-logo: 80px;
+    --size-logo-compact: 72px;
+    --size-profile-image: 120px;
+    --size-social-control: 34px;
+    --size-friend-link-title: clamp(133px, 18vw, 210px);
+    --size-nav-link-min-height: 28px;
+    --size-control-min-height: 33px;
+    --size-control-min-height-mobile: 30px;
+    --size-taxonomy-card-min-height: 44px;
+    --size-taxonomy-count-min-width: 29px;
+    --size-search-result-max-height: 182px;
+    --size-taxonomy-card-padding-block: 10px;
+    --size-taxonomy-card-padding-inline: 14px;
+    --size-taxonomy-count-padding-inline: 7px;
 
     /* 边框 token */
     --border-width-default: 1px;
@@ -63,9 +72,9 @@
     --font-size-caption: 12px;
     --font-size-lead: 16px;
     --font-size-heading: 18px;
-    --font-size-page-title: clamp(1.35rem, 2vw, 1.55rem);
-    --font-size-site-title: clamp(2rem, 4vw, 2.9rem);
-    --font-size-site-tagline: clamp(0.98rem, 1.6vw, 1.1rem);
+    --font-size-page-title: clamp(19px, 2vw, 22px);
+    --font-size-site-title: clamp(32px, 4vw, 46px);
+    --font-size-site-tagline: clamp(14px, 1.6vw, 18px);
     --font-size-icon: 11px;
     --font-size-icon-lg: 16px;
     --line-height-body: 1.725;
@@ -89,8 +98,21 @@
 
     /* 组件 token：收敛控件与卡片中重复出现的零散数值。 */
     --control-gap: var(--space-xs-plus);
-    --content-inline-padding: 1em;
+    --content-inline-padding: 14px;
     --interactive-outline-width: 2px;
+    --control-padding-block: 4px;
+    --control-padding-inline: 8px;
+    --control-padding-inline-tight: 6px;
+    --control-padding-inline-wide: 9px;
+    --search-input-padding-inline: 10px;
+    --search-result-gap: 6px;
+    --search-result-spacing: 28px;
+    --search-status-spacing: 7px;
+    --pattern-dash-length: 6px;
+    --pattern-dash-gap: 10px;
+    --motion-offset-hover: -1px;
+    --motion-offset-active: 1px;
+    --letter-spacing-icon: 0.33px;
 
     /* 为渐进迁移保留的旧变量别名 */
     --easyhack-accent: var(--color-accent);
@@ -129,7 +151,7 @@ html {
 }
 
 a {
-    text-underline-offset: .12em;
+    text-underline-offset: 2px;
 }
 
 body {

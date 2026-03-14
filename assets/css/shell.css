@@ -7,7 +7,7 @@
 /* 外层容器：在大屏上保持主题骨架居中且不过宽。 */
 .container {
     margin: clamp(var(--space-md), 2vw, var(--space-2xl)) auto;
-    inline-size: min(calc(100% - clamp(1rem, 3vw, 2rem)), var(--layout-container-max));
+    inline-size: min(calc(100% - clamp(16px, 3vw, 32px)), var(--layout-container-max));
     max-width: 100%;
     border: var(--border-default);
     padding: 0;
@@ -18,7 +18,7 @@
     background-color: var(--color-surface-base);
     border-bottom: var(--border-default);
     padding: clamp(var(--space-md), 2vw, var(--space-2xl));
-    letter-spacing: .01em;
+    letter-spacing: 0.14px;
     display: flex;
     align-items: center;
     gap: clamp(var(--space-md), 2vw, var(--space-xl));
@@ -28,7 +28,7 @@
 
 .header .title h1 {
     color: var(--color-accent);
-    font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+    font-size: var(--font-size-site-title);
     font-weight: 700;
     overflow-wrap: anywhere;
     text-wrap: balance;
@@ -104,7 +104,7 @@
 .main a:focus-visible,
 .sidebar-control-btn:focus-visible,
 .pagination a:focus-visible,
-.search input.search-input:focus-visible {
+.search-input:focus-visible {
     outline: var(--interactive-outline-width) dashed var(--color-accent);
     outline-offset: var(--space-2xs);
 }
@@ -125,7 +125,7 @@
     container-name: page-content;
 }
 
-@container site-header (max-width: 34rem) {
+@container site-header (max-width: 544px) {
     .header {
         padding: var(--space-md);
         justify-content: center;

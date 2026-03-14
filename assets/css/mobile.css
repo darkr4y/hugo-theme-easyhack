@@ -5,15 +5,15 @@
 @layer responsive {
 
 /* 移动端：880px 以下 */
-@media screen and (max-width: 55em) {
+@media screen and (max-width: 880px) {
     :root {
         /* 移动端专用 token 放在这里，避免桌面端共享变量被噪音淹没。 */
         --mobile-sidebar-padding-block: var(--space-sm);
         --mobile-sidebar-padding-inline: var(--space-sm-plus);
-        --mobile-sidebar-control-size: 1.875rem;
+        --mobile-sidebar-control-size: var(--size-control-min-height-mobile);
         --mobile-nav-gap-inline: var(--space-md);
         --mobile-control-gap: var(--space-xs-plus);
-        --mobile-nav-font-size: 1.0625rem;
+        --mobile-nav-font-size: 17px;
         --mobile-search-margin-block: var(--content-inline-padding);
     }
 
@@ -128,7 +128,7 @@
 
 }
 
-@media screen and (max-width: 35em) {
+@media screen and (max-width: 560px) {
     .pagination {
         margin: var(--space-md);
         gap: var(--space-sm);
@@ -139,7 +139,7 @@
         margin-inline: var(--space-md);
     }
 
-    .search input.search-input {
+    .search-input {
         max-width: 100%;
     }
 
@@ -148,10 +148,10 @@
         .search form {
             border: 0;
             background-image:
-                repeating-linear-gradient(to right, var(--color-border-default) 0 6px, transparent 6px 10px),
-                repeating-linear-gradient(to right, var(--color-border-default) 0 6px, transparent 6px 10px),
-                repeating-linear-gradient(to bottom, var(--color-border-default) 0 6px, transparent 6px 10px),
-                repeating-linear-gradient(to bottom, var(--color-border-default) 0 6px, transparent 6px 10px);
+                repeating-linear-gradient(to right, var(--color-border-default) 0 var(--pattern-dash-length), transparent var(--pattern-dash-length) var(--pattern-dash-gap)),
+                repeating-linear-gradient(to right, var(--color-border-default) 0 var(--pattern-dash-length), transparent var(--pattern-dash-length) var(--pattern-dash-gap)),
+                repeating-linear-gradient(to bottom, var(--color-border-default) 0 var(--pattern-dash-length), transparent var(--pattern-dash-length) var(--pattern-dash-gap)),
+                repeating-linear-gradient(to bottom, var(--color-border-default) 0 var(--pattern-dash-length), transparent var(--pattern-dash-length) var(--pattern-dash-gap));
             background-position: top left, bottom left, top left, top right;
             background-repeat: no-repeat;
             background-size: 100% var(--border-width-default), 100% var(--border-width-default), var(--border-width-default) 100%, var(--border-width-default) 100%;
@@ -164,7 +164,7 @@
             background-color: var(--color-surface-base);
         }
 
-        .search input.search-input {
+        .search-input {
             -webkit-appearance: none;
             appearance: none;
             background: transparent;
@@ -183,7 +183,7 @@
 }
 
 /* 平板竖屏：缩小 logo，但保持现有信息密度。 */
-@media screen and (max-width: 48em) {
+@media screen and (max-width: 768px) {
     .logo {
         margin-inline: var(--space-lg);
         inline-size: var(--size-logo-compact);
@@ -196,7 +196,7 @@
 }
 
 /* 小屏手机：只做排版压缩，不改变信息结构。 */
-@media screen and (max-width: 30em) {
+@media screen and (max-width: 480px) {
     .logo {
         display: none;
     }
